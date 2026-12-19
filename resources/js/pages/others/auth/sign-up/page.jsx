@@ -4,8 +4,8 @@ export default function SignUpPage() {
   return (
     <>
       <PageMeta
-        title="React.js SignUp Dashboard | TailAdmin - React.js Admin Dashboard Template"
-        description="This is React.js SignUp Tables Dashboard page for TailAdmin - React.js Tailwind CSS Admin Dashboard Template"
+        title="Sign Up | ELPO PAY"
+        description="Create a new ELPO Pay account to manage event tickets, fundraising campaigns, voting contests, and transactions. Get started quickly with our simple registration process."
       />
       <SignUp />
     </>

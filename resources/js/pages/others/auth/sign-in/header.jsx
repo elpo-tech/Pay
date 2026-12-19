@@ -1,7 +1,7 @@
 import { cn } from "@/utils";
 export default function SignInHeader({
   title = "Sign In",
-  description = "Enter your email and password to sign in!",
+  description = "Sign in to ELPO PAY or sign up to continue!",
   className,
 }) {
   return (

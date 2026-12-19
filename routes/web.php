@@ -2,12 +2,15 @@
 
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
+use App\Http\Controllers\WebSite;
+use App\Http\Controllers\Auth\LogReg;
 
+//The website routes
+Route::get('/', [WebSite::class, 'index']);
 
-Route::get('/', function () {
-    return inertia('website');
-});
+//Authentication routes
+Route::get('/signin', [LogReg::class, 'signin']);
+Route::get('/signup', [LogReg::class, 'signup']);
 
-Route::get('/template', fn() => Inertia::render('main/dashboard/home'));
-Route::get('/template/login', fn() => Inertia::render('auth/login'));
-Route::get('/template/register', fn() => Inertia::render('auth/register'));
+//The main dashboard routes
+Route::get('/dashboard', fn() => Inertia::render('main/dashboard/home'));

@@ -1,0 +1,35 @@
+import SiteLayout from "@/components/site/layout";
+import { SITE } from "@/config/site";
+import { Head } from "@inertiajs/react";
+import Discover from "./discover";
+import FreeStrip from "./free-strip";
+import Hero from "./hero";
+import HowItWorks from "./how-it-works";
+import Steps from "./steps";
+import Topics from "./topics";
+import Trust from "./trust";
+ 
+const DESCRIPTION =
+  "Sell event tickets, raise money and run voting contests from one account, and get paid through M-Pesa.";
+
+export default function Home() {
+  return (
+    <>
+      <Head title="Home">
+        <meta name="description" content={DESCRIPTION} />
+        <meta property="og:title" content={`${SITE.name} | ${SITE.tagline}`} />
+        <meta property="og:description" content={DESCRIPTION} />
+        <meta property="og:type" content="website" />
+      </Head>
+      <Hero />
+      <FreeStrip />
+      <Steps />
+      <Discover />
+      <Topics />
+      <HowItWorks />
+      <Trust />
+    </>
+  );
+}
+
+Home.layout = (page) => <SiteLayout>{page}</SiteLayout>;

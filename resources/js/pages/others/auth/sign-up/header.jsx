@@ -1,7 +1,7 @@
 import { cn } from "@/utils";
 export default function SignUpHeader({
   title = "Sign Up",
-  description = "Enter your email and password to sign up!",
+  description = "Enter your details to sign up!",
   className,
 }) {
   return (

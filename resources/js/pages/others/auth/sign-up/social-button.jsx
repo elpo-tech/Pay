@@ -23,7 +23,7 @@ export function SocialButtons({
   return (
     <div
       className={cn(
-        "grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-5",
+        "grid grid-cols-1 w-full gap-3 sm:grid-cols-1 sm:gap-5",
         className,
       )}
     >
