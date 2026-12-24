@@ -13,7 +13,7 @@ const appName = import.meta.env.VITE_APP_NAME || "ELPO Pay";
 const pages = import.meta.glob("./pages/**/index.jsx");
 
 createInertiaApp({
-  title: (title) => (title ? `${title} - ${appName}` : appName),
+  title: (title) => (title ? `${title} | ${appName}` : appName),
   resolve: (name) => {
     const loader = pages[`./pages/${name}/index.jsx`];
     if (!loader) throw new Error(`Page not found: ${name}`);
