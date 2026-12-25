@@ -1,13 +1,24 @@
 import SiteLayout from "@/components/site/layout";
-import { Head } from "@inertiajs/react";
+import { Head, useForm } from "@inertiajs/react";
 import { useState } from "react";
 
 const stepper = "size-9 rounded-full border border-gray-300 text-lg disabled:opacity-30 dark:border-gray-700";
+const input = "h-11 w-full rounded-[10px] border border-gray-300 bg-white px-4 text-sm dark:border-gray-700 dark:bg-gray-900 dark:text-white";
 const money = (cents) => `KES ${(cents / 100).toLocaleString()}`;
 
 export default function EventPage({ event }) {
   const [cart, setCart] = useState({});
   const add = (id, step) => setCart((c) => ({ ...c, [id]: (c[id] ?? 0) + step }));
+  const form = useForm({ name: "", phone: "", email: "" });
+
+  const checkout = (e) => {
+    e.preventDefault();
+    const items = Object.entries(cart)
+      .filter(([, qty]) => qty > 0)
+      .map(([id, qty]) => ({ id: Number(id), qty }));
+    form.transform((data) => ({ ...data, items }));
+    form.post(`/events/${event.slug}/checkout`, { preserveScroll: true });
+  };
 
   // The server will recalculate these at checkout.
   const total = event.types.reduce((sum, type) => {
@@ -69,9 +80,27 @@ export default function EventPage({ event }) {
                 <span>{count} {count === 1 ? "ticket" : "tickets"}</span>
                 <span>{total ? money(total) : "Free"}</span>
               </p>
-              <button type="button" disabled className="h-12 w-full rounded-[10px] bg-brand-500 font-medium text-white opacity-60">
-                Checkout coming soon
-              </button>
+              {total ? (
+                <p className="rounded-[10px] bg-gray-100 p-3 text-center text-sm dark:bg-white/5">M-Pesa payment is coming soon.</p>
+              ) : (
+                <form onSubmit={checkout} className="space-y-3">
+                  {[
+                    ["name", "text", "Full name"],
+                    ["phone", "tel", "Phone number, e.g. 0712 345 678"],
+                    ["email", "email", "Email (optional, to receive your ticket)"],
+                  ].map(([name, type, label]) => (
+                    <div key={name}>
+                      <input className={input} type={type} placeholder={label} aria-label={label}
+                        value={form.data[name]} onChange={(e) => form.setData(name, e.target.value)} />
+                      {form.errors[name] && <p className="mt-1 text-sm text-red-500">{form.errors[name]}</p>}
+                    </div>
+                  ))}
+                  {form.errors.items && <p className="text-sm text-red-500">{form.errors.items}</p>}
+                  <button type="submit" disabled={form.processing} className="h-12 w-full rounded-[10px] bg-brand-500 font-medium text-white disabled:opacity-60">
+                    {form.processing ? "Please wait…" : "Get free tickets"}
+                  </button>
+                </form>
+              )}
             </div>
           )}
         </section>

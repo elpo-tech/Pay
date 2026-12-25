@@ -10,12 +10,22 @@ use App\Http\Controllers\Dash\DashController;
 use App\Http\Middleware\EnsureAdmin;
 use App\Http\Controllers\Dash\ProfileController;
 use App\Http\Controllers\Dash\EventController;
+use App\Http\Controllers\CheckoutController;
+use App\Http\Controllers\Dash\ManageController;
+use App\Http\Controllers\ScanController;
 
 //The website routes
 Route::get('/', [WebSite::class, 'index']);
 
+//public events routes
 Route::get('/events', [WebSite::class, 'events']);
 Route::get('/events/{event:slug}', [WebSite::class, 'event']);
+Route::post('/events/{event:slug}/checkout', [CheckoutController::class, 'store'])->middleware('throttle:10,1');
+Route::get('/orders/{order:reference}', [CheckoutController::class, 'show']);
+
+//Staff to scan tickets
+Route::get('/scan/{token}', [ScanController::class, 'show']);
+Route::post('/scan/{token}', [ScanController::class, 'check'])->middleware('throttle:120,1');
 
 Route::get('/terms', [WebSite::class, 'terms']);
 Route::get('/privacy', [WebSite::class, 'privacy']);
@@ -62,7 +72,10 @@ Route::middleware('auth')->group(function () {
         Route::post('/tickets', [EventController::class, 'store']);
         Route::get('/tickets/{event}/edit', [EventController::class, 'edit']);
         Route::put('/tickets/{event}', [EventController::class, 'update']);
-        Route::get('/tickets/{event}', [EventController::class, 'show'])->whereNumber('event');
+        Route::get('/tickets/{event}', [ManageController::class, 'show'])->whereNumber('event');
+        Route::post('/tickets/{event}/staff', [ManageController::class, 'addStaff']);
+        Route::delete('/tickets/{event}/staff/{staff}', [ManageController::class, 'removeStaff']);
+        Route::get('/tickets/{event}/attendees.csv', [ManageController::class, 'export']);
         Route::post('/tickets/{event}/poster', [EventController::class, 'poster']);
         Route::post('/tickets/{event}/types', [EventController::class, 'types']);
 
