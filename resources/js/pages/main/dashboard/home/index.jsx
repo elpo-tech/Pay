@@ -10,8 +10,8 @@ export default function HomePage() {
   return (
     <>
       <PageMeta
-        title="Dashboard | TailAdmin - React.js Admin Dashboard Template"
-        description="This is React.js Ecommerce Dashboard page for TailAdmin - React.js Tailwind CSS Admin Dashboard Template"
+        title="Dashboard"
+        description="Sell event tickets, raise money and run voting contests from one account, and get paid through M-Pesa."
       />
 
       <div className="grid grid-cols-12 gap-4 md:gap-6">

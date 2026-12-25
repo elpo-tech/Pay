@@ -2,6 +2,9 @@ import { Link } from "@inertiajs/react";
 import { cn } from "@/utils";
 import SignInFormFields from "./form";
 import SignInHeader from "./header";
+import AuthDivider from "../divider";
+import { SocialButtons } from "./social-button";
+import { socialProviders } from "./data";
 export default function SignIn() {
   return (
     <div className={cn("flex w-full flex-1 flex-col lg:w-1/2")}>
@@ -10,6 +13,13 @@ export default function SignIn() {
           <SignInHeader />
 
           <div>
+
+            <SocialButtons
+  providers={socialProviders.filter((p) => p.id === "google")}
+  className="sm:grid-cols-1"
+  onSelectProvider={() => (window.location.href = "/auth/google/redirect")}
+/>
+<AuthDivider />
             <SignInFormFields />
 
             <div className="mt-5">

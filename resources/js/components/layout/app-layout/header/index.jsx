@@ -54,7 +54,7 @@ export default function AppHeader() {
             )}
           </Button>
 
-          <Link href="/" className="xl:hidden">
+          <Link href="/dashboard" className="xl:hidden">
             <img
               className="h-8 w-38.5 dark:hidden"
               src="/images/logo/logo.svg"

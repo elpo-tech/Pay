@@ -6,6 +6,7 @@ import {
 import { useTranslations } from "@/i18n";
 import { HorizontalDotsIcon } from "@/icons";
 import { cn } from "@/utils";
+import { usePage } from "@inertiajs/react";
 import SidebarMenuItem from "./sidebar-menu-item";
 export default function SidebarNavGroup({
   labelKey,
@@ -17,6 +18,7 @@ export default function SidebarNavGroup({
   onToggleSubmenu,
 }) {
   const t = useTranslations("sidebar");
+  const isAdmin = usePage().props.auth.user?.role === "admin";
   return (
     <SidebarGroup className="p-0">
       <SidebarGroupLabel
@@ -28,7 +30,7 @@ export default function SidebarNavGroup({
         {showContent ? t(labelKey) : <HorizontalDotsIcon />}
       </SidebarGroupLabel>
       <SidebarMenu className="gap-1">
-        {items.map((nav, index) => (
+        {items.filter((nav) => !nav.adminOnly || isAdmin).map((nav, index) => (
           <SidebarMenuItem
             key={nav.key}
             nav={nav}

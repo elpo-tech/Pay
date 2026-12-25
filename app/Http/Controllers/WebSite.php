@@ -10,4 +10,14 @@ class WebSite extends Controller
     {
         return inertia('site/home');
     }
+
+    public function terms()
+    {
+        return inertia('legal', ['type' => 'terms']);
+    }
+
+    public function privacy()
+    {
+        return inertia('legal', ['type' => 'privacy']);
+    }
 }

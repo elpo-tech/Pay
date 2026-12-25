@@ -1,7 +1,8 @@
 import ButtonLink from "@/components/site/button-link";
+import CtaButton from "@/components/site/cta-button";
 import { CheckIcon } from "@/components/site/icons";
 import Photo from "@/components/site/photo";
-import { LINKS, SITE } from "@/config/site";
+import { SITE } from "@/config/site";
 
 function Chip({ className, children }) {
   return (
@@ -37,9 +38,7 @@ export default function Hero() {
             and get paid straight to M-Pesa or Bank.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <ButtonLink href={LINKS.register} size="lg">
-              Get started
-            </ButtonLink>
+            <CtaButton size="lg" loggedInLabel="Go to dashboard" />
             <ButtonLink href="/#how-it-works" size="lg" variant="outlineLight">
               See how it works
             </ButtonLink>

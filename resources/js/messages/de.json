@@ -13,6 +13,7 @@
   },
   "sidebar": {
     "groups": {
+     
       "menu": "Menü",
       "support": "Support",
       "others": "Weitere"
@@ -22,6 +23,11 @@
       "pro": "pro"
     },
     "items": {
+      "tickets": "Tickets",
+"fund": "Fund",
+"vote": "Vote",
+"wallet": "Wallet",
+"admin": "Admin",
       "dashboard": "Dashboard",
       "ecommerceHome": "E-Commerce",
       "analytics": "Analytik",

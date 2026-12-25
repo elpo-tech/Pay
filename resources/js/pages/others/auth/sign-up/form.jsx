@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/input-group";
 import { EyeCloseIcon, EyeIcon } from "@/icons";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { router } from "@inertiajs/react";
 import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { signUpSchema } from "./schema";
@@ -20,6 +21,7 @@ export default function SignUpFormFields() {
     register,
     handleSubmit,
     control,
+    setError,
     formState: { errors, isSubmitting },
   } = useForm({
     resolver: zodResolver(signUpSchema),
@@ -27,15 +29,47 @@ export default function SignUpFormFields() {
       fname: "",
       lname: "",
       email: "",
+      phone: "",
       password: "",
       confirmPassword: "",
       terms: false,
     },
     mode: "onTouched",
   });
-  const handleFormSubmit = async (_data) => {
-    // handle submit action
-  };
+  // Sends the form to Laravel. If Laravel finds a problem (for example the
+  // email is already used) it is shown under the matching field.
+  const handleFormSubmit = (data) =>
+    new Promise((resolve) => {
+      router.post(
+        "/signup",
+        {
+          first_name: data.fname,
+          last_name: data.lname,
+          email: data.email,
+          phone: data.phone,
+          password: data.password,
+          password_confirmation: data.confirmPassword,
+          terms: data.terms,
+        },
+        {
+          preserveScroll: true,
+          onError: (serverErrors) => {
+            const fieldNames = {
+              first_name: "fname",
+              last_name: "lname",
+              password_confirmation: "confirmPassword",
+            };
+            Object.entries(serverErrors).forEach(([field, message]) => {
+              setError(fieldNames[field] ?? field, {
+                type: "server",
+                message,
+              });
+            });
+          },
+          onFinish: () => resolve(),
+        },
+      );
+    });
   return (
     <form
       onSubmit={handleSubmit(handleFormSubmit)}
@@ -81,6 +115,21 @@ export default function SignUpFormFields() {
           aria-invalid={errors.email ? "true" : undefined}
         />
         <FieldError errors={[errors.email]} />
+      </Field>
+
+      <Field data-invalid={Boolean(errors.phone)}>
+        <FieldLabel className="mb-1.5 block">
+          Phone number <span className="text-red-500">*</span>
+        </FieldLabel>
+        <Input
+          {...register("phone")}
+          type="tel"
+          inputMode="tel"
+          autoComplete="tel"
+          placeholder="0712 345 678"
+          aria-invalid={errors.phone ? "true" : undefined}
+        />
+        <FieldError errors={[errors.phone]} />
       </Field>
 
       <Field data-invalid={Boolean(errors.password)}>
@@ -169,13 +218,13 @@ export default function SignUpFormFields() {
             className="inline-block cursor-pointer text-sm font-normal text-gray-500 dark:text-gray-400"
           >
             By creating an account means you agree to the{" "}
-            <span className="text-gray-800 dark:text-white/90">
-              Terms and Conditions,
-            </span>{" "}
-            and our{" "}
-            <span className="text-gray-800 dark:text-white">
-              Privacy Policy
-            </span>
+           <a href="/terms" target="_blank" rel="noreferrer" className="text-brand-500">
+  Terms and Conditions
+</a>{" "}
+and our{" "}
+<a href="/privacy" target="_blank" rel="noreferrer" className="text-brand-500">
+  Privacy Policy
+</a>
           </FieldLabel>
           <FieldError errors={[errors.terms]} />
         </div>

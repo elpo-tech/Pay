@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import { Link, router } from "@inertiajs/react";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
@@ -12,7 +13,6 @@ import { EyeCloseIcon, EyeIcon } from "@/icons";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
-import { Link } from "@inertiajs/react";
 import { signInSchema } from "./schema";
 export default function SignInFormFields() {
   const [showPassword, setShowPassword] = useState(false);
@@ -20,6 +20,7 @@ export default function SignInFormFields() {
     register,
     handleSubmit,
     control,
+    setError,
     formState: { errors, isSubmitting },
   } = useForm({
     resolver: zodResolver(signInSchema),
@@ -27,12 +28,24 @@ export default function SignInFormFields() {
       email: "",
       password: "",
       keepLoggedIn: false,
+      
     },
     mode: "onTouched",
   });
-  const handleFormSubmit = async (_data) => {
-    // handle submit action
-  };
+ const handleFormSubmit = (data) =>
+  new Promise((resolve) => {
+    router.post(
+      "/signin",
+      { email: data.email, password: data.password, remember: data.keepLoggedIn },
+      {
+        onError: (errors) =>
+          Object.entries(errors).forEach(([field, message]) =>
+            setError(field, { type: "server", message }),
+          ),
+        onFinish: () => resolve(),
+      },
+    );
+  });
   return (
     <form
       onSubmit={handleSubmit(handleFormSubmit)}

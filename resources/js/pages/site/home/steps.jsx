@@ -1,5 +1,4 @@
-import ButtonLink from "@/components/site/button-link";
-import { LINKS } from "@/config/site";
+import CtaButton from "@/components/site/cta-button";
 
 const STEPS = [
   {
@@ -42,9 +41,7 @@ export default function Steps() {
         </ol>
 
         <div className="mt-10">
-          <ButtonLink href={LINKS.register} size="lg">
-            Get started
-          </ButtonLink>
+          <CtaButton size="lg" loggedInLabel="Go to dashboard" />
         </div>
       </div>
     </section>

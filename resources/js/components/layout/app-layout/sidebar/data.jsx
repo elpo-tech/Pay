@@ -2,76 +2,23 @@ import {
   BoxIcon,
   CalendarIcon,
   LayoutGridIcon,
-  ListIcon,
-  PageIcon,
   PieChartIcon,
   PluginIcon,
   TableIcon,
   UserCircleIcon,
 } from "@/icons";
+
+const icon = (Icon) => <Icon className="size-6" />;
+
 export const navItems = [
-  {
-    icon: <LayoutGridIcon className="size-6" />,
-    key: "dashboard",
-    subItems: [{ key: "ecommerceHome", path: "/" }],
-  },
-  {
-    icon: <CalendarIcon className="size-6" />,
-    key: "calendar",
-    path: "/calendar",
-  },
-  {
-    icon: <UserCircleIcon className="size-6" />,
-    key: "userProfile",
-    path: "/profile",
-  },
-  {
-    key: "forms",
-    icon: <ListIcon className="size-6" />,
-    subItems: [{ key: "formElements", path: "/form-elements", pro: false }],
-  },
-  {
-    key: "tables",
-    icon: <TableIcon className="size-6" />,
-    subItems: [{ key: "basicTables", path: "/basic-tables", pro: false }],
-  },
-  {
-    key: "pages",
-    icon: <PageIcon className="size-6" />,
-    subItems: [
-      { key: "blankPage", path: "/blank" },
-      { key: "error404", path: "/error-404" },
-    ],
-  },
+  { icon: icon(LayoutGridIcon), key: "dashboard", path: "/dashboard" },
+  { icon: icon(CalendarIcon), key: "tickets", path: "/tickets" },
+  { icon: icon(BoxIcon), key: "fund", path: "/fund" },
+  { icon: icon(PieChartIcon), key: "vote", path: "/vote" },
+  { icon: icon(TableIcon), key: "wallet", path: "/wallet" },
+  { icon: icon(UserCircleIcon), key: "userProfile", path: "/profile" },
+  { icon: icon(PluginIcon), key: "admin", path: "/admin", adminOnly: true },
 ];
-export const othersItems = [
-  {
-    icon: <PieChartIcon className="size-6" />,
-    key: "charts",
-    subItems: [
-      { key: "lineChart", path: "/line-chart", pro: false },
-      { key: "barChart", path: "/bar-chart", pro: false },
-    ],
-  },
-  {
-    icon: <BoxIcon className="size-6" />,
-    key: "uiElements",
-    subItems: [
-      { key: "alerts", path: "/alerts" },
-      { key: "avatar", path: "/avatars" },
-      { key: "badge", path: "/badge" },
-      { key: "buttons", path: "/buttons" },
-      { key: "images", path: "/images" },
-      { key: "videos", path: "/videos" },
-    ],
-  },
-  {
-    icon: <PluginIcon className="size-6" />,
-    key: "authentication",
-    subItems: [
-      { key: "signIn", path: "/signin", pro: false },
-      { key: "signUp", path: "/signup", pro: false },
-    ],
-  },
-];
+
+export const othersItems = [];
 export const supportItems = [];

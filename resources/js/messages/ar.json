@@ -12,6 +12,7 @@
     "cancel": "إلغاء"
   },
   "sidebar": {
+   
     "groups": {
       "menu": "القائمة",
       "support": "الدعم",
@@ -22,6 +23,11 @@
       "pro": "احترافي"
     },
     "items": {
+      "tickets": "Tickets",
+"fund": "Fund",
+"vote": "Vote",
+"wallet": "Wallet",
+"admin": "Admin",
       "dashboard": "لوحة التحكم",
       "ecommerceHome": "التجارة الإلكترونية",
       "analytics": "التحليلات",

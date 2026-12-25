@@ -3,6 +3,7 @@ import { useTheme } from "@/contexts";
 import { cn } from "@/utils";
 import { useState } from "react";
 import ButtonLink from "./button-link";
+import CtaButton from "./cta-button";
 import SmallLogo from './SmallLogo';
 import {
   ChevronDownIcon,
@@ -14,6 +15,7 @@ import {
 } from "./icons";
 import Logo from "./logo";
 import SmartLink from "./smart-link";
+import useAuthUser from "./use-auth-user";
 
 // Desktop dropdown. Opens on hover and on keyboard focus.
 function NavMenu({ menu, align = "start" }) {
@@ -71,6 +73,7 @@ function ThemeButton() {
 }
 
 export default function SiteHeader() {
+  const user = useAuthUser();
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
 
@@ -117,15 +120,15 @@ export default function SiteHeader() {
           <div className="hidden lg:block">
             <NavMenu menu={NAV.about} align="end" />
           </div>
-          <SmartLink
-            href={LINKS.login}
-            className="hidden h-10 items-center rounded-lg px-3 text-sm font-medium text-gray-700 hover:bg-gray-100 sm:inline-flex dark:text-gray-300 dark:hover:bg-white/5"
-          >
-            Sign in
-          </SmartLink>
-          <ButtonLink href={LINKS.register} className="px-3 sm:px-4">
-            Get started
-          </ButtonLink>
+          {!user && (
+            <SmartLink
+              href={LINKS.login}
+              className="hidden h-10 items-center rounded-lg px-3 text-sm font-medium text-gray-700 hover:bg-gray-100 sm:inline-flex dark:text-gray-300 dark:hover:bg-white/5"
+            >
+              Sign in
+            </SmartLink>
+          )}
+          <CtaButton className="px-3 sm:px-4" />
           
         </div>
       </div>
@@ -154,14 +157,16 @@ export default function SiteHeader() {
             </div>
           ))}
           <div className="flex items-center gap-3 border-t border-gray-200 pt-4 dark:border-gray-800">
-            <ButtonLink
-              href={LINKS.login}
-              variant="outline"
-              className="flex-1"
-              onClick={close}
-            >
-              Sign in
-            </ButtonLink>
+            {!user && (
+              <ButtonLink
+                href={LINKS.login}
+                variant="outline"
+                className="flex-1"
+                onClick={close}
+              >
+                Sign in
+              </ButtonLink>
+            )}
            
           </div>
         </div>

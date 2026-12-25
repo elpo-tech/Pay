@@ -1,122 +1,52 @@
-import {
-  Avatar,
-  AvatarBadge,
-  AvatarFallback,
-  AvatarImage,
-} from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown";
-import { ScrollArea } from "@/components/ui/scroll-area";
-import { useTranslations } from "@/i18n";
-import { BellIcon, DotIcon, XIcon } from "@/icons";
-import { cn, getInitials } from "@/utils";
-import { Fragment, useState } from "react";
-import { Link } from "@inertiajs/react";
-import { notifications } from "./data";
+import { BellIcon } from "@/icons";
+import { router, usePage } from "@inertiajs/react";
+
 export default function NotificationDropdown() {
-  const t = useTranslations("header.notifications");
-  const [isOpen, setIsOpen] = useState(false);
-  const [notifying, setNotifying] = useState(true);
+  const { bell } = usePage().props;
+  const items = bell?.items ?? [];
+  const unread = bell?.unread ?? 0;
+
   const handleOpenChange = (open) => {
-    setIsOpen(open);
-    if (open) {
-      setNotifying(false);
+    // Mark as read when the list is closed, so new ones stay highlighted while open.
+    if (!open && unread > 0) {
+      router.post("/notifications/read", {}, { preserveScroll: true, preserveState: true });
     }
   };
+
   return (
-    <DropdownMenu open={isOpen} onOpenChange={handleOpenChange}>
+    <DropdownMenu onOpenChange={handleOpenChange}>
       <DropdownMenuTrigger
         render={
-          <Button
-            variant="outline"
-            size="icon-lg"
-            className="relative"
-            aria-label="Toggle notifications"
-          >
-            <span
-              className={cn(
-                "absolute inset-e-0 -top-0.5 z-10 h-2 w-2 translate-x-1/2 rounded-full bg-orange-400 rtl:-inset-e-1.5",
-                !notifying ? "hidden" : "flex",
-              )}
-            >
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-orange-400 opacity-75" />
-            </span>
+          <Button variant="outline" size="icon-lg" className="relative" aria-label="Notifications">
+            {unread > 0 && (
+              <span className="absolute -top-0.5 right-0 h-2 w-2 rounded-full bg-orange-400" />
+            )}
             <BellIcon className="size-auto!" />
           </Button>
         }
       />
-
-      <DropdownMenuContent
-        align="end"
-        sideOffset={12}
-        className="w-87.5 overflow-hidden p-3 sm:w-90.25 dark:bg-[#1E2635]"
-      >
-        <div className="flex items-center justify-between pb-3">
-          <h5 className="text-title-sm font-semibold text-gray-800 dark:text-gray-200">
-            {t("title")}
-          </h5>
-          <Button
-            variant="ghost"
-            size="icon-xs"
-            onClick={() => setIsOpen(false)}
-            className="size-"
-            aria-label="Close notifications"
+      <DropdownMenuContent align="end" sideOffset={12} className="w-87.5 p-3">
+        <h5 className="px-3 py-2 font-semibold text-gray-800 dark:text-gray-200">Notifications</h5>
+        {items.length === 0 && (
+          <p className="px-3 py-4 text-sm text-gray-500">No notifications yet.</p>
+        )}
+        {items.map((item) => (
+          <DropdownMenuItem
+            key={item.id}
+            className={`flex flex-col items-start gap-1 rounded-lg p-3 ${item.read ? "" : "bg-brand-50 dark:bg-white/5"}`}
           >
-            <XIcon className="size-5" />
-          </Button>
-        </div>
-
-        <DropdownMenuSeparator className="my-0" />
-
-        <ScrollArea scrollbars="vertical" className="h-96">
-          <div className="flex flex-col pe-2">
-            {notifications.map((item) => (
-              <Fragment key={item.id}>
-                <DropdownMenuItem className="flex items-start gap-3 rounded-lg p-3 hover:bg-gray-100 dark:hover:bg-white/5">
-                  <Avatar size="default">
-                    <AvatarImage src={item.avatar} alt={item.name} />
-                    <AvatarFallback>{getInitials(item.name)}</AvatarFallback>
-                    <AvatarBadge variant={item.status} />
-                  </Avatar>
-                  <span className="block flex-1 text-start">
-                    <span className="mb-1.5 block space-x-1 text-sm text-gray-500 dark:text-gray-400">
-                      <span className="font-medium text-gray-800 dark:text-white/90">
-                        {item.name}
-                      </span>{" "}
-                      <span>{t(item.actionKey)}</span>{" "}
-                      <span className="font-medium text-gray-800 dark:text-white/90">
-                        {item.project}
-                      </span>
-                    </span>
-                    <span className="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400">
-                      <span>{t("project")}</span>
-                      <DotIcon className="size-2 text-gray-400 dark:text-gray-500" />
-                      <span>{t(item.timeKey, { count: item.timeCount })}</span>
-                    </span>
-                  </span>
-                </DropdownMenuItem>
-                <DropdownMenuSeparator className="my-0.5 bg-gray-100 last-of-type:hidden dark:bg-gray-700" />
-              </Fragment>
-            ))}
-          </div>
-        </ScrollArea>
-
-        <Button
-          variant="outline"
-          size="default"
-          nativeButton={false}
-          render={<Link href="/" />}
-          className="mt-3 w-full"
-          onClick={() => setIsOpen(false)}
-        >
-          {t("viewAll")}
-        </Button>
+            <span className="text-sm font-medium text-gray-800 dark:text-white/90">{item.title}</span>
+            <span className="text-sm text-gray-500">{item.message}</span>
+            <span className="text-xs text-gray-400">{item.time}</span>
+          </DropdownMenuItem>
+        ))}
       </DropdownMenuContent>
     </DropdownMenu>
   );

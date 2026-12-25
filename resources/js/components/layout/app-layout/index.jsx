@@ -1,3 +1,4 @@
+import FlashNotice from "@/components/shared/flash-notice";
 import AppHeader from "@/components/layout/app-layout/header";
 import AppSidebar from "@/components/layout/app-layout/sidebar";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
@@ -5,6 +6,7 @@ import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 export default function AppLayout({ children }) {
   return (
     <SidebarProvider>
+      <FlashNotice />
       <AppSidebar />
       <SidebarInset>
         <AppHeader />

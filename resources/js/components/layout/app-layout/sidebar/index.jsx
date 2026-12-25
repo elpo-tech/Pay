@@ -4,7 +4,7 @@ import { usePage } from "@inertiajs/react";
 import { navItems, othersItems, supportItems } from "./data";
 import AppSidebarHeader from "./sidebar-header";
 import SidebarNavGroup from "./sidebar-nav-group";
-import SidebarWidget from "./sidebar-widget";
+
 const menuSections = [
   { type: "main", labelKey: "groups.menu", items: navItems },
   { type: "support", labelKey: "groups.support", items: supportItems },
@@ -77,7 +77,7 @@ export default function AppSidebar() {
           </div>
         </nav>
 
-        <SidebarWidget />
+       
       </SidebarContent>
     </Sidebar>
   );

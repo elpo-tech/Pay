@@ -8,6 +8,14 @@ export const signUpSchema = z
       .trim()
       .min(1, "Email is required")
       .email("Please enter a valid email address"),
+    phone: z
+      .string()
+      .trim()
+      .min(1, "Phone number is required")
+      .refine(
+        (value) => /^(?:\+?254|0)?[17]\d{8}$/.test(value.replace(/[\s-]/g, "")),
+        "Enter a valid Kenyan number, for example 0712 345 678",
+      ),
     password: z.string().min(8, "Password must be at least 8 characters"),
     confirmPassword: z.string().min(1, "Please confirm your password"),
     terms: z.boolean().refine((val) => val === true, {

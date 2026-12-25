@@ -5,6 +5,7 @@ import AuthDivider from "../divider";
 import SignUpFormFields from "./form";
 import SignUpHeader from "./header";
 import { SocialButtons } from "./social-button";
+import { socialProviders } from "./data";
 export default function SignUp() {
   return (
     <div
@@ -21,7 +22,11 @@ export default function SignUp() {
           <SignUpHeader />
 
           <div>
-            <SocialButtons />
+         <SocialButtons
+  providers={socialProviders.filter((p) => p.id === "google")}
+  className="sm:grid-cols-1"
+  onSelectProvider={() => (window.location.href = "/auth/google/redirect")}
+/>
             <AuthDivider />
             <SignUpFormFields />
 
