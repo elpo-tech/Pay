@@ -14,6 +14,9 @@ use App\Http\Controllers\Dash\EventController;
 //The website routes
 Route::get('/', [WebSite::class, 'index']);
 
+Route::get('/events', [WebSite::class, 'events']);
+Route::get('/events/{event:slug}', [WebSite::class, 'event']);
+
 Route::get('/terms', [WebSite::class, 'terms']);
 Route::get('/privacy', [WebSite::class, 'privacy']);
 
