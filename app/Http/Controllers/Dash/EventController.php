@@ -23,13 +23,27 @@ class EventController extends Controller
         $isAdmin = $user->role === 'admin';
 
         // Admin sees every event. Organizers see only their own.
-        $query = Event::query()->when(! $isAdmin, fn($q) => $q->where('user_id', $user->id));
+        $query = Event::query()->when(! $isAdmin, fn ($q) => $q->where('user_id', $user->id));
+
+        $filters = $request->only('search', 'status', 'sort', 'direction');
+        $search = trim((string) ($filters['search'] ?? ''));
+        // Only these columns can be sorted, whatever the address bar says.
+        $sort = ['title' => 'title', 'date' => 'starts_at', 'status' => 'status', 'sold' => 'sold_total'][$filters['sort'] ?? ''] ?? 'created_at';
+        $direction = ($filters['direction'] ?? '') === 'asc' ? 'asc' : 'desc';
 
         $events = (clone $query)
             ->with(['ticketTypes', 'organizer'])
-            ->latest()
+            ->withSum('ticketTypes as sold_total', 'sold')
+            ->when($search, fn ($q) => $q->where(fn ($q) => $q
+                ->whereLike('title', "%{$search}%")
+                ->orWhereLike('venue', "%{$search}%")
+                ->when($isAdmin, fn ($q) => $q->orWhereHas('organizer', fn ($q) => $q->whereLike('name', "%{$search}%")))))
+            ->when($filters['status'] ?? null, fn ($q, $status) => $q->where('status', $status))
+            ->orderBy($sort, $direction)
+            ->orderByDesc('id')
             ->paginate(10)
-            ->through(fn(Event $event) => [
+            ->withQueryString()
+            ->through(fn (Event $event) => [
                 'id' => $event->id,
                 'title' => $event->title,
                 'venue' => $event->venue,
@@ -41,11 +55,12 @@ class EventController extends Controller
                 'sold' => $event->ticketTypes->sum('sold'),
                 'quantity' => $event->ticketTypes->sum('quantity'),
                 // Ticket value before commission. Orders will give exact figures later.
-                'revenue' => $event->ticketTypes->sum(fn($t) => $t->sold * $t->price_cents) / 100,
+                'revenue' => $event->ticketTypes->sum(fn ($t) => $t->sold * $t->price_cents) / 100,
             ]);
 
         return Inertia::render('tickets', [
             'events' => $events,
+            'filters' => (object) $filters,
             'totals' => [
                 'events' => (clone $query)->count(),
                 'published' => (clone $query)->where('status', 'published')->count(),
@@ -94,7 +109,7 @@ class EventController extends Controller
                 'problems' => $this->problems($event),
                 'needsReview' => $this->needsReview($request->user(), $event),
                 'canReview' => $request->user()->role === 'admin',
-                'types' => $event->ticketTypes()->orderBy('id')->get()->map(fn($t) => [
+                'types' => $event->ticketTypes()->orderBy('id')->get()->map(fn ($t) => [
                     ...$t->only('id', 'name', 'quantity', 'admits', 'max_per_order', 'benefits', 'sold'),
                     'price' => (string) ($t->price_cents / 100),
                 ]),
@@ -204,7 +219,7 @@ class EventController extends Controller
         if ($this->needsReview($request->user(), $event)) {
             $event->forceFill(['status' => 'pending_review', 'review_note' => null])->save();
 
-            User::where('role', 'admin')->get()->each(fn($admin) => rescue(fn() => $admin->notify(
+            User::where('role', 'admin')->get()->each(fn ($admin) => rescue(fn () => $admin->notify(
                 new EventNotice('Event to review', "{$event->title} is waiting for approval.", "/tickets/{$event->id}/edit?step=5")
             )));
 
@@ -288,7 +303,7 @@ class EventController extends Controller
     // Bell and email. A failed email must not stop the action.
     private function tellOrganizer(Event $event, string $title, string $message, ?string $path = null): void
     {
-        rescue(fn() => $event->organizer->notify(
+        rescue(fn () => $event->organizer->notify(
             new EventNotice($title, $message, $path ?? "/tickets/{$event->id}/edit?step=5")
         ));
     }
@@ -296,7 +311,7 @@ class EventController extends Controller
     // What is still missing before the event can go live.
     private function problems(Event $event): array
     {
-        $link = fn(int $step) => "/tickets/{$event->id}/edit?step={$step}";
+        $link = fn (int $step) => "/tickets/{$event->id}/edit?step={$step}";
         $owner = $event->organizer;
         $checks = [
             [! $event->category || ! $event->description, 'Complete the basics', $link(1)],
@@ -307,8 +322,8 @@ class EventController extends Controller
         ];
 
         return collect($checks)
-            ->filter(fn($check) => $check[0])
-            ->map(fn($check) => ['text' => $check[1], 'link' => $check[2]])
+            ->filter(fn ($check) => $check[0])
+            ->map(fn ($check) => ['text' => $check[1], 'link' => $check[2]])
             ->values()
             ->all();
     }

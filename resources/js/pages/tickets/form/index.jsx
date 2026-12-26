@@ -126,7 +126,7 @@ export default function EventForm({ event, step, categories }) {
                       <legend className="mb-1.5 text-sm font-medium text-gray-700 dark:text-gray-300">Who can see it?</legend>
                       <div className="grid gap-3 sm:grid-cols-2">
                         {[
-                          ["public", "Public", "Listed on the ELPO Pay website."],
+                          ["public", "Public", "Listed on the ELPO PAY website."],
                           ["link", "Link only", "Only people with your link."],
                         ].map(([value, name, text]) => (
                           <label key={value} className={`cursor-pointer rounded-xl border p-4 ${form.data.visibility === value ? "border-brand-500 bg-brand-50 dark:bg-brand-500/10" : "border-gray-200 dark:border-gray-800"}`}>
@@ -153,7 +153,7 @@ export default function EventForm({ event, step, categories }) {
                       </Field>
                     </div>
                     <Field title="Venue" error={form.errors.venue}>
-                      <Input {...bind("venue")} placeholder="Chuka University Grounds" />
+                      <Input {...bind("venue")} placeholder="KICC Grounds" />
                     </Field>
                     <Field title="Directions or address" hint="Optional" error={form.errors.address}>
                       <Input {...bind("address")} placeholder="Next to the main gate" />

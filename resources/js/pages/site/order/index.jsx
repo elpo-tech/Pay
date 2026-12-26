@@ -1,8 +1,36 @@
 import SiteLayout from "@/components/site/layout";
-import { Head } from "@inertiajs/react";
+import { Head, Link, router } from "@inertiajs/react";
 import { QRCodeSVG } from "qrcode.react";
+import { useEffect } from "react";
 
 export default function Order({ order }) {
+  // While waiting for payment, check again every few seconds.
+  useEffect(() => {
+    if (order.status !== "pending") return;
+    const timer = setInterval(() => router.reload({ only: ["order"] }), 4000);
+    return () => clearInterval(timer);
+  }, [order.status]);
+
+  if (order.status !== "paid") {
+    const pending = order.status === "pending";
+
+    return (
+      <div className="mx-auto max-w-md space-y-4 px-4 py-20 text-center">
+        <Head title="Payment" />
+        {pending && <div className="mx-auto size-10 animate-spin rounded-full border-4 border-brand-500 border-t-transparent" />}
+        <h1 className="text-2xl font-semibold text-gray-900 dark:text-white">
+          {pending ? "Check your phone" : "Payment not completed"}
+        </h1>
+        <p>
+          {pending
+            ? `Enter your M-Pesa PIN to pay KES ${order.total.toLocaleString()}. Keep this page open.`
+            : "We did not receive your payment, so no tickets were issued."}
+        </p>
+        {!pending && <Link href={`/events/${order.slug}`} className="font-medium text-brand-500">Try again</Link>}
+      </div>
+    );
+  }
+
   return (
     <div className="mx-auto max-w-md space-y-6 px-4 py-10">
       <Head title="Your tickets">

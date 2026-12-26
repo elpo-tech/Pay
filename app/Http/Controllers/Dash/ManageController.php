@@ -21,7 +21,14 @@ class ManageController extends Controller
 
         $tickets = Ticket::where('event_id', $event->id);
 
+        $filters = $request->only('search', 'type', 'checked', 'sort', 'direction');
+        $search = trim((string) ($filters['search'] ?? ''));
+        $phone = PhoneNumber::normalize($search); // phones are matched in full only
+        $sort = ['name' => 'orders.name', 'type' => 'ticket_types.name', 'checked' => 'tickets.admitted'][$filters['sort'] ?? ''] ?? 'tickets.id';
+        $direction = ($filters['direction'] ?? '') === 'asc' ? 'asc' : 'desc';
+
         return Inertia::render('tickets/view', [
+            'filters' => (object) $filters,
             'event' => [
                 'id' => $event->id,
                 'title' => $event->title,
@@ -29,6 +36,7 @@ class ManageController extends Controller
                 'link' => config('app.url') . "/events/{$event->slug}",
             ],
             'types' => $event->ticketTypes()->orderBy('id')->get()->map(fn ($t) => [
+                'id' => $t->id,
                 'name' => $t->name,
                 'sold' => $t->sold,
                 'quantity' => $t->quantity,
@@ -40,9 +48,18 @@ class ManageController extends Controller
                 ->join('orders', 'orders.id', '=', 'tickets.order_id')
                 ->join('ticket_types', 'ticket_types.id', '=', 'tickets.ticket_type_id')
                 ->where('tickets.event_id', $event->id)
+                ->when($search, fn ($q) => $q->where(fn ($q) => $q
+                    ->whereLike('orders.name', "%{$search}%")
+                    ->orWhere('tickets.code', strtoupper($search))
+                    ->when($phone, fn ($q) => $q->orWhere('orders.phone', $phone))))
+                ->when((int) ($filters['type'] ?? 0), fn ($q, $type) => $q->where('tickets.ticket_type_id', $type))
+                ->when(($filters['checked'] ?? '') === 'yes', fn ($q) => $q->where('tickets.admitted', '>', 0))
+                ->when(($filters['checked'] ?? '') === 'no', fn ($q) => $q->where('tickets.admitted', 0))
+                ->orderBy($sort, $direction)
                 ->orderByDesc('tickets.id')
                 ->select('tickets.id', 'orders.name', 'orders.phone', 'ticket_types.name as type', 'tickets.admits', 'tickets.admitted')
                 ->paginate(20)
+                ->withQueryString()
                 ->through(function ($row) {
                     $row->phone = substr($row->phone, 0, 6) . '***' . substr($row->phone, -3);
 

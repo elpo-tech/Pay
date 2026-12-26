@@ -11,7 +11,7 @@ export default function Upcoming({ events = [] }) {
           <h2 className="text-heading-six font-semibold text-gray-900 dark:text-white">Upcoming events</h2>
           <Link href="/events" className="text-sm font-semibold text-brand-500">View all →</Link>
         </div>
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {events.map((event) => <EventCard key={event.slug} event={event} />)}
         </div>
       </div>

@@ -10,7 +10,7 @@
                     <tr>
                         <td align="center" style="padding:28px 24px 8px;">
                             <img src="{{ $message->embed(public_path('images/logo/email-logo.png')) }}"
-                                width="110" alt="ELPO Pay">
+                                width="110" alt="ELPO PAY">
                         </td>
                     </tr>
                     <tr>
@@ -20,9 +20,9 @@
                         </td>
                     </tr>
                 </table>
-                <p style="color:#98a2b3; font-size:12px;">@ <script>
-                        new Date().getFullYear()
-                    </script> ELPO PAY · Raise it. Sell it. Vote on it.</p>
+                <p style="color:#98a2b3; font-size:12px;">© <script>
+                        document.write(new Date().getFullYear());
+                    </script> ELPO PAY. All Rights Reserved.</p>
             </td>
         </tr>
     </table>

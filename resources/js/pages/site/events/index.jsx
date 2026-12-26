@@ -10,7 +10,7 @@ export default function Events({ events, filters, categories }) {
 
   const apply = (changes) =>
     router.get("/events", { search, category: filters.category, ...changes }, { preserveState: true });
-
+ 
   return (
     <div className="mx-auto max-w-(--breakpoint-xl) px-4 py-12 sm:px-6">
       <Head title="Events" />
@@ -18,7 +18,7 @@ export default function Events({ events, filters, categories }) {
 
       <form className="my-8 flex flex-col gap-3 sm:flex-row" onSubmit={(e) => { e.preventDefault(); apply(); }}>
         <input className={`${control} flex-1`} value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search by event or venue" aria-label="Search events" />
-        <select className={control} value={filters.category} onChange={(e) => apply({ category: e.target.value })} aria-label="Category">
+        <select className={`${control} w-48`} value={filters.category} onChange={(e) => apply({ category: e.target.value })} aria-label="Category">
           <option value="">All categories</option>
           {categories.map((c) => <option key={c}>{c}</option>)}
         </select>

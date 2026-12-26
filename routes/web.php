@@ -13,6 +13,9 @@ use App\Http\Controllers\Dash\EventController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\Dash\ManageController;
 use App\Http\Controllers\ScanController;
+use App\Http\Controllers\Dash\WalletController;
+use App\Http\Controllers\Dash\ContestController;
+use App\Http\Controllers\Dash\ContestManageController;
 
 //The website routes
 Route::get('/', [WebSite::class, 'index']);
@@ -26,6 +29,9 @@ Route::get('/orders/{order:reference}', [CheckoutController::class, 'show']);
 //Staff to scan tickets
 Route::get('/scan/{token}', [ScanController::class, 'show']);
 Route::post('/scan/{token}', [ScanController::class, 'check'])->middleware('throttle:120,1');
+
+//For payments
+Route::post('/payments/callback/{secret}', [CheckoutController::class, 'callback']);
 
 Route::get('/terms', [WebSite::class, 'terms']);
 Route::get('/privacy', [WebSite::class, 'privacy']);
@@ -57,7 +63,7 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/admin', [DashController::class, 'admin'])->middleware(EnsureAdmin::class);
 
-    foreach (['fund', 'vote', 'wallet'] as $page) {
+    foreach (['fund'] as $page) {
         Route::get("/$page", [DashController::class, 'soon']);
 
         Route::get('/profile', [ProfileController::class, 'show']);
@@ -67,6 +73,7 @@ Route::middleware('auth')->group(function () {
         Route::post('/profile/phone/verify', [ProfileController::class, 'verifyCode']);
         Route::post('/profile/kyc', [ProfileController::class, 'kyc']);
 
+        //Event routes
         Route::get('/tickets', [EventController::class, 'index']);
         Route::get('/tickets/create', [EventController::class, 'create']);
         Route::post('/tickets', [EventController::class, 'store']);
@@ -86,5 +93,38 @@ Route::middleware('auth')->group(function () {
         Route::delete('/tickets/{event}', [EventController::class, 'destroy']);
         Route::post('/tickets/{event}/pause', [EventController::class, 'pause'])->middleware(EnsureAdmin::class);
         Route::post('/tickets/{event}/resume', [EventController::class, 'resume'])->middleware(EnsureAdmin::class);
+
+        //Wallet routes
+        Route::get('/wallet', [WalletController::class, 'index']);
+        Route::post('/wallet/withdraw', [WalletController::class, 'store']);
+        Route::post('/payouts/{payout}/paid', [WalletController::class, 'paid'])->middleware(EnsureAdmin::class);
+        Route::post('/payouts/{payout}/reject', [WalletController::class, 'reject'])->middleware(EnsureAdmin::class);
+
+
+        //Contest routes
+        Route::get('/vote', [ContestController::class, 'index']);
+        Route::get('/vote/create', [ContestController::class, 'create']);
+        Route::post('/vote', [ContestController::class, 'store']);
+        Route::get('/vote/{contest}/edit', [ContestController::class, 'edit']);
+        Route::put('/vote/{contest}', [ContestController::class, 'update']);
+        Route::delete('/vote/{contest}', [ContestController::class, 'destroy']);
+
+        Route::controller(ContestManageController::class)->prefix('vote/{contest}')->group(function () {
+            Route::get('/', 'show')->whereNumber('contest');
+            Route::post('/categories', 'addCategory');
+            Route::delete('/categories/{category}', 'removeCategory');
+            Route::post('/nominees', 'saveNominee');
+            Route::post('/nominees/{nominee}', 'saveNominee');
+            Route::delete('/nominees/{nominee}', 'removeNominee');
+            Route::post('/banner', 'banner');
+            Route::post('/publish', 'publish');
+
+            Route::middleware(EnsureAdmin::class)->group(function () {
+                Route::post('/approve', 'approve');
+                Route::post('/reject', 'reject');
+                Route::post('/pause', 'pause');
+                Route::post('/resume', 'resume');
+            });
+        });
     }
 });

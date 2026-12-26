@@ -44,7 +44,7 @@ export default function EventPage({ event }) {
           <h1 className="text-heading-six font-semibold text-gray-900 dark:text-white">{event.title}</h1>
           <p>{event.starts}{event.ends && ` to ${event.ends}`}</p>
           <p>{[event.venue, event.address].filter(Boolean).join(", ")}</p>
-          <p className="text-sm text-gray-500">By {event.organizer}</p>
+          {/* <p className="text-sm text-gray-500">By {event.organizer}</p> */}
         </header>
 
         <section className="rounded-2xl border border-gray-200 p-5 dark:border-gray-800">
@@ -80,9 +80,6 @@ export default function EventPage({ event }) {
                 <span>{count} {count === 1 ? "ticket" : "tickets"}</span>
                 <span>{total ? money(total) : "Free"}</span>
               </p>
-              {total ? (
-                <p className="rounded-[10px] bg-gray-100 p-3 text-center text-sm dark:bg-white/5">M-Pesa payment is coming soon.</p>
-              ) : (
                 <form onSubmit={checkout} className="space-y-3">
                   {[
                     ["name", "text", "Full name"],
@@ -97,19 +94,19 @@ export default function EventPage({ event }) {
                   ))}
                   {form.errors.items && <p className="text-sm text-red-500">{form.errors.items}</p>}
                   <button type="submit" disabled={form.processing} className="h-12 w-full rounded-[10px] bg-brand-500 font-medium text-white disabled:opacity-60">
-                    {form.processing ? "Please wait…" : "Get free tickets"}
+                    {form.processing ? "Please wait…" : total ? `Pay ${money(Math.ceil(total / 100) * 100)} with M-Pesa` : "Get free tickets"}
                   </button>
                 </form>
-              )}
             </div>
           )}
         </section>
 
+      </div>
+      
         <section>
           <h2 className="mb-2 text-lg font-semibold text-gray-900 dark:text-white">About this event</h2>
           <p className="whitespace-pre-line">{event.description}</p>
         </section>
-      </div>
     </div>
   );
 }

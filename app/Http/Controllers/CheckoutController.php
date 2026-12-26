@@ -5,17 +5,18 @@ namespace App\Http\Controllers;
 use App\Models\Event;
 use App\Models\Order;
 use App\Models\Ticket;
+use App\Services\Mpesa;
+use App\Services\Payments;
 use App\Support\PhoneNumber;
-use App\Support\Sms;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
 class CheckoutController extends Controller
 {
-    public function store(Request $request, Event $event)
+    public function store(Request $request, Event $event, Mpesa $mpesa, Payments $payments)
     {
         $request->merge(['phone' => PhoneNumber::normalize($request->input('phone'))]);
 
@@ -36,31 +37,25 @@ class CheckoutController extends Controller
             409,
         );
 
-        // Everything or nothing. The row lock stops two buyers taking the last ticket.
+        // Hold the tickets. The row lock stops two buyers taking the last one.
         $order = DB::transaction(function () use ($event, $data) {
             $types = $event->ticketTypes()->lockForUpdate()->get()->keyBy('id');
+            $fail = fn (string $message) => throw ValidationException::withMessages(['items' => $message]);
 
-            $order = Order::create([
-                'event_id' => $event->id,
-                'reference' => Str::random(32),
-                'name' => $data['name'],
-                'phone' => $data['phone'],
-                'email' => $data['email'] ?? null,
-                'total_cents' => 0,
-                'status' => 'paid',
-            ]);
+            $waiting = Order::where('event_id', $event->id)
+                ->where('phone', $data['phone'])
+                ->where('status', 'pending')
+                ->exists();
+
+            if ($waiting) {
+                $fail('A payment for this number is still in progress. Finish it or wait 5 minutes.');
+            }
+
+            $items = [];
+            $base = $fee = 0;
 
             foreach ($data['items'] as $item) {
-                $type = $types->get($item['id']);
-                $fail = fn (string $message) => throw ValidationException::withMessages(['items' => $message]);
-
-                if (! $type) {
-                    $fail('That ticket is no longer available.');
-                }
-
-                if ((int) $type->price_cents > 0) {
-                    $fail('M-Pesa payment is coming soon.');
-                }
+                $type = $types->get($item['id']) ?? $fail('That ticket is no longer available.');
 
                 // The order limit also applies per phone number.
                 $already = Ticket::where('ticket_type_id', $type->id)
@@ -77,45 +72,66 @@ class CheckoutController extends Controller
 
                 $type->increment('sold', $item['qty']);
 
-                for ($i = 0; $i < $item['qty']; $i++) {
-                    $order->tickets()->create([
-                        'event_id' => $event->id,
-                        'ticket_type_id' => $type->id,
-                        'code' => Str::upper(Str::random(8)),
-                        'admits' => $type->admits,
-                        'price_cents' => 0,
-                    ]);
-                }
+                $price = (int) $type->price_cents;
+                $base += $price * $item['qty'];
+                $fee += (int) round($price * 0.05) * $item['qty']; // 5% per ticket
+
+                $items[] = ['type_id' => $type->id, 'qty' => $item['qty'], 'price_cents' => $price, 'admits' => $type->admits];
             }
 
-            return $order;
+            // M-Pesa takes whole shillings only, so round up.
+            $pass = $event->fee_mode === 'pass';
+            $total = (int) ceil(($base + ($pass ? $fee : 0)) / 100) * 100;
+
+            if ($total > 25000000) {
+                $fail('One payment cannot be more than KES 250,000.');
+            }
+
+            return Order::create([
+                'event_id' => $event->id,
+                'reference' => Str::random(32),
+                'name' => $data['name'],
+                'phone' => $data['phone'],
+                'email' => $data['email'] ?? null,
+                'items' => $items,
+                'total_cents' => $total,
+                'commission_cents' => $pass ? $total - $base : $fee,
+                'status' => 'pending',
+            ]);
         });
 
-        $url = config('app.url') . "/orders/{$order->reference}";
+        if ($order->total_cents === 0) {
+            $payments->fulfil($order);
 
-        // A failed message must not lose the ticket.
-        rescue(fn () => Sms::send($order->phone, "Your tickets for {$event->title}: {$url}"));
-
-        if ($order->email) {
-            rescue(fn () => Mail::send('emails.notice', [
-                'heading' => 'Your tickets',
-                'name' => $order->name,
-                'body' => "Your tickets for {$event->title} are ready. Open the link and show the QR code at the gate.",
-                'url' => $url,
-            ], fn ($message) => $message->to($order->email)->subject("Your tickets: {$event->title}")));
+            return redirect("/orders/{$order->reference}")->with('success', 'Your tickets are ready.');
         }
 
-        return redirect("/orders/{$order->reference}")->with('success', 'Your tickets are ready.');
+        try {
+            $id = $mpesa->stkPush($order->phone, intdiv($order->total_cents, 100), "ELPO{$order->id}");
+            $order->update(['checkout_request_id' => $id]);
+        } catch (\Throwable $e) {
+            report($e);
+            $payments->release($order, 'failed');
+
+            throw ValidationException::withMessages(['items' => 'We could not reach M-Pesa. Please try again.']);
+        }
+
+        return redirect("/orders/{$order->reference}");
     }
 
-    public function show(Order $order)
+    public function show(Order $order, Payments $payments)
     {
+        $payments->refresh($order);
+        $order->refresh();
         $event = $order->event;
 
         return inertia('site/order', [
             'order' => [
+                'status' => $order->status,
+                'total' => $order->total_cents / 100,
                 'name' => $order->name,
                 'event' => $event->title,
+                'slug' => $event->slug,
                 'starts' => $event->starts_at?->format('D, j M Y, g:i A'),
                 'venue' => $event->venue,
                 'tickets' => $order->tickets()->with('type')->get()->map(fn (Ticket $ticket) => [
@@ -126,5 +142,33 @@ class CheckoutController extends Controller
                 ]),
             ],
         ]);
+    }
+
+    // Safaricom calls this with the result of a payment.
+    public function callback(Request $request, string $secret, Payments $payments)
+    {
+        abort_unless(hash_equals((string) config('services.mpesa.callback_secret'), $secret), 404);
+
+        $result = $request->input('Body.stkCallback', []);
+        $order = isset($result['CheckoutRequestID'])
+            ? Order::where('checkout_request_id', $result['CheckoutRequestID'])->first()
+            : null;
+
+        if (! $order) {
+            Log::warning('Unmatched M-Pesa callback', $result);
+        } elseif ((string) $result['ResultCode'] === '0') {
+            $meta = collect($result['CallbackMetadata']['Item'] ?? [])->pluck('Value', 'Name');
+
+            if ((int) round($meta->get('Amount', 0) * 100) >= $order->total_cents) {
+                $payments->fulfil($order, $meta->get('MpesaReceiptNumber'));
+            } else {
+                Log::warning('M-Pesa amount is too low', $result);
+            }
+        } else {
+            $status = (string) $result['ResultCode'] === '1032' ? 'cancelled' : 'failed';
+            $payments->release($order, $status, $result['ResultDesc'] ?? null);
+        }
+
+        return response()->json(['ResultCode' => 0, 'ResultDesc' => 'Accepted']);
     }
 }

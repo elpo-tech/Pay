@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Pagination, Table, TableCard, TableToolbar, useTableQuery } from "@/components/shared/data-table";
 import { Link, useForm } from "@inertiajs/react";
 import AppLayout from "@/components/layout/app-layout";
 import { PageBreadcrumb } from "@/components/shared/page-breadcrumb";
@@ -6,7 +7,6 @@ import { PageMeta } from "@/components/shared/page-meta";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
-const box = "rounded-2xl border border-gray-200 bg-white dark:border-gray-800 dark:bg-white/3";
 const muted = "text-sm text-gray-500 dark:text-gray-400";
 const strong = "font-medium text-gray-800 dark:text-white/90";
 const primary = "inline-flex items-center justify-center rounded-lg bg-brand-500 px-4 py-2.5 text-sm font-medium text-white hover:bg-brand-600";
@@ -63,43 +63,28 @@ function ConfirmDialog({ action, event, onClose }) {
   );
 }
 
-export default function Tickets({ events, totals, isAdmin }) {
+export default function Tickets({ events, totals, isAdmin, filters }) {
+  const apply = useTableQuery("/tickets", filters);
   const [pending, setPending] = useState(null); // { action, event }
   const ask = (action, event, label, color = "text-gray-500") => (
     <button type="button" className={`font-medium ${color}`} onClick={() => setPending({ action, event })}>{label}</button>
   );
-  const columns = ["Event", ...(isAdmin ? ["Organizer"] : []), "Date", "Status", "Sold", "Revenue", ""];
+  const columns = [["Event", "title"], ...(isAdmin ? [["Organizer"]] : []), ["Date", "date"], ["Status", "status"], ["Sold", "sold"], ["Revenue"], ["Actions"]];
 
   return (
     <>
       <PageMeta title="Tickets" description="Your events" />
       <PageBreadcrumb pageTitle="Tickets" />
 
-      <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-        <p className={muted}>
-          {totals.events} {totals.events === 1 ? "event" : "events"} · {totals.published} published
-        </p>
-        <Link href="/tickets/create" className={primary}>+ Create event</Link>
-      </div>
-
-      <div className={box}>
-        {events.data.length === 0 ? (
-          <div className="px-5 py-16 text-center">
-            <h3 className={strong}>No events yet</h3>
-            <p className={`mt-1 mb-5 ${muted}`}>Create your first event and start selling tickets.</p>
-            <Link href="/tickets/create" className={primary}>Create your first event</Link>
-          </div>
-        ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[720px] text-left text-sm">
-              <thead>
-                <tr className="border-b border-gray-200 dark:border-gray-800">
-                  {columns.map((column) => (
-                    <th key={column} className={`px-5 py-3 font-medium ${muted}`}>{column}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-gray-200 text-gray-600 dark:divide-gray-800 dark:text-gray-300">
+      <TableCard
+        title={isAdmin ? "All events" : "My events"}
+        text={`${totals.events} ${totals.events === 1 ? "event" : "events"} · ${totals.published} published`}
+        action={<Link href="/tickets/create" className={primary}>+ Create event</Link>}
+      >
+        <TableToolbar filters={filters} apply={apply} placeholder={isAdmin ? "Search event, venue or organizer" : "Search event or venue"}
+          selects={[{ name: "status", label: "All statuses", options: [["draft", "Draft"], ["pending_review", "Pending review"], ["published", "Published"], ["paused", "Paused"]] }]} />
+        <Table columns={columns} filters={filters} apply={apply} rows={events.data}
+          empty={totals.events ? "No events match your search." : "No events yet. Create your first one."}>
                 {events.data.map((event) => (
                   <tr key={event.id}>
                     <td className="px-5 py-4">
@@ -129,21 +114,11 @@ export default function Tickets({ events, totals, isAdmin }) {
                     </td>
                   </tr>
                 ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </div>
+        </Table>
+        <Pagination page={events} />
+      </TableCard>
 
       {pending && <ConfirmDialog {...pending} onClose={() => setPending(null)} />}
-
-      {events.last_page > 1 && (
-        <div className="mt-4 flex items-center justify-between">
-          {events.prev_page_url ? <Link href={events.prev_page_url} className="text-sm text-brand-500">Previous</Link> : <span />}
-          <span className={muted}>Page {events.current_page} of {events.last_page}</span>
-          {events.next_page_url ? <Link href={events.next_page_url} className="text-sm text-brand-500">Next</Link> : <span />}
-        </div>
-      )}
     </>
   );
 }

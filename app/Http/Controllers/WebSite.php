@@ -12,7 +12,7 @@ class WebSite extends Controller
     public function index()
     {
         return inertia('site/home', [
-            'upcoming' => $this->upcoming()->take(6)->get()->map(fn ($e) => $this->card($e)),
+            'upcoming' => $this->upcoming()->take(6)->get()->map(fn($e) => $this->card($e)),
         ]);
     }
 
@@ -22,13 +22,13 @@ class WebSite extends Controller
         $category = (string) $request->query('category');
 
         $events = $this->upcoming()
-            ->when($search, fn ($q) => $q->where(fn ($q) => $q
+            ->when($search, fn($q) => $q->where(fn($q) => $q
                 ->whereLike('title', "%{$search}%")
                 ->orWhereLike('venue', "%{$search}%")))
-            ->when($category, fn ($q) => $q->where('category', $category))
+            ->when($category, fn($q) => $q->where('category', $category))
             ->paginate(12)
             ->withQueryString()
-            ->through(fn ($e) => $this->card($e));
+            ->through(fn($e) => $this->card($e));
 
         return inertia('site/events', [
             'events' => $events,
@@ -54,7 +54,7 @@ class WebSite extends Controller
                 'feeMode' => $event->fee_mode,
                 'onSale' => $onSale,
                 'linkOnly' => $event->visibility === 'link',
-                'types' => $event->ticketTypes->sortBy('id')->values()->map(fn ($t) => [
+                'types' => $event->ticketTypes->sortBy('id')->values()->map(fn($t) => [
                     'id' => $t->id,
                     'name' => $t->name,
                     'price' => $t->price_cents / 100,

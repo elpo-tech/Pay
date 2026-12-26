@@ -5,6 +5,9 @@ import { PageBreadcrumb } from "@/components/shared/page-breadcrumb";
 import { PageMeta } from "@/components/shared/page-meta";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Pagination, Table, TableCard, TableToolbar, useTableQuery } from "@/components/shared/data-table";
+import StatCard from "@/components/shared/stat-card";
+import { CheckCircleIcon, DollarIcon, TicketIcon } from "@/icons";
 
 const card = "rounded-2xl border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-white/3";
 const muted = "text-sm text-gray-500 dark:text-gray-400";
@@ -22,8 +25,9 @@ function CopyLink({ link }) {
   );
 }
 
-export default function ViewEvent({ event, types, checkedIn, expected, attendees, staff }) {
-  const [tab, setTab] = useState("Overview");
+export default function ViewEvent({ event, types, checkedIn, expected, attendees, staff, filters }) {
+  const apply = useTableQuery(`/tickets/${event.id}`, filters);
+  const [tab, setTab] = useState(Object.keys(filters).length || attendees.current_page > 1 ? "Attendees" : "Overview");
   const form = useForm({ name: "", phone: "" });
   const sold = types.reduce((n, t) => n + t.sold, 0);
   const revenue = types.reduce((n, t) => n + t.revenue, 0);
@@ -53,18 +57,21 @@ export default function ViewEvent({ event, types, checkedIn, expected, attendees
       {tab === "Overview" && (
         <div className="space-y-5">
           <div className="grid gap-4 sm:grid-cols-3">
-            {[["Tickets sold", sold], ["Ticket value", `KES ${revenue.toLocaleString()}`], ["Checked in", `${checkedIn} / ${expected}`]].map(([label, value]) => (
-              <div key={label} className={card}>
-                <p className={muted}>{label}</p>
-                <p className={`mt-2 text-2xl ${strong}`}>{value}</p>
-              </div>
-            ))}
+            <StatCard icon={TicketIcon} label="Tickets sold" value={sold} />
+            <StatCard icon={DollarIcon} tone="green" label="Ticket value" value={`KES ${revenue.toLocaleString()}`} />
+            <StatCard icon={CheckCircleIcon} tone="purple" label="Checked in" value={`${checkedIn} / ${expected}`} />
           </div>
-          <div className={`${card} space-y-3`}>
+          <div className={`${card} space-y-5`}>
+            <h3 className={strong}>Sales by ticket type</h3>
             {types.map((t) => (
-              <div key={t.name} className="flex justify-between gap-4">
-                <span className={strong}>{t.name}</span>
-                <span className={muted}>{t.sold} of {t.quantity} sold</span>
+              <div key={t.name}>
+                <div className="mb-2 flex justify-between gap-4">
+                  <span className={strong}>{t.name}</span>
+                  <span className={muted}>{t.sold} of {t.quantity} sold</span>
+                </div>
+                <div className="h-2 overflow-hidden rounded-full bg-gray-100 dark:bg-white/10">
+                  <div className="h-full rounded-full bg-brand-500" style={{ width: `${Math.min(100, (t.sold / t.quantity) * 100)}%` }} />
+                </div>
               </div>
             ))}
           </div>
@@ -76,37 +83,27 @@ export default function ViewEvent({ event, types, checkedIn, expected, attendees
       )}
 
       {tab === "Attendees" && (
-        <div className={card}>
-          <div className="mb-4 flex justify-between">
-            <h3 className={strong}>Attendees</h3>
-            <a href={`/tickets/${event.id}/attendees.csv`} className="text-sm font-medium text-brand-500">Download CSV</a>
-          </div>
-          {attendees.data.length === 0 ? (
-            <p className={muted}>Nobody has a ticket yet.</p>
-          ) : (
-            <div className="overflow-x-auto">
-              <table className="w-full min-w-[520px] text-left text-sm text-gray-600 dark:text-gray-300">
-                <thead>
-                  <tr className={muted}>{["Name", "Phone", "Ticket", "Checked in"].map((h) => <th key={h} className="py-2 font-medium">{h}</th>)}</tr>
-                </thead>
-                <tbody className="divide-y divide-gray-200 dark:divide-gray-800">
-                  {attendees.data.map((a) => (
-                    <tr key={a.id}>
-                      <td className="py-3">{a.name}</td>
-                      <td>{a.phone}</td>
-                      <td>{a.type}</td>
-                      <td>{a.admitted} / {a.admits}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
-          <div className="mt-4 flex gap-5 text-sm font-medium text-brand-500">
-            {attendees.prev_page_url && <Link href={attendees.prev_page_url} preserveState preserveScroll>Previous</Link>}
-            {attendees.next_page_url && <Link href={attendees.next_page_url} preserveState preserveScroll>Next</Link>}
-          </div>
-        </div>
+        <TableCard title="Attendees" text="Everyone holding a ticket for this event."
+          action={<a href={`/tickets/${event.id}/attendees.csv`} className="text-sm font-medium text-brand-500">Download CSV</a>}>
+          <TableToolbar filters={filters} apply={apply} placeholder="Search name, ticket code or full phone"
+            selects={[
+              { name: "type", label: "All ticket types", options: types.map((t) => [String(t.id), t.name]) },
+              { name: "checked", label: "Everyone", options: [["yes", "Checked in"], ["no", "Not checked in"]] },
+            ]} />
+          <Table filters={filters} apply={apply} rows={attendees.data}
+            columns={[["Name", "name"], ["Phone"], ["Ticket", "type"], ["Checked in", "checked"]]}
+            empty={sold ? "No attendees match your search." : "Nobody has a ticket yet."}>
+            {attendees.data.map((a) => (
+              <tr key={a.id}>
+                <td className="px-5 py-4 font-medium text-gray-800 dark:text-white/90">{a.name}</td>
+                <td className="px-5 py-4">{a.phone}</td>
+                <td className="px-5 py-4">{a.type}</td>
+                <td className="px-5 py-4">{a.admitted} / {a.admits}</td>
+              </tr>
+            ))}
+          </Table>
+          <Pagination page={attendees} />
+        </TableCard>
       )}
 
       {tab === "Gate staff" && (

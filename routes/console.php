@@ -28,3 +28,10 @@ Artisan::command('app:make-admin', function () {
 
     $this->info("Admin ready: $email");
 });
+
+\Illuminate\Support\Facades\Schedule::call(function () {
+    \App\Models\Order::where('status', 'pending')
+        ->where('created_at', '<', now()->subMinutes(5))
+        ->get()
+        ->each(fn($order) => app(\App\Services\Payments::class)->refresh($order));
+})->everyMinute();
