@@ -460,9 +460,9 @@ export default function HomePage({ isAdmin, cards, chart, target, recent }) {
                 </div>
                 <div className="flex flex-wrap gap-2">
                     {[
-                        ["+ Event", "/tickets/create"],
-                        ["+ Contest", "/vote/create"],
-                        ["+ Campaign", "/fund/create"],
+                        ["✚ Event", "/tickets/create"],
+                        ["✚ Contest", "/vote/create"],
+                        ["✚ Campaign", "/fund/create"],
                     ].map(([label, href]) => (
                         <Link
                             key={href}
