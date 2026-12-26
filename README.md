@@ -1,59 +1,131 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# ELPO PAY
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+**Raise it. Sell it. Vote on it.**
 
-## About Laravel
+A Kenyan online platform for selling event tickets, raising money and running voting contests, with payments through M-Pesa. One account, one wallet, three products.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+> **Status:** in development. Not yet ready for live payments.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Features
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+**Tickets**
 
-## Learning Laravel
+- Event creation with poster, ticket types, venue map and booking by day
+- Free and M-Pesa checkout, QR tickets
+- Gate staff links and a phone camera scanner
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+**Fund**
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- Campaigns with goals, deadlines and private supporting documents
+- M-Pesa donations, anonymous giving and updates for donors
 
-## Laravel Sponsors
+**Vote**
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+- Contests, categories and nominees
+- Free (phone code) and paid voting, live percentages, final results
 
-### Premium Partners
+**Platform**
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+- Email and Google sign-in, password reset
+- Wallet with admin-approved payouts
+- Admin approval, organizers and transactions pages, CSV exports
+- Bell and email notifications
 
-## Contributing
+## Tech stack
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Laravel 12, Inertia.js, React, Tailwind CSS, PostgreSQL
 
-## Code of Conduct
+## Requirements
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+- PHP 8.2 or newer, with `pdo_pgsql`
+- Composer
+- Node.js and npm
+- PostgreSQL
 
-## Security Vulnerabilities
+## Setup
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+git clone <repository-url>
+cd <project-folder>
+composer install
+npm install
+cp .env.example .env        # Windows: copy .env.example .env
+php artisan key:generate
+```
+
+Create a PostgreSQL database, fill in `.env`, then run:
+
+```bash
+php artisan migrate
+php artisan storage:link
+php artisan app:make-admin
+composer run dev
+```
+
+In a second terminal, so unpaid orders are released:
+
+```bash
+php artisan schedule:work
+```
+
+Open http://localhost:8000.
+
+## Environment variables
+
+Never commit real values.
+
+```env
+APP_URL=http://localhost:8000
+
+DB_CONNECTION=pgsql
+DB_HOST=127.0.0.1
+DB_PORT=5432
+DB_DATABASE=
+DB_USERNAME=
+DB_PASSWORD=
+
+MAIL_MAILER=smtp
+MAIL_HOST=
+MAIL_PORT=587
+MAIL_USERNAME=
+MAIL_PASSWORD=
+MAIL_FROM_ADDRESS=
+MAIL_FROM_NAME="ELPO Pay"
+
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+GOOGLE_REDIRECT_URI=http://localhost:8000/auth/google/callback
+GOOGLE_MAPS_KEY=
+
+MPESA_BASE_URL=https://sandbox.safaricom.co.ke
+MPESA_CONSUMER_KEY=
+MPESA_CONSUMER_SECRET=
+MPESA_SHORTCODE=
+MPESA_PASSKEY=
+MPESA_CALLBACK_URL=
+MPESA_CALLBACK_SECRET=
+```
+
+## Testing M-Pesa locally
+
+Safaricom cannot reach `localhost`. Run `ngrok http 8000`, set `MPESA_CALLBACK_URL` to the HTTPS address it gives, then run `php artisan config:clear`.
+
+## Development notes
+
+- SMS messages are not sent yet. They are written to `storage/logs/laravel.log`.
+- Run tests with `php artisan test`.
+
+## Before going live
+
+- [ ] Connect an SMS provider
+- [ ] Add refunds and event cancellation
+- [ ] Replace automatic KYC approval with real checks
+- [ ] Add a bot check to free voting
+- [ ] Set `APP_DEBUG=false` and use HTTPS
+- [ ] Set up backups and a queue worker
+- [ ] Get production M-Pesa approval
+- [ ] Complete the Terms and Privacy Policy with legal review
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Proprietary. All rights reserved by ELPO TECH COMPANY (DANCAN MUKWE).

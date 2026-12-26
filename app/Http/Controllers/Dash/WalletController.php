@@ -118,13 +118,24 @@ class WalletController extends Controller
     private function balances(User $user): array
     {
         $ledger = fn () => DB::table('ledger_entries')
-            ->join('events', 'events.id', '=', 'ledger_entries.event_id')
+            ->leftJoin('events', 'events.id', '=', 'ledger_entries.event_id')
+            ->leftJoin('contests', 'contests.id', '=', 'ledger_entries.contest_id')
+            ->leftJoin('campaigns', 'campaigns.id', '=', 'ledger_entries.campaign_id')
             ->where('ledger_entries.user_id', $user->id);
 
+        // Donations are released at once, except 48 hours for a first campaign.
+        $first = DB::table('campaigns')->where('user_id', $user->id)->whereNotNull('approved_at')->min('id');
+
+        $cutoff = now()->subDay();
         $earned = (int) $ledger()->sum('amount_cents');
+        // Released 24 hours after the event ends or the contest closes.
         $released = (int) $ledger()
-            ->where('events.status', 'published')
-            ->where('events.ends_at', '<', now()->subDay())
+            ->where(fn ($q) => $q
+                ->where(fn ($q) => $q->where('events.status', 'published')->where('events.ends_at', '<', $cutoff))
+                ->orWhere(fn ($q) => $q->where('contests.status', 'published')->where('contests.ends_at', '<', $cutoff))
+                ->orWhere(fn ($q) => $q->whereIn('campaigns.status', ['published', 'closed'])
+                    ->where(fn ($q) => $q->where('campaigns.id', '!=', $first)
+                        ->orWhere('ledger_entries.created_at', '<', now()->subHours(48)))))
             ->sum('amount_cents');
         $withdrawn = (int) Payout::where('user_id', $user->id)->where('status', '!=', 'rejected')->sum('amount_cents');
 

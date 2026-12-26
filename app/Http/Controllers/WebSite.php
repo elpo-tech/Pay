@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Campaign;
+use App\Models\Contest;
 use App\Models\Event;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -13,6 +15,32 @@ class WebSite extends Controller
     {
         return inertia('site/home', [
             'upcoming' => $this->upcoming()->take(6)->get()->map(fn($e) => $this->card($e)),
+            'contests' => Contest::where('status', 'published')
+                ->where('visibility', 'public')
+                ->where('ends_at', '>', now())
+                ->orderBy('ends_at')
+                ->take(3)
+                ->get()
+                ->map(fn($c) => [
+                    'slug' => $c->slug,
+                    'title' => $c->title,
+                    'banner' => $c->banner_path ? "/storage/{$c->banner_path}" : null,
+                    'closes' => $c->ends_at->format('D, j M Y, g:i A'),
+                ]),
+            'campaigns' => Campaign::where('status', 'published')
+                ->where('visibility', 'public')
+                ->where(fn($q) => $q->whereNull('deadline')->orWhereDate('deadline', '>=', today()))
+                ->latest('approved_at')
+                ->take(3)
+                ->get()
+                ->map(fn($c) => [
+                    'slug' => $c->slug,
+                    'title' => $c->title,
+                    'category' => $c->category,
+                    'cover' => $c->cover_path ? "/storage/{$c->cover_path}" : null,
+                    'raised' => $c->raised_cents / 100,
+                    'goal' => $c->goal_cents ? $c->goal_cents / 100 : null,
+                ]),
         ]);
     }
 
@@ -53,6 +81,13 @@ class WebSite extends Controller
                 'organizer' => $event->organizer->name,
                 'feeMode' => $event->fee_mode,
                 'onSale' => $onSale,
+                'map' => $event->mapData(),
+                'days' => $event->days()->orderBy('date')->get()->map(fn($d) => [
+                    'id' => $d->id,
+                    'label' => $d->date->format('D, j M'),
+                    'left' => max(0, $d->capacity - $d->sold),
+                    'past' => $d->date->lt(today()),
+                ]),
                 'linkOnly' => $event->visibility === 'link',
                 'types' => $event->ticketTypes->sortBy('id')->values()->map(fn($t) => [
                     'id' => $t->id,

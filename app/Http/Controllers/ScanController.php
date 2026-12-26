@@ -64,6 +64,10 @@ class ScanController extends Controller
                 return ['result' => 'CANCELLED', 'message' => 'This ticket is no longer valid.'];
             }
 
+            if ($ticket->event_day_id && ! $ticket->day->date->isToday()) {
+                return ['result' => 'WRONG DAY', 'message' => 'This ticket is for ' . $ticket->day->date->format('D, j M') . '.'];
+            }
+
             $holder = DB::table('orders')->where('id', $ticket->order_id)->value('name');
 
             if ($ticket->admitted >= $ticket->admits) {

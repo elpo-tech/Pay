@@ -7,7 +7,6 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Event extends Model
 {
-
     use SoftDeletes;
 
     protected $fillable = [
@@ -19,6 +18,7 @@ class Event extends Model
         'ends_at',
         'venue',
         'address',
+        'map_query',
         'poster_path',
         'visibility',
         'fee_mode',
@@ -34,5 +34,26 @@ class Event extends Model
     public function organizer()
     {
         return $this->belongsTo(User::class, 'user_id');
+    }
+
+    public function days()
+    {
+        return $this->hasMany(EventDay::class);
+    }
+
+    public function mapData(): ?array
+    {
+        if (! $this->map_query) {
+            return null;
+        }
+
+        $place = urlencode($this->map_query);
+        $key = config('services.google_maps.key');
+
+        return [
+            // 'embed' => $key ? "https://www.google.com/maps/embed/v1/place?key={$key}&q={$place}" : null,
+            'embed' => "https://maps.google.com/maps?q={$place}&output=embed",
+            'directions' => "https://www.google.com/maps/dir/?api=1&destination={$place}",
+        ];
     }
 }

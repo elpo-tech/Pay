@@ -46,6 +46,7 @@ export default function Order({ order }) {
             <p className="text-sm">{order.venue}</p>
           </header>
           <div className="space-y-3 p-6">
+            {ticket.day && <p className="text-lg font-bold text-brand-500">{ticket.day}</p>}
             <p className="font-semibold text-gray-900 dark:text-white">
               {ticket.type} · Admits {ticket.admits}
             </p>

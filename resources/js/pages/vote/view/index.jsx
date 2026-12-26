@@ -6,6 +6,7 @@ import { PageMeta } from "@/components/shared/page-meta";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
+import ShareLink from "@/components/shared/share-link";
 
 const card = "rounded-2xl border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-white/3";
 const muted = "text-sm text-gray-500 dark:text-gray-400";
@@ -199,7 +200,16 @@ export default function ViewContest({ contest, categories, problems, canEdit, is
           {categories.length === 0 && <p className={`${card} text-center ${muted}`}>Start by adding a category above.</p>}
         </div>
 
-        <Review contest={contest} problems={problems} isAdmin={isAdmin} needsReview={needsReview} />
+        <div className="space-y-4">
+          <div className={`${card} space-y-3`}>
+  <h3 className={strong}>Share contest</h3>
+  {contest.status === "published"
+    ? <ShareLink link={contest.link} title={`Vote in ${contest.title}`} />
+    : <p className={muted}>The link works once the contest is published.</p>}
+</div>
+          <Link href={`/vote/${contest.id}/results`} className={`${card} block font-semibold text-brand-500`}>Results and vote log →</Link>
+          <Review contest={contest} problems={problems} isAdmin={isAdmin} needsReview={needsReview} />
+        </div>
       </div>
 
       {editing && <NomineeDialog contestId={contest.id} {...editing} onClose={() => setEditing(null)} />}

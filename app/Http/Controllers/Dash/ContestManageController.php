@@ -21,7 +21,7 @@ class ContestManageController extends Controller
         $this->allow($request, $contest);
 
         $user = $request->user();
-        $url = fn (?string $path) => $path ? "/storage/{$path}" : null;
+        $url = fn(?string $path) => $path ? "/storage/{$path}" : null;
 
         return Inertia::render('vote/view', [
             'contest' => [
@@ -30,11 +30,12 @@ class ContestManageController extends Controller
                 'opens' => $contest->starts_at->format('j M Y, g:i A'),
                 'closes' => $contest->ends_at->format('j M Y, g:i A'),
                 'banner' => $url($contest->banner_path),
+                'link' => config('app.url') . "/contests/{$contest->slug}",
             ],
-            'categories' => $contest->categories()->with('nominees')->orderBy('id')->get()->map(fn ($c) => [
+            'categories' => $contest->categories()->with('nominees')->orderBy('id')->get()->map(fn($c) => [
                 'id' => $c->id,
                 'name' => $c->name,
-                'nominees' => $c->nominees->sortBy('id')->values()->map(fn ($n) => [
+                'nominees' => $c->nominees->sortBy('id')->values()->map(fn($n) => [
                     ...$n->only('id', 'name', 'bio', 'code', 'votes_count'),
                     'photo' => $url($n->photo_path),
                 ]),
@@ -149,7 +150,7 @@ class ContestManageController extends Controller
         if ($this->needsReview($request->user(), $contest)) {
             $contest->forceFill(['status' => 'pending_review', 'review_note' => null])->save();
 
-            User::where('role', 'admin')->get()->each(fn ($admin) => rescue(fn () => $admin->notify(
+            User::where('role', 'admin')->get()->each(fn($admin) => rescue(fn() => $admin->notify(
                 new EventNotice('Contest to review', "{$contest->title} is waiting for approval.", "/vote/{$contest->id}")
             )));
 
@@ -208,7 +209,7 @@ class ContestManageController extends Controller
 
     private function tellOrganizer(Contest $contest, string $title, string $message): void
     {
-        rescue(fn () => $contest->organizer->notify(new EventNotice($title, $message, "/vote/{$contest->id}")));
+        rescue(fn() => $contest->organizer->notify(new EventNotice($title, $message, "/vote/{$contest->id}")));
     }
 
     private function allow(Request $request, Contest $contest): void
@@ -222,6 +223,7 @@ class ContestManageController extends Controller
     private function allowChange(Request $request, Contest $contest): void
     {
         $this->allow($request, $contest);
+        abort_if($contest->finalized_at, 409, 'Final results are published.');
         abort_unless($request->user()->role === 'admin' || $contest->status === 'draft', 409);
     }
 
@@ -233,7 +235,7 @@ class ContestManageController extends Controller
         return array_values(array_filter([
             $contest->ends_at->isPast() ? 'Set a closing time in the future.' : null,
             $categories->isEmpty() ? 'Add at least one category.' : null,
-            $categories->contains(fn ($c) => $c->nominees_count < 2) ? 'Every category needs at least two nominees.' : null,
+            $categories->contains(fn($c) => $c->nominees_count < 2) ? 'Every category needs at least two nominees.' : null,
             $owner->role !== 'admin' && $owner->kyc_level < 1 ? 'The organizer must verify their identity on the profile page.' : null,
         ]));
     }

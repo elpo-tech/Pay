@@ -14,21 +14,30 @@ import { useChangeLocale, useLocale, useTranslations } from "@/i18n";
 import { getLanguage, languages } from "@/i18n/languages";
 import {
   ChevronDownIcon,
-  GearIcon,
+  DollarIcon,
   GlobeIcon,
   InfoCircleIcon,
   LogOutIcon,
+  TableIcon,
   UserCircleIcon,
+  UsersIcon,
 } from "@/icons";
 import { cn } from "@/utils";
 import { useState } from "react";
 import { Link, router, usePage } from "@inertiajs/react";
 export default function UserDropdown() {
   const t = useTranslations("userDropdown");
-  const locale = useLocale();
   const { auth } = usePage().props;
-const user = auth.user;
-    const changeLocale = useChangeLocale();
+  const user = auth.user;
+  const links = [
+    ["My profile", "/profile", UserCircleIcon],
+    ["Wallet and payouts", "/wallet", TableIcon],
+    ...(user?.role === "admin"
+      ? [["Organizers", "/admin/organizers", UsersIcon], ["Transactions", "/admin/transactions", DollarIcon]]
+      : []),
+  ];
+  const locale = useLocale();
+  const changeLocale = useChangeLocale();
   const pathname = usePage().url.split("?")[0];
   const [isOpen, setIsOpen] = useState(false);
   const currentLang = getLanguage(locale);
@@ -41,10 +50,10 @@ const user = auth.user;
     <DropdownMenu open={isOpen} onOpenChange={setIsOpen}>
       <DropdownMenuTrigger className="dropdown-toggle flex items-center text-gray-700 dark:text-gray-400">
         <span className="me-3 flex size-11 items-center justify-center rounded-full bg-gray-100 dark:bg-white/10">
-  <UserCircleIcon className="size-7" />
-</span>
+          <UserCircleIcon className="size-7" />
+        </span>
 
-        <span className="me-1 block text-sm font-medium">{user.name}</span>
+        <span className="me-1 hidden text-sm font-medium sm:block">{user?.first_name}</span>
 
         <ChevronDownIcon
           className={cn(
@@ -57,28 +66,30 @@ const user = auth.user;
       <DropdownMenuContent align="end" sideOffset={12} className="w-65 p-3">
         <div className="px-3 py-2">
           <span className="block text-sm font-medium text-gray-700 dark:text-gray-400">
-            {user.name}
+            {user?.name}
           </span>
           <span className="mt-0.5 block text-xs text-gray-500 dark:text-gray-400">
-            {user.email}
+            {user?.email}
           </span>
         </div>
 
         <DropdownMenuSeparator />
 
-        <DropdownMenuItem render={<Link href="/profile" />}>
-          <UserCircleIcon className="size-6" />
-          {t("editProfile")}
+        {links.map(([label, href, Icon]) => (
+          <DropdownMenuItem key={href} render={<Link href={href} />}>
+            <Icon className="size-6" />
+            {label}
+          </DropdownMenuItem>
+        ))}
+
+        <DropdownMenuItem render={<a href="/" />}>
+          <GlobeIcon className="size-6" />
+          View website
         </DropdownMenuItem>
 
-        <DropdownMenuItem render={<Link href="/profile" />}>
-          <GearIcon className="size-6" />
-          {t("accountSettings")}
-        </DropdownMenuItem>
-
-        <DropdownMenuItem render={<Link href="/profile" />}>
+        <DropdownMenuItem render={<a href="/terms" target="_blank" rel="noreferrer" />}>
           <InfoCircleIcon className="size-6" />
-          {t("support")}
+          Terms and help
         </DropdownMenuItem>
 
         <DropdownMenuSub>
@@ -142,10 +153,10 @@ const user = auth.user;
 
         <DropdownMenuSeparator />
 
-       <DropdownMenuItem variant="destructive" onClick={() => router.post("/logout")}>
-        <LogOutIcon />
-        {t("signOut")}
-      </DropdownMenuItem>
+        <DropdownMenuItem variant="destructive" onClick={() => router.post("/logout")}>
+          <LogOutIcon />
+          {t("signOut")}
+        </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   );

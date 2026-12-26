@@ -14,7 +14,10 @@ class Contest extends Model
         'mode', 'price_cents', 'fee_mode', 'results', 'visibility',
     ];
 
-    protected $casts = ['starts_at' => 'datetime', 'ends_at' => 'datetime'];
+    protected $casts = [
+        'starts_at' => 'datetime', 'ends_at' => 'datetime',
+        'finalized_at' => 'datetime', 'final_results' => 'array',
+    ];
 
     public function categories()
     {

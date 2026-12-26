@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Pagination, Table, TableCard, TableToolbar, useTableQuery } from "@/components/shared/data-table";
 import StatCard from "@/components/shared/stat-card";
 import { CheckCircleIcon, DollarIcon, TicketIcon } from "@/icons";
+import ShareLink from "@/components/shared/share-link";
 
 const card = "rounded-2xl border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-white/3";
 const muted = "text-sm text-gray-500 dark:text-gray-400";
@@ -77,7 +78,7 @@ export default function ViewEvent({ event, types, checkedIn, expected, attendees
           </div>
           <div className={card}>
             <p className={`mb-1 ${strong}`}>Share your event</p>
-            {event.status === "published" ? <CopyLink link={event.link} /> : <p className={muted}>The link works once the event is published.</p>}
+            {event.status === "published" ? <ShareLink link={event.link} title={event.title} /> : <p className={muted}>The link works once the event is published.</p>}
           </div>
         </div>
       )}

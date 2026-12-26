@@ -23,7 +23,7 @@ class EventController extends Controller
         $isAdmin = $user->role === 'admin';
 
         // Admin sees every event. Organizers see only their own.
-        $query = Event::query()->when(! $isAdmin, fn ($q) => $q->where('user_id', $user->id));
+        $query = Event::query()->when(! $isAdmin, fn($q) => $q->where('user_id', $user->id));
 
         $filters = $request->only('search', 'status', 'sort', 'direction');
         $search = trim((string) ($filters['search'] ?? ''));
@@ -34,16 +34,16 @@ class EventController extends Controller
         $events = (clone $query)
             ->with(['ticketTypes', 'organizer'])
             ->withSum('ticketTypes as sold_total', 'sold')
-            ->when($search, fn ($q) => $q->where(fn ($q) => $q
+            ->when($search, fn($q) => $q->where(fn($q) => $q
                 ->whereLike('title', "%{$search}%")
                 ->orWhereLike('venue', "%{$search}%")
-                ->when($isAdmin, fn ($q) => $q->orWhereHas('organizer', fn ($q) => $q->whereLike('name', "%{$search}%")))))
-            ->when($filters['status'] ?? null, fn ($q, $status) => $q->where('status', $status))
+                ->when($isAdmin, fn($q) => $q->orWhereHas('organizer', fn($q) => $q->whereLike('name', "%{$search}%")))))
+            ->when($filters['status'] ?? null, fn($q, $status) => $q->where('status', $status))
             ->orderBy($sort, $direction)
             ->orderByDesc('id')
             ->paginate(10)
             ->withQueryString()
-            ->through(fn (Event $event) => [
+            ->through(fn(Event $event) => [
                 'id' => $event->id,
                 'title' => $event->title,
                 'venue' => $event->venue,
@@ -55,7 +55,7 @@ class EventController extends Controller
                 'sold' => $event->ticketTypes->sum('sold'),
                 'quantity' => $event->ticketTypes->sum('quantity'),
                 // Ticket value before commission. Orders will give exact figures later.
-                'revenue' => $event->ticketTypes->sum(fn ($t) => $t->sold * $t->price_cents) / 100,
+                'revenue' => $event->ticketTypes->sum(fn($t) => $t->sold * $t->price_cents) / 100,
             ]);
 
         return Inertia::render('tickets', [
@@ -102,14 +102,19 @@ class EventController extends Controller
 
         return Inertia::render('tickets/form', [
             'event' => [
-                ...$event->only('id', 'title', 'category', 'description', 'visibility', 'venue', 'address'),
+                ...$event->only('id', 'title', 'category', 'description', 'visibility', 'venue', 'address', 'map_query'),
+                'days' => $event->days()->orderBy('date')->get()->map(fn($d) => [
+                    'date' => $d->date->format('Y-m-d'),
+                    'capacity' => (string) $d->capacity,
+                    'sold' => $d->sold,
+                ]),
                 'fee_mode' => $event->fee_mode,
                 'status' => $event->status,
                 'review_note' => $event->review_note,
                 'problems' => $this->problems($event),
                 'needsReview' => $this->needsReview($request->user(), $event),
                 'canReview' => $request->user()->role === 'admin',
-                'types' => $event->ticketTypes()->orderBy('id')->get()->map(fn ($t) => [
+                'types' => $event->ticketTypes()->orderBy('id')->get()->map(fn($t) => [
                     ...$t->only('id', 'name', 'quantity', 'admits', 'max_per_order', 'benefits', 'sold'),
                     'price' => (string) ($t->price_cents / 100),
                 ]),
@@ -127,7 +132,16 @@ class EventController extends Controller
         $this->allow($request, $event);
 
         $step = $request->integer('step') === 2 ? 2 : 1;
-        $event->update($request->validate($this->rules($step)));
+        $data = $request->validate($this->rules($step));
+
+        DB::transaction(function () use ($request, $event, $data, $step) {
+            $event->update(collect($data)->except('by_day', 'days')->all());
+
+            if ($step === 2) {
+                $byDay = $request->boolean('by_day');
+                $this->saveDays($event, $byDay ? ($data['days'] ?? []) : [], $byDay);
+            }
+        });
 
         return redirect("/tickets/{$event->id}/edit?step=" . ($step + 1))
             ->with('success', 'Draft saved.');
@@ -219,7 +233,7 @@ class EventController extends Controller
         if ($this->needsReview($request->user(), $event)) {
             $event->forceFill(['status' => 'pending_review', 'review_note' => null])->save();
 
-            User::where('role', 'admin')->get()->each(fn ($admin) => rescue(fn () => $admin->notify(
+            User::where('role', 'admin')->get()->each(fn($admin) => rescue(fn() => $admin->notify(
                 new EventNotice('Event to review', "{$event->title} is waiting for approval.", "/tickets/{$event->id}/edit?step=5")
             )));
 
@@ -303,7 +317,7 @@ class EventController extends Controller
     // Bell and email. A failed email must not stop the action.
     private function tellOrganizer(Event $event, string $title, string $message, ?string $path = null): void
     {
-        rescue(fn () => $event->organizer->notify(
+        rescue(fn() => $event->organizer->notify(
             new EventNotice($title, $message, $path ?? "/tickets/{$event->id}/edit?step=5")
         ));
     }
@@ -311,7 +325,7 @@ class EventController extends Controller
     // What is still missing before the event can go live.
     private function problems(Event $event): array
     {
-        $link = fn (int $step) => "/tickets/{$event->id}/edit?step={$step}";
+        $link = fn(int $step) => "/tickets/{$event->id}/edit?step={$step}";
         $owner = $event->organizer;
         $checks = [
             [! $event->category || ! $event->description, 'Complete the basics', $link(1)],
@@ -322,22 +336,50 @@ class EventController extends Controller
         ];
 
         return collect($checks)
-            ->filter(fn ($check) => $check[0])
-            ->map(fn ($check) => ['text' => $check[1], 'link' => $check[2]])
+            ->filter(fn($check) => $check[0])
+            ->map(fn($check) => ['text' => $check[1], 'link' => $check[2]])
             ->values()
             ->all();
     }
 
     // An organizer's events are reviewed until one has been approved.
+    // Every organizer event is approved by an admin before it goes live.
     private function needsReview(User $user, Event $event): bool
     {
-        if ($user->role === 'admin') {
-            return false;
+        return $user->role !== 'admin';
+    }
+
+    private function saveDays(Event $event, array $rows, bool $byDay): void
+    {
+        $fail = fn(string $key, string $message) => throw ValidationException::withMessages([$key => $message]);
+        $existing = $event->days()->lockForUpdate()->get()->keyBy(fn($d) => $d->date->format('Y-m-d'));
+
+        if ($byDay && ! $rows) {
+            $fail('days', 'Add the dates and their limits.');
         }
 
-        // Sent-back events are always checked again.
-        return $event->review_note
-            || ! Event::withTrashed()->where('user_id', $event->user_id)->whereNotNull('approved_at')->exists();
+        foreach ($rows as $i => $row) {
+            if ($row['date'] < $event->starts_at->format('Y-m-d') || $row['date'] > $event->ends_at->format('Y-m-d')) {
+                $fail("days.$i.date", 'This date is outside the event.');
+            }
+
+            $day = $existing->get($row['date']) ?? $event->days()->make(['date' => $row['date']]);
+
+            if ($row['capacity'] < (int) $day->sold) {
+                $fail("days.$i.capacity", "Already sold {$day->sold}.");
+            }
+
+            $day->capacity = $row['capacity'];
+            $day->save();
+        }
+
+        foreach ($existing->except(array_column($rows, 'date')) as $day) {
+            if ($day->sold > 0) {
+                $fail('days', 'A day with sold tickets cannot be removed.');
+            }
+
+            $day->delete();
+        }
     }
 
     // Only the owner of the event, or an admin, may open or change it.
@@ -362,6 +404,11 @@ class EventController extends Controller
                 'ends_at' => ['required', 'date', 'after:starts_at'],
                 'venue' => ['required', 'string', 'max:255'],
                 'address' => ['nullable', 'string', 'max:255'],
+                'map_query' => ['nullable', 'string', 'max:200'],
+                'by_day' => ['boolean'],
+                'days' => ['nullable', 'array', 'max:31'],
+                'days.*.date' => ['required', 'date_format:Y-m-d', 'distinct'],
+                'days.*.capacity' => ['required', 'integer', 'min:1', 'max:1000000'],
             ];
     }
 }

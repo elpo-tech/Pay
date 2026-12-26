@@ -1,3 +1,4 @@
+import ShareLink from "@/components/shared/share-link";
 import SiteLayout from "@/components/site/layout";
 import { Head, useForm } from "@inertiajs/react";
 import { useState } from "react";
@@ -10,13 +11,20 @@ export default function EventPage({ event }) {
   const [cart, setCart] = useState({});
   const add = (id, step) => setCart((c) => ({ ...c, [id]: (c[id] ?? 0) + step }));
   const form = useForm({ name: "", phone: "", email: "" });
+  const days = event.days ?? [];
+  const [dayId, setDayId] = useState(null);
+  const day = days.find((d) => d.id === dayId);
+  const chooseDay = (id) => {
+    setDayId(id);
+    setCart({});
+  };
 
   const checkout = (e) => {
     e.preventDefault();
     const items = Object.entries(cart)
       .filter(([, qty]) => qty > 0)
       .map(([id, qty]) => ({ id: Number(id), qty }));
-    form.transform((data) => ({ ...data, items }));
+    form.transform((data) => ({ ...data, items, day_id: dayId }));
     form.post(`/events/${event.slug}/checkout`, { preserveScroll: true });
   };
 
@@ -27,6 +35,7 @@ export default function EventPage({ event }) {
     return sum + (cart[type.id] ?? 0) * (cents + fee);
   }, 0);
   const count = Object.values(cart).reduce((a, b) => a + b, 0);
+  const dayFull = day ? count >= day.left : false;
 
   return (
     <div className="mx-auto grid max-w-(--breakpoint-xl) gap-10 px-4 py-10 sm:px-6 lg:grid-cols-[380px_1fr]">
@@ -44,12 +53,32 @@ export default function EventPage({ event }) {
           <h1 className="text-heading-six font-semibold text-gray-900 dark:text-white">{event.title}</h1>
           <p>{event.starts}{event.ends && ` to ${event.ends}`}</p>
           <p>{[event.venue, event.address].filter(Boolean).join(", ")}</p>
-          {/* <p className="text-sm text-gray-500">By {event.organizer}</p> */}
+          <p className="text-sm text-gray-500">By {event.organizer}</p>
+          {!event.linkOnly && typeof window !== "undefined" && (
+            <ShareLink link={`${window.location.origin}/events/${event.slug}`} title={event.title} />
+          )}
         </header>
 
         <section className="rounded-2xl border border-gray-200 p-5 dark:border-gray-800">
           <h2 className="mb-2 text-lg font-semibold text-gray-900 dark:text-white">Tickets</h2>
           {!event.onSale && <p className="mb-2 text-sm text-orange-500">Sales are not open for this event.</p>}
+
+          {days.length > 0 && (
+            <div className="mb-3">
+              <p className="mb-2 text-sm font-medium">Choose your day</p>
+              <div className="flex flex-wrap gap-2">
+                {days.map((d) => (
+                  <button key={d.id} type="button" disabled={d.left === 0 || d.past} onClick={() => chooseDay(d.id)}
+                    className={`rounded-xl border px-4 py-2 text-left text-sm disabled:opacity-50 ${dayId === d.id ? "border-brand-500 bg-brand-50 dark:bg-brand-500/10" : "border-gray-200 dark:border-gray-800"}`}>
+                    <span className="block font-semibold text-gray-900 dark:text-white">{d.label}</span>
+                    <span className={d.left === 0 ? "text-red-500" : "text-gray-500"}>
+                      {d.past ? "Passed" : d.left === 0 ? "Sold out" : `${d.left} left`}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
 
           <div className="divide-y divide-gray-200 dark:divide-gray-800">
             {event.types.map((type) => (
@@ -63,11 +92,11 @@ export default function EventPage({ event }) {
                 </div>
                 {type.max === 0 ? (
                   <span className="text-sm font-medium text-red-500">Sold out</span>
-                ) : event.onSale && (
+                ) : event.onSale && (days.length === 0 || day) && (
                   <div className="flex items-center gap-3">
                     <button type="button" className={stepper} disabled={!cart[type.id]} onClick={() => add(type.id, -1)} aria-label={`Fewer ${type.name}`}>−</button>
                     <span className="w-5 text-center">{cart[type.id] ?? 0}</span>
-                    <button type="button" className={stepper} disabled={(cart[type.id] ?? 0) >= type.max} onClick={() => add(type.id, 1)} aria-label={`More ${type.name}`}>+</button>
+                    <button type="button" className={stepper} disabled={(cart[type.id] ?? 0) >= type.max || dayFull} onClick={() => add(type.id, 1)} aria-label={`More ${type.name}`}>+</button>
                   </div>
                 )}
               </div>
@@ -101,12 +130,24 @@ export default function EventPage({ event }) {
           )}
         </section>
 
-      </div>
-      
+        {event.map && (
+          <section className="space-y-3">
+            <h2 className="text-lg font-semibold text-gray-900 dark:text-white">Getting there</h2>
+            {event.map.embed && (
+              <iframe title="Venue map" src={event.map.embed} loading="lazy" allowFullScreen referrerPolicy="no-referrer-when-downgrade"
+                className="h-72 w-full rounded-2xl border-0" />
+            )}
+            <a href={event.map.directions} target="_blank" rel="noreferrer" className="inline-block rounded-[10px] bg-brand-500 px-5 py-3 text-sm font-medium text-white">
+              Get directions
+            </a>
+          </section>
+        )}
+
         <section>
           <h2 className="mb-2 text-lg font-semibold text-gray-900 dark:text-white">About this event</h2>
           <p className="whitespace-pre-line">{event.description}</p>
         </section>
+      </div>
     </div>
   );
 }

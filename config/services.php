@@ -51,4 +51,5 @@ return [
         'callback_secret' => env('MPESA_CALLBACK_SECRET'),
     ],
 
+    'google_maps' => ['key' => env('GOOGLE_MAPS_KEY')],
 ];

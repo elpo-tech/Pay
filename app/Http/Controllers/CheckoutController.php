@@ -24,6 +24,7 @@ class CheckoutController extends Controller
             'name' => ['required', 'string', 'max:120'],
             'phone' => ['required'],
             'email' => ['nullable', 'email', 'max:255'],
+            'day_id' => ['nullable', 'integer'],
             'items' => ['required', 'array', 'min:1', 'max:20'],
             'items.*.id' => ['required', 'integer', 'distinct'],
             'items.*.qty' => ['required', 'integer', 'min:1', 'max:100'],
@@ -49,6 +50,25 @@ class CheckoutController extends Controller
 
             if ($waiting) {
                 $fail('A payment for this number is still in progress. Finish it or wait 5 minutes.');
+            }
+
+            // Events sold by day have a limit for each date.
+            $days = $event->days()->lockForUpdate()->get();
+            $day = null;
+
+            if ($days->isNotEmpty()) {
+                $day = $days->firstWhere('id', $data['day_id'] ?? null) ?? $fail('Choose a day.');
+                $wanted = array_sum(array_column($data['items'], 'qty'));
+
+                if ($day->date->lt(today())) {
+                    $fail('That day has passed.');
+                }
+
+                if ($day->sold + $wanted > $day->capacity) {
+                    $fail($day->capacity > $day->sold ? 'Only ' . ($day->capacity - $day->sold) . ' left for that day.' : 'That day is sold out.');
+                }
+
+                $day->increment('sold', $wanted);
             }
 
             $items = [];
@@ -89,6 +109,7 @@ class CheckoutController extends Controller
 
             return Order::create([
                 'event_id' => $event->id,
+                'event_day_id' => $day?->id,
                 'reference' => Str::random(32),
                 'name' => $data['name'],
                 'phone' => $data['phone'],
@@ -121,6 +142,14 @@ class CheckoutController extends Controller
 
     public function show(Order $order, Payments $payments)
     {
+        if ($order->campaign_id) {
+            return redirect("/donations/{$order->reference}");
+        }
+
+        if ($order->contest_id) {
+            return redirect("/votes/{$order->reference}");
+        }
+
         $payments->refresh($order);
         $order->refresh();
         $event = $order->event;
@@ -134,10 +163,11 @@ class CheckoutController extends Controller
                 'slug' => $event->slug,
                 'starts' => $event->starts_at?->format('D, j M Y, g:i A'),
                 'venue' => $event->venue,
-                'tickets' => $order->tickets()->with('type')->get()->map(fn (Ticket $ticket) => [
+                'tickets' => $order->tickets()->with('type', 'day')->get()->map(fn (Ticket $ticket) => [
                     'code' => $ticket->code,
                     'token' => $ticket->token(),
                     'type' => $ticket->type->name,
+                    'day' => $ticket->day?->date->format('D, j M Y'),
                     'admits' => $ticket->admits,
                 ]),
             ],

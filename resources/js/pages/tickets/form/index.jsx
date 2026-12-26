@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import PosterStep from "./poster-step";
 import TicketsStep from "./tickets-step";
 import ReviewStep from "./review-step";
+import VenueExtras from "./venue-extras";
 
 const card = "rounded-2xl border border-gray-200 bg-white dark:border-gray-800 dark:bg-white/3";
 const control = "w-full rounded-[10px] border border-gray-300 bg-white px-4 py-2.5 text-sm text-gray-800 outline-hidden focus:border-brand-300 focus:ring-3 focus:ring-brand-500/20 dark:border-gray-700 dark:bg-gray-900 dark:text-white/90 dark:[color-scheme:dark]";
@@ -69,6 +70,9 @@ export default function EventForm({ event, step, categories }) {
     ends_at: event?.ends_at ?? "",
     venue: event?.venue ?? "",
     address: event?.address ?? "",
+    map_query: event?.map_query ?? "",
+    by_day: (event?.days?.length ?? 0) > 0,
+    days: event?.days ?? [],
   });
 
   const bind = (name) => ({
@@ -126,7 +130,7 @@ export default function EventForm({ event, step, categories }) {
                       <legend className="mb-1.5 text-sm font-medium text-gray-700 dark:text-gray-300">Who can see it?</legend>
                       <div className="grid gap-3 sm:grid-cols-2">
                         {[
-                          ["public", "Public", "Listed on the ELPO PAY website."],
+                          ["public", "Public", "Listed on the ELPO Pay website."],
                           ["link", "Link only", "Only people with your link."],
                         ].map(([value, name, text]) => (
                           <label key={value} className={`cursor-pointer rounded-xl border p-4 ${form.data.visibility === value ? "border-brand-500 bg-brand-50 dark:bg-brand-500/10" : "border-gray-200 dark:border-gray-800"}`}>
@@ -153,11 +157,12 @@ export default function EventForm({ event, step, categories }) {
                       </Field>
                     </div>
                     <Field title="Venue" error={form.errors.venue}>
-                      <Input {...bind("venue")} placeholder="KICC Grounds" />
+                      <Input {...bind("venue")} placeholder="Chuka University Grounds" />
                     </Field>
                     <Field title="Directions or address" hint="Optional" error={form.errors.address}>
                       <Input {...bind("address")} placeholder="Next to the main gate" />
                     </Field>
+                    <VenueExtras form={form} />
                   </>
                 )}
               </div>

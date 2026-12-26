@@ -3,7 +3,7 @@ import axios from "axios";
 import { Html5Qrcode } from "html5-qrcode";
 import { useEffect, useRef, useState } from "react";
 
-const colors = { VALID: "bg-green-600", "WRONG EVENT": "bg-amber-500" };
+const colors = { VALID: "bg-green-600", "WRONG EVENT": "bg-amber-500", "WRONG DAY": "bg-amber-500" };
 
 export default function Scan({ token, staff, event }) {
   const [result, setResult] = useState(null);
