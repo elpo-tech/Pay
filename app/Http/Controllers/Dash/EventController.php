@@ -276,7 +276,7 @@ class EventController extends Controller
         abort_unless($event->status === 'published', 409);
 
         $event->forceFill(['status' => 'paused'])->save();
-        $this->tellOrganizer($event, 'Event paused', "{$event->title} has been paused by ELPO Pay.");
+        $this->tellOrganizer($event, 'Event paused', "{$event->title} has been paused by ELPO PAY.");
 
         return back()->with('success', 'Event paused.');
     }
@@ -308,7 +308,7 @@ class EventController extends Controller
         $event->delete(); // hidden, but kept in the database
 
         if ($isAdmin && $event->user_id !== $request->user()->id) {
-            $this->tellOrganizer($event, 'Event deleted', "{$event->title} was removed by ELPO Pay.", '/tickets');
+            $this->tellOrganizer($event, 'Event deleted', "{$event->title} was removed by ELPO PAY.", '/tickets');
         }
 
         return redirect('/tickets')->with('success', 'Event deleted.');

@@ -55,8 +55,10 @@ Route::post('/scan/{token}', [ScanController::class, 'check'])->middleware('thro
 //For payments
 Route::post('/payments/callback/{secret}', [CheckoutController::class, 'callback']);
 
+//Terms
 Route::get('/terms', [WebSite::class, 'terms']);
 Route::get('/privacy', [WebSite::class, 'privacy']);
+Route::get('/cookies', [WebSite::class, 'cookies']);
 
 //Authentication routes
 Route::middleware('guest')->group(function () {

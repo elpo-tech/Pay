@@ -116,14 +116,16 @@ class Payments
     // Asks Safaricom about a payment whose callback has not arrived.
     public function refresh(Order $order): void
     {
-        if ($order->status !== 'pending'
+        if (
+            $order->status !== 'pending'
             || $order->created_at->gt(now()->subSeconds(20))
-            || ! Cache::add("stk-query:{$order->id}", true, 15)) {
+            || ! Cache::add("stk-query:{$order->id}", true, 15)
+        ) {
             return;
         }
 
         $code = $order->checkout_request_id
-            ? rescue(fn () => $this->mpesa->query($order->checkout_request_id))
+            ? rescue(fn() => $this->mpesa->query($order->checkout_request_id))
             : null;
 
         if ($code === '0') {
@@ -178,18 +180,18 @@ class Payments
         $campaign = $order->campaign;
         $text = 'We received your KES ' . number_format($order->total_cents / 100) . " for {$campaign->title}. Thank you.";
 
-        rescue(fn () => Sms::send($order->phone, "ELPO Pay: {$text}"));
+        rescue(fn() => Sms::send($order->phone, "ELPO PAY: {$text}"));
 
         if ($order->email) {
-            rescue(fn () => Mail::send('emails.notice', [
+            rescue(fn() => Mail::send('emails.notice', [
                 'heading' => 'Donation receipt',
                 'name' => $order->name,
                 'body' => $text . ($order->mpesa_receipt ? " M-Pesa code {$order->mpesa_receipt}." : ''),
                 'url' => config('app.url') . "/campaigns/{$campaign->slug}",
-            ], fn ($message) => $message->to($order->email)->subject('Your donation receipt')));
+            ], fn($message) => $message->to($order->email)->subject('Your donation receipt')));
         }
 
-        rescue(fn () => $campaign->organizer->notify(
+        rescue(fn() => $campaign->organizer->notify(
             new EventNotice('New donation', 'KES ' . number_format($order->items[0]['amount'] / 100) . " for {$campaign->title}.", "/fund/{$campaign->id}")
         ));
     }
@@ -248,11 +250,11 @@ class Payments
         });
 
         if ($outcome === 'late') {
-            User::where('role', 'admin')->get()->each(fn ($admin) => rescue(fn () => $admin->notify(
+            User::where('role', 'admin')->get()->each(fn($admin) => rescue(fn() => $admin->notify(
                 new EventNotice('Refund needed', "Vote payment from {$order->phone} arrived too late to count (order {$order->id}).")
             )));
         } elseif ($outcome) {
-            rescue(fn () => Sms::send($order->phone, "ELPO Pay: we counted {$outcome}. Thank you."));
+            rescue(fn() => Sms::send($order->phone, "ELPO PAY: we counted {$outcome}. Thank you."));
         }
     }
 
@@ -262,15 +264,15 @@ class Payments
         $url = config('app.url') . "/orders/{$order->reference}";
 
         // A failed message must not lose the ticket.
-        rescue(fn () => Sms::send($order->phone, "Your tickets for {$title}: {$url}"));
+        rescue(fn() => Sms::send($order->phone, "Your tickets for {$title}: {$url}"));
 
         if ($order->email) {
-            rescue(fn () => Mail::send('emails.notice', [
+            rescue(fn() => Mail::send('emails.notice', [
                 'heading' => 'Your tickets',
                 'name' => $order->name,
                 'body' => "Your tickets for {$title} are ready. Open the link and show the QR code at the gate.",
                 'url' => $url,
-            ], fn ($message) => $message->to($order->email)->subject("Your tickets: {$title}")));
+            ], fn($message) => $message->to($order->email)->subject("Your tickets: {$title}")));
         }
     }
 }

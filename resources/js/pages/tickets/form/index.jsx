@@ -203,7 +203,7 @@ export default function EventForm({ event, step, categories }) {
                                                     [
                                                         "public",
                                                         "Public",
-                                                        "Listed on the ELPO Pay website.",
+                                                        "Listed on the ELPO PAY website.",
                                                     ],
                                                     [
                                                         "link",

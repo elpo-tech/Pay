@@ -79,7 +79,7 @@ class LogReg extends Controller
 
 
         return redirect('/dashboard')
-            ->with('success', 'Registration successful. Welcome to ELPO Pay, ' . $user->first_name . '!');
+            ->with('success', 'Registration successful. Welcome to ELPO PAY, ' . $user->first_name . '!');
     }
 
     public function login(Request $request): RedirectResponse

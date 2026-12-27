@@ -29,7 +29,7 @@ class VotingController extends Controller
                 ->where('ends_at', '>', now())
                 ->orderBy('ends_at')
                 ->paginate(12)
-                ->through(fn (Contest $c) => [
+                ->through(fn(Contest $c) => [
                     'slug' => $c->slug,
                     'title' => $c->title,
                     'banner' => $c->banner_path ? "/storage/{$c->banner_path}" : null,
@@ -60,13 +60,13 @@ class VotingController extends Controller
                 'linkOnly' => $contest->visibility === 'link',
             ],
             // Published final results never change.
-            'categories' => $contest->final_results ?? $contest->categories()->with('nominees')->orderBy('id')->get()->map(fn ($c) => [
+            'categories' => $contest->final_results ?? $contest->categories()->with('nominees')->orderBy('id')->get()->map(fn($c) => [
                 'id' => $c->id,
                 'name' => $c->name,
                 'nominees' => $c->nominees
                     ->sortBy($showRanks ? [['votes_count', 'desc'], ['id', 'asc']] : 'id')
                     ->values()
-                    ->map(fn ($n, $i) => [
+                    ->map(fn($n, $i) => [
                         ...$n->only('id', 'name', 'bio', 'code'),
                         'photo' => $n->photo_path ? "/storage/{$n->photo_path}" : null,
                         'votes' => $showCounts ? $n->votes_count : null,
@@ -87,15 +87,17 @@ class VotingController extends Controller
         $this->ensureNotVoted($nominee, $phone);
 
         // Limits SMS costs and stops someone flooding a number.
-        if (! RateLimiter::attempt("vote-otp:{$phone}", 3, fn () => true, 600)
-            || ! RateLimiter::attempt('vote-otp-ip:' . $request->ip(), 30, fn () => true, 3600)) {
+        if (
+            ! RateLimiter::attempt("vote-otp:{$phone}", 3, fn() => true, 600)
+            || ! RateLimiter::attempt('vote-otp-ip:' . $request->ip(), 30, fn() => true, 3600)
+        ) {
             throw ValidationException::withMessages(['phone' => 'Too many codes. Try again later.']);
         }
 
         $code = (string) random_int(100000, 999999);
         Cache::put("vote-otp:{$contest->id}:{$phone}", Hash::make($code), 300);
         RateLimiter::clear("vote-check:{$contest->id}:{$phone}");
-        Sms::send($phone, "Your ELPO Pay voting code is {$code}.");
+        Sms::send($phone, "Your ELPO PAY voting code is {$code}.");
 
         return back()->with('success', 'Code sent.');
     }
@@ -108,7 +110,7 @@ class VotingController extends Controller
         $key = "vote-otp:{$contest->id}:{$phone}";
         $hash = Cache::get($key);
 
-        if (! $hash || ! RateLimiter::attempt("vote-check:{$contest->id}:{$phone}", 5, fn () => true, 300)) {
+        if (! $hash || ! RateLimiter::attempt("vote-check:{$contest->id}:{$phone}", 5, fn() => true, 300)) {
             throw ValidationException::withMessages(['code' => 'Code expired. Request a new one.']);
         }
 

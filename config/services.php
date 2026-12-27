@@ -51,5 +51,13 @@ return [
         'callback_secret' => env('MPESA_CALLBACK_SECRET'),
     ],
 
+    'sms' => [
+        'driver' => env('SMS_DRIVER', 'log'),
+        'user_id' => env('HOSTPINNACLE_USER_ID'),
+        'password' => env('HOSTPINNACLE_PASSWORD'),
+        'api_key' => env('HOSTPINNACLE_API_KEY'),
+        'sender_id' => env('HOSTPINNACLE_SENDER_ID'),
+    ],
+
     'google_maps' => ['key' => env('GOOGLE_MAPS_KEY')],
 ];

@@ -72,7 +72,21 @@ class WebSite extends Controller
 
         $onSale = $event->status === 'published' && ($event->ends_at ?? $event->starts_at)->isFuture();
 
+        // Same organizer counts most, then category, then venue.
+        $related = $this->upcoming()
+            ->whereKeyNot($event->id)
+            ->reorder()
+            ->orderByRaw(
+                '(case when user_id = ? then 3 else 0 end) + (case when category = ? then 2 else 0 end) + (case when venue = ? then 1 else 0 end) desc',
+                [$event->user_id, $event->category, $event->venue],
+            )
+            ->orderBy('starts_at')
+            ->take(4)
+            ->get()
+            ->map(fn($e) => $this->card($e));
+
         return Inertia::render('site/event', [
+            'related' => $related,
             'event' => [
                 ...$this->card($event->load('ticketTypes')),
                 'description' => $event->description,
@@ -114,6 +128,11 @@ class WebSite extends Controller
     public function privacy()
     {
         return inertia('legal', ['type' => 'privacy']);
+    }
+
+    public function cookies()
+    {
+        return inertia('legal', ['type' => 'cookies']);
     }
 
     // Public, published events that have not finished, soonest first.

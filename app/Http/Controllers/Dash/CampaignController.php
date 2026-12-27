@@ -30,20 +30,20 @@ class CampaignController extends Controller
         $sort = ['title' => 'title', 'raised' => 'raised_cents', 'deadline' => 'deadline', 'status' => 'status'][$filters['sort'] ?? ''] ?? 'created_at';
         $direction = ($filters['direction'] ?? '') === 'asc' ? 'asc' : 'desc';
 
-        $query = Campaign::query()->when(! $isAdmin, fn ($q) => $q->where('user_id', $user->id));
+        $query = Campaign::query()->when(! $isAdmin, fn($q) => $q->where('user_id', $user->id));
 
         $campaigns = (clone $query)
             ->with('organizer')
-            ->when($search, fn ($q) => $q->where(fn ($q) => $q
+            ->when($search, fn($q) => $q->where(fn($q) => $q
                 ->whereLike('title', "%{$search}%")
                 ->orWhereLike('beneficiary_name', "%{$search}%")
-                ->when($isAdmin, fn ($q) => $q->orWhereHas('organizer', fn ($q) => $q->whereLike('name', "%{$search}%")))))
-            ->when($filters['status'] ?? null, fn ($q, $status) => $q->where('status', $status))
+                ->when($isAdmin, fn($q) => $q->orWhereHas('organizer', fn($q) => $q->whereLike('name', "%{$search}%")))))
+            ->when($filters['status'] ?? null, fn($q, $status) => $q->where('status', $status))
             ->orderBy($sort, $direction)
             ->orderByDesc('id')
             ->paginate(10)
             ->withQueryString()
-            ->through(fn (Campaign $c) => [
+            ->through(fn(Campaign $c) => [
                 'id' => $c->id,
                 'title' => $c->title,
                 'organizer' => $c->organizer->name,
@@ -110,13 +110,13 @@ class CampaignController extends Controller
             'filters' => (object) $filters,
             'donations' => Order::where('campaign_id', $campaign->id)
                 ->where('status', 'paid')
-                ->when($search, fn ($q) => $q->where(fn ($q) => $q
+                ->when($search, fn($q) => $q->where(fn($q) => $q
                     ->whereLike('name', "%{$search}%")
                     ->orWhereLike('mpesa_receipt', "%{$search}%")))
                 ->orderBy($sort, $direction)
                 ->paginate(15)
                 ->withQueryString()
-                ->through(fn (Order $o) => [
+                ->through(fn(Order $o) => [
                     'id' => $o->id,
                     'name' => $o->name . ($o->anonymous ? ' (anonymous to public)' : ''),
                     'phone' => substr($o->phone, 0, 6) . '***' . substr($o->phone, -3),
@@ -166,15 +166,15 @@ class CampaignController extends Controller
             $url = config('app.url') . "/campaigns/{$campaign->slug}";
 
             foreach ($donors as $donor) {
-                rescue(fn () => Sms::send($donor->phone, "New update on {$campaign->title}: {$url}"));
+                rescue(fn() => Sms::send($donor->phone, "New update on {$campaign->title}: {$url}"));
 
                 if ($donor->email) {
-                    rescue(fn () => Mail::send('emails.notice', [
+                    rescue(fn() => Mail::send('emails.notice', [
                         'heading' => 'Campaign update',
                         'name' => $donor->name,
                         'body' => "There is a new update on {$campaign->title}.",
                         'url' => $url,
-                    ], fn ($message) => $message->to($donor->email)->subject("Update: {$campaign->title}")));
+                    ], fn($message) => $message->to($donor->email)->subject("Update: {$campaign->title}")));
                 }
             }
         });
@@ -202,7 +202,7 @@ class CampaignController extends Controller
         if ($this->needsReview($request->user(), $campaign)) {
             $campaign->forceFill(['status' => 'pending_review', 'review_note' => null])->save();
 
-            User::where('role', 'admin')->get()->each(fn ($admin) => rescue(fn () => $admin->notify(
+            User::where('role', 'admin')->get()->each(fn($admin) => rescue(fn() => $admin->notify(
                 new EventNotice('Campaign to review', "{$campaign->title} is waiting for approval.", "/fund/{$campaign->id}")
             )));
 
@@ -238,7 +238,7 @@ class CampaignController extends Controller
     {
         abort_unless($campaign->status === 'published', 409);
 
-        return $this->move($campaign, ['status' => 'paused'], 'Campaign paused', 'has been paused by ELPO Pay.');
+        return $this->move($campaign, ['status' => 'paused'], 'Campaign paused', 'has been paused by ELPO PAY.');
     }
 
     public function resume(Campaign $campaign)
@@ -268,8 +268,8 @@ class CampaignController extends Controller
         $campaign->delete();
 
         if ($isAdmin && $campaign->user_id !== $request->user()->id) {
-            rescue(fn () => $campaign->organizer->notify(
-                new EventNotice('Campaign deleted', "{$campaign->title} was removed by ELPO Pay.", '/fund')
+            rescue(fn() => $campaign->organizer->notify(
+                new EventNotice('Campaign deleted', "{$campaign->title} was removed by ELPO PAY.", '/fund')
             ));
         }
 
@@ -280,7 +280,7 @@ class CampaignController extends Controller
     {
         $campaign->forceFill($changes)->save();
 
-        rescue(fn () => $campaign->organizer->notify(
+        rescue(fn() => $campaign->organizer->notify(
             new EventNotice($title, "{$campaign->title} {$message}", "/fund/{$campaign->id}")
         ));
 
@@ -350,7 +350,7 @@ class CampaignController extends Controller
         // New documents replace the old set.
         if ($request->hasFile('documents')) {
             Storage::disk('local')->delete(collect($campaign->documents)->pluck('path')->all());
-            $campaign->documents = collect($request->file('documents'))->map(fn ($file) => [
+            $campaign->documents = collect($request->file('documents'))->map(fn($file) => [
                 'name' => $file->getClientOriginalName(),
                 'path' => $file->store('campaign-documents', 'local'), // not publicly reachable
             ])->values()->all();

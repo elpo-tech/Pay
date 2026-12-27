@@ -445,7 +445,7 @@ export default function HomePage({ isAdmin, cards, chart, target, recent }) {
 
     return (
         <>
-            <PageMeta title="Dashboard" description="Your ELPO Pay dashboard" />
+            <PageMeta title="Dashboard" description="Your ELPO PAY dashboard" />
 
             <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                 <div>
@@ -454,7 +454,7 @@ export default function HomePage({ isAdmin, cards, chart, target, recent }) {
                     </h1>
                     <p className={muted}>
                         {isAdmin
-                            ? "Everything across ELPO Pay."
+                            ? "Everything across ELPO PAY."
                             : "Here is how you are doing."}
                     </p>
                 </div>

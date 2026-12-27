@@ -63,7 +63,7 @@ class ProfileController extends Controller
 
         Cache::put("otp:{$user->id}", ['phone' => $data['phone'], 'hash' => Hash::make($code)], 300);
         RateLimiter::clear("otp-check:{$user->id}");
-        Sms::send($data['phone'], "Your ELPO Pay code is {$code}. It expires in 5 minutes.");
+        Sms::send($data['phone'], "Your ELPO PAY code is {$code}. It expires in 5 minutes.");
 
         return back();
     }

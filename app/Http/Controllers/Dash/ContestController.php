@@ -21,24 +21,26 @@ class ContestController extends Controller
         $sort = ['title' => 'title', 'closes' => 'ends_at', 'status' => 'status', 'votes' => 'votes'][$filters['sort'] ?? ''] ?? 'created_at';
         $direction = ($filters['direction'] ?? '') === 'asc' ? 'asc' : 'desc';
 
-        $query = Contest::query()->when(! $isAdmin, fn ($q) => $q->where('user_id', $user->id));
+        $query = Contest::query()->when(! $isAdmin, fn($q) => $q->where('user_id', $user->id));
 
         $contests = (clone $query)
             ->with('organizer')
             ->withCount('nominees')
             ->withSum('nominees as votes', 'votes_count')
-            ->when($search, fn ($q) => $q->where(fn ($q) => $q
+            ->when($search, fn($q) => $q->where(fn($q) => $q
                 ->whereLike('title', "%{$search}%")
-                ->when($isAdmin, fn ($q) => $q->orWhereHas('organizer', fn ($q) => $q->whereLike('name', "%{$search}%")))))
-            ->when($filters['status'] ?? null, fn ($q, $status) => $q->where('status', $status))
+                ->when($isAdmin, fn($q) => $q->orWhereHas('organizer', fn($q) => $q->whereLike('name', "%{$search}%")))))
+            ->when($filters['status'] ?? null, fn($q, $status) => $q->where('status', $status))
             // A contest with no nominees has no vote total, so treat it as zero.
-            ->when($sort === 'votes',
-                fn ($q) => $q->orderByRaw("coalesce((select sum(votes_count) from nominees where nominees.contest_id = contests.id), 0) {$direction}"),
-                fn ($q) => $q->orderBy($sort, $direction))
+            ->when(
+                $sort === 'votes',
+                fn($q) => $q->orderByRaw("coalesce((select sum(votes_count) from nominees where nominees.contest_id = contests.id), 0) {$direction}"),
+                fn($q) => $q->orderBy($sort, $direction)
+            )
             ->orderByDesc('id')
             ->paginate(10)
             ->withQueryString()
-            ->through(fn (Contest $c) => [
+            ->through(fn(Contest $c) => [
                 'id' => $c->id,
                 'title' => $c->title,
                 'organizer' => $c->organizer->name,
@@ -116,8 +118,8 @@ class ContestController extends Controller
         $contest->delete();
 
         if ($isAdmin && $contest->user_id !== $user->id) {
-            rescue(fn () => $contest->organizer->notify(
-                new EventNotice('Contest deleted', "{$contest->title} was removed by ELPO Pay.", '/vote')
+            rescue(fn() => $contest->organizer->notify(
+                new EventNotice('Contest deleted', "{$contest->title} was removed by ELPO PAY.", '/vote')
             ));
         }
 

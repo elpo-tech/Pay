@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 const SHOW_AFTER_MS = 300; // quick page changes never show the loader
 const MIN_VISIBLE_MS = 400; // once shown, it stays long enough not to flicker
 
-// Full-screen loader with the ELPO Pay logo. It replaces Inertia's thin
+// Full-screen loader with the ELPO PAY logo. It replaces Inertia's thin
 // blue progress line and appears whenever a page takes a moment to open.
 export default function PageLoader() {
     const [visible, setVisible] = useState(false);

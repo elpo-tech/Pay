@@ -132,12 +132,12 @@ class RegisterTest extends TestCase
 
         $this->post('/signup', $this->valid());
 
-        $this->get('/dashboard')->assertInertia(fn (Assert $page) => $page
+        $this->get('/dashboard')->assertInertia(fn(Assert $page) => $page
             ->component('main/dashboard/home', false)
-            ->where('notice.success', 'Registration successful. Welcome to ELPO Pay, Wanjiku!'));
+            ->where('notice.success', 'Registration successful. Welcome to ELPO PAY, Wanjiku!'));
 
         // Second visit: the message is gone.
-        $this->get('/dashboard')->assertInertia(fn (Assert $page) => $page
+        $this->get('/dashboard')->assertInertia(fn(Assert $page) => $page
             ->where('notice.success', null));
     }
 
@@ -145,11 +145,11 @@ class RegisterTest extends TestCase
     {
         $this->withoutVite();
 
-        $this->get('/')->assertInertia(fn (Assert $page) => $page->where('auth.user', null));
+        $this->get('/')->assertInertia(fn(Assert $page) => $page->where('auth.user', null));
 
         $this->post('/signup', $this->valid());
 
-        $this->get('/')->assertInertia(fn (Assert $page) => $page
+        $this->get('/')->assertInertia(fn(Assert $page) => $page
             ->where('auth.user.email', 'wanjiku@example.com')
             ->where('auth.user.role', 'organizer')
             ->missing('auth.user.password'));

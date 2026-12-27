@@ -25,12 +25,14 @@ class CheckoutController extends Controller
             'phone' => ['required'],
             'email' => ['nullable', 'email', 'max:255'],
             'day_id' => ['nullable', 'integer'],
+            'terms' => ['accepted'],
             'items' => ['required', 'array', 'min:1', 'max:20'],
             'items.*.id' => ['required', 'integer', 'distinct'],
             'items.*.qty' => ['required', 'integer', 'min:1', 'max:100'],
         ], [
             'phone.required' => 'Enter a valid Kenyan number.',
             'items.required' => 'Choose at least one ticket.',
+            'terms.accepted' => 'Please accept the Terms and Conditions.',
         ]);
 
         abort_unless(

@@ -5,207 +5,188 @@ export const docs = {
       {
         "title": "1. About these Terms",
         "points": [
-          "ELPO Pay (\"**ELPO Pay**\", \"**we**\", \"**us**\") is operated by **[COMPANY LEGAL NAME]**, trading as ELPO TECH, of [ADDRESS], Kenya, KRA PIN [PIN].",
-          "**\"Platform\"** means the ELPO Pay website, apps and services.",
-          "**\"Organizer\"** means anyone who creates an event, campaign or contest.",
-          "**\"Supporter\"** means anyone who buys a ticket, donates or votes.",
-          "**\"Tickets\"**, **\"Fund\"** and **\"Vote\"** are the three products described on the Platform.",
-          "By using the Platform, you agree to these Terms and our Privacy Policy. If you do not agree, do not use the Platform."
+          "ELPO PAY is a product of ELPO TECH COMPANY (registration number [REGISTRATION NUMBER], KRA PIN [PIN]), of [PHYSICAL ADDRESS], Kenya. In these Terms, “ELPO PAY”, “we” and “us” mean ELPO TECH COMPANY.",
+          "These Terms apply to our website and services. By using them you agree to these Terms. Our Privacy Policy and Cookie Policy explain how we handle your information.",
+          "If you do not agree, do not use ELPO PAY."
         ]
       },
       {
-        "title": "2. Eligibility",
+        "title": "2. Meaning of words",
         "points": [
-          "You must be **18 or older** to create an organizer account, publish anything or receive payouts.",
-          "Anyone may browse. Supporters under 18 should use the Platform only with a parent or guardian's permission.",
-          "You must give accurate information and keep it up to date."
+          "**Organizer:** a person or organization that creates an event, campaign or contest.",
+          "**Supporter:** a person who buys a ticket, donates or votes.",
+          "**Listing:** an event, campaign or contest on ELPO PAY.",
+          "**Commission:** our fee on a paid transaction.",
+          "**Wallet:** the record of money we owe an Organizer. It is not a bank account or e-money account."
         ]
       },
       {
-        "title": "3. Accounts and verification",
+        "title": "3. Who may use ELPO PAY",
         "points": [
-          "Supporters do not need an account. A phone number is enough.",
-          "Organizers must register and verify their phone number by OTP.",
-          "To publish items or receive payouts, organizers must complete identity verification (KYC). We may ask for your full name, national ID number, KRA PIN, business registration documents and other proof.",
-          "You are responsible for everything done through your account. Keep your login and OTPs private. Tell us at once if you think your account was misused.",
-          "One person or business should not run duplicate accounts to avoid limits, reviews or bans."
+          "You must be at least 18 to create an account, publish a listing or receive money.",
+          "A person under 18 may buy, donate or vote only with the permission of a parent or guardian.",
+          "You must give true, complete and current information."
         ]
       },
       {
-        "title": "4. Our role",
+        "title": "4. Accounts and verification",
         "points": [
-          "ELPO Pay is a **technology platform**. We provide the tools to sell tickets, raise funds and run voting.",
-          "**We are not the organizer** of any event, campaign or contest, and we are not a party to the agreement between an Organizer and a Supporter.",
-          "Organizers are solely responsible for their events, campaigns and contests, including delivering what they promise, complying with the law, and obtaining permits and licences.",
-          "We are not a bank. Payments are processed through licensed payment service providers. We do not pay interest on wallet balances.",
-          "We do not guarantee that any campaign will reach its goal, that any event will happen, or that any contest result is endorsed by us."
+          "Supporters do not need an account. Organizers register with an email address or Google sign-in.",
+          "Before publishing or receiving money, an Organizer must verify a phone number and give identity details. We may ask for further documents at any time.",
+          "Keep your password and codes private. You are responsible for activity on your account and must tell us promptly if you suspect misuse.",
+          "Do not open extra accounts to avoid limits, reviews or suspension."
         ]
       },
       {
-        "title": "5. Fees and payments",
+        "title": "5. Our role",
         "points": [
-          "**Commission:** ELPO Pay charges **5% of the base price** on every paid ticket, every donation and every paid vote.",
-          "**Free items:** free tickets and free votes carry no fee.",
-          "**Who pays:** the Organizer chooses whether the 5% is deducted from their earnings or added to the Supporter's price. The total is shown before payment. Donors may also choose to cover the fee.",
-          "ELPO Pay pays the payment provider charges out of its commission. We may change this, with notice (see section 19).",
-          "Payments are in **Kenya Shillings**, by M-Pesa. Other methods may be added.",
-          "Taxes (including VAT on our fees where applicable) are included or added as shown at checkout. Organizers are responsible for their own taxes.",
-          "A payment is final only when we receive confirmation from the payment provider. If you were charged but did not receive your ticket, donation receipt or votes, contact us with your M-Pesa receipt number."
+          "ELPO PAY provides technology to list, sell, raise money and run votes. We are not the organizer, promoter, venue, beneficiary or judge of any listing.",
+          "The agreement about an event, cause or contest is between the Organizer and the Supporter.",
+          "We are not a bank. Payments are handled by licensed payment providers. We do not pay interest on wallet balances."
         ]
       },
       {
-        "title": "6. Wallet and payouts (Organizers)",
+        "title": "6. Review and publishing of listings",
         "points": [
-          "Earnings are credited to your ELPO Pay wallet after we deduct our commission.",
-          "Earnings are first held as **pending**, then released as **available** after a holding period (for example, 24 hours after an event ends).",
-          "Payouts go **only to an account in your own verified name**. We may refuse a payout where the names do not match.",
-          "Minimum payout, approval limits and processing times are shown in your dashboard.",
-          "We may **delay, hold or reverse** a payout or freeze a wallet if we suspect fraud, if a dispute or refund claim is pending, if you breach these Terms, or if we are required to by law.",
-          "If we pay out money that must later be refunded or reversed (for example, an event is cancelled), **you owe us that amount**. We may deduct it from future earnings."
+          "We may review a listing before it goes live. Every event is reviewed. An Organizer’s first campaign or contest is reviewed.",
+          "We may approve, reject, send back, pause or remove a listing that breaks these Terms or the law, or that puts people or money at risk.",
+          "Approval does not mean that we endorse a listing or have confirmed that every statement in it is true."
         ]
       },
       {
-        "title": "7. Ticket terms (for ticket buyers)",
+        "title": "7. Fees and payments",
         "points": [
-          "A ticket is a **licence to attend a specific event**. It is not property that can be resold.",
-          "**Entry:** your ticket is checked by scanning its QR code at the gate. **Each ticket works once.** After a successful scan, the same ticket cannot be used again. A screenshot or copy of a used ticket will be refused.",
-          "Group tickets admit up to the number shown on the ticket.",
-          "Keep your ticket link private. Anyone who scans your QR code first gets in, and we cannot replace a ticket that has been used.",
-          "Bring any ID or items the event requires. The Organizer may refuse entry for age limits, safety, or breach of venue rules.",
-          "**Resale** of tickets on or through the Platform is not allowed. We may cancel resold or fraudulently obtained tickets without refund.",
-          "**Refunds** follow the Organizer's refund policy shown on the event page. If an event is **cancelled**, you are entitled to a full refund (including fees) to the number that paid, normally within 7 days.",
-          "If an event is **postponed**, your ticket remains valid for the new date. You may request a refund within 14 days of the announcement.",
-          "If an event changes venue or lineup, the Organizer, not ELPO Pay, is responsible to you. We will pass on notices.",
-          "Attending an event is at your own risk. ELPO Pay is not responsible for what happens at the event."
+          "Our commission is **5% of the base price** of each paid ticket, donation or vote. Free tickets and free votes carry no commission.",
+          "The Organizer chooses, where offered, whether the commission comes out of their earnings or is added to the Supporter’s price. Donors may choose to cover it. The amount to pay is shown before payment.",
+          "Payments are in Kenya Shillings through M-Pesa. Other methods may be added. M-Pesa takes whole shillings, so a total with cents is rounded up.",
+          "A payment is complete only when the payment provider confirms it. If you paid and received nothing, contact us with your M-Pesa code.",
+          "Each party is responsible for its own taxes. Any tax we must charge on our fees will be shown or included as the law requires."
         ]
       },
       {
-        "title": "8. Event Organizer terms",
+        "title": "8. Ticket buyers",
         "points": [
-          "You confirm you have the right to hold the event and sell tickets, and all required permits and licences.",
-          "Your event description, dates, venue and prices must be accurate. Tell us promptly of any change and we will notify ticket holders.",
-          "You must **honour all valid tickets**. Do not oversell beyond the venue's lawful capacity.",
-          "You are responsible for gate staff you appoint and for how they use the scanner.",
-          "You must not sell the same inventory outside the Platform in a way that causes double admission unless you manage that yourself.",
-          "If you cancel, you must allow refunds in full. We may refund buyers directly and recover the cost from you."
+          "A ticket is a permission to attend a particular event, and for events sold by day, on the chosen date only.",
+          "Entry is checked by QR code. Each ticket admits only the number of people shown on it. A used ticket or a copy of one will be refused.",
+          "Keep your ticket link private. The first valid scan is accepted, and we are not responsible for a ticket you shared.",
+          "Tickets may not be resold on or through ELPO PAY. We may cancel tickets obtained by fraud.",
+          "The Organizer may refuse entry for reasons of age, safety or venue rules that are lawfully applied.",
+          "Temporary holds on tickets or places during payment are released if payment is not completed."
         ]
       },
       {
-        "title": "9. Fundraising terms (for donors)",
+        "title": "9. Event Organizers",
         "points": [
-          "Donations are **voluntary gifts to the Organizer**, not to ELPO Pay.",
-          "We review campaigns, but **we cannot verify every claim**. Donate only to people and causes you trust.",
-          "Donations are **non-refundable**, except for fraud, or an accidental payment you report within 24 hours while the funds have not been withdrawn.",
-          "If you choose to give anonymously, your name will not be shown publicly. The Organizer and ELPO Pay may still see it, and we may share it with authorities where the law requires.",
-          "A donation is not a purchase and gives no ownership, return or tax receipt unless the Organizer provides one.",
-          "You can report a campaign you believe is false or abusive using the Report button."
+          "You must have the right to hold the event and all required permits and licences.",
+          "Event details, prices, dates, venue, map location and limits must be accurate. Tell us promptly about any change.",
+          "Honour every valid ticket and do not sell beyond the lawful capacity of the venue.",
+          "Give gate scanning links only to people you trust. You are responsible for what they do with them."
         ]
       },
       {
-        "title": "10. Campaign Organizer terms",
+        "title": "10. Donors",
         "points": [
-          "The campaign must be truthful. You must not mislead donors about who you are, who benefits, or how funds will be used.",
-          "You must use funds for the stated purpose. If the purpose changes or cannot be met, tell donors and, where appropriate, return the funds.",
-          "We may ask for documents (for example hospital bills or school fee statements) at any time. Failure to provide them may lead to a freeze.",
-          "Post updates for donors when asked, and when the campaign ends or funds are used.",
-          "You are responsible for any legal duties from raising money, including rules on public collections and tax.",
-          "Where the beneficiary is another person or organization, you confirm you have their permission.",
-          "We may pause, close or remove a campaign and freeze its funds if we believe it breaches these Terms or the law.",
-          "**Prohibited campaigns** include: anything illegal; fraud or scams; violence, hate or terrorism; weapons or illegal drugs; adult or sexual content; gambling or pyramid schemes; political fundraising that breaks the law; and campaigns for personal gain disguised as charity."
+          "A donation is a voluntary gift to the Organizer for the stated cause. It buys no goods, shares or return.",
+          "We cannot confirm every claim in a campaign. Give only to causes you trust, and report anything suspicious.",
+          "If you give anonymously, your name is hidden from the public. The Organizer and ELPO PAY can still see it."
         ]
       },
       {
-        "title": "11. Voting terms",
+        "title": "11. Campaign Organizers",
         "points": [
-          "Voting is run by the Organizer. ELPO Pay provides the system only. The Organizer is responsible for the rules of the contest, the nominees and the prizes.",
-          "**Free votes** are limited as shown on the contest page (for example, one per phone number per category per day). **Paid votes** are charged at the price shown.",
-          "**Paid votes are non-refundable** once counted, except where the contest is cancelled or the votes were credited in error.",
-          "A vote is counted only after payment or OTP confirmation succeeds.",
-          "**No manipulation.** You must not use bots, scripts, fake numbers, multiple devices to bypass limits, or any automated method to cast votes. We may **remove (void) votes** we believe are fraudulent and may disqualify nominees or suspend contests. Our decision on vote integrity is final.",
-          "The contest closes at the stated end time by our server clock.",
-          "Final results published on the Platform are the official record for the contest.",
-          "If a contest offers prizes, the Organizer is responsible for complying with the law on promotions and prize competitions.",
-          "Nominees agree that their name and photo may be shown on the Platform."
+          "Tell the truth about who you are, who benefits and how the money will be used, and have permission to raise money for them.",
+          "Use the money for the stated purpose. If that becomes impossible, tell donors and, where appropriate, return the money.",
+          "Comply with any permit, reporting, tax and public collection rules that apply to you.",
+          "Campaigns for anything unlawful, fraudulent, hateful, violent or sexual, for weapons or illegal drugs, or for pyramid or gambling schemes are not allowed."
         ]
       },
       {
-        "title": "12. Prohibited use",
+        "title": "12. Voting and contests",
         "points": [
-          "You must not:",
-          "Break any law or help others to.",
-          "Post false, misleading, defamatory, hateful, sexual or infringing content.",
-          "Use the Platform for money laundering, fraud, or to move money from unlawful sources.",
-          "Test or probe the Platform's security, interfere with it, or copy data from it by automated means.",
-          "Impersonate another person or organization.",
-          "Use someone else's M-Pesa account or identity documents without permission.",
-          "Create fake events, campaigns, contests, tickets, donations or votes."
+          "The Organizer sets the contest rules, chooses nominees and provides any prizes, and must comply with the law on competitions and promotions.",
+          "Free votes are limited as shown on the contest page. Paid votes are charged at the price shown.",
+          "A vote counts only after the code or payment is confirmed. A payment started before closing must be confirmed within two minutes after closing to count. A later payment will be refunded.",
+          "Bots, scripts, false numbers and other manipulation are prohibited. We may remove votes we reasonably believe are fraudulent, and we record the reason.",
+          "Published final results are the official record on ELPO PAY. Nominees’ names and photographs are shown publicly, and the Organizer must have their permission."
         ]
       },
       {
-        "title": "13. Refunds, disputes and chargebacks",
+        "title": "13. Refunds, cancellation and postponement",
         "points": [
-          "Refunds are processed to the original M-Pesa number, normally within 7 days, and the commission is returned.",
-          "If a payment is reversed or disputed with the provider or the Supporter's bank, we may deduct the amount (and any related costs) from the Organizer's wallet.",
-          "For a complaint, contact us first at [SUPPORT EMAIL] or [SUPPORT PHONE]. Include your M-Pesa receipt number. We aim to reply within [5] working days.",
-          "Disputes between a Supporter and an Organizer must first be settled between them. We may help but are not obliged to decide them."
+          "**Cancelled event:** buyers receive a full refund, including fees, to the number that paid, normally within 7 days.",
+          "**Postponed event:** tickets stay valid for the new date. A buyer may ask for a refund within 14 days of the announcement.",
+          "**Other ticket refunds:** follow the refund policy stated for the event.",
+          "**Donations** are not refundable, except for fraud, or an accidental payment reported within 24 hours while the money has not been withdrawn.",
+          "**Paid votes** are not refundable once counted, except where the contest is cancelled, a vote was credited by mistake or payment arrived too late to count.",
+          "Where we must refund a Supporter, the Organizer must repay us, and we may deduct the amount from their wallet or later earnings.",
+          "Nothing in this section removes a right you have under Kenyan law."
         ]
       },
       {
-        "title": "14. Suspension and termination",
+        "title": "14. Wallet and payouts",
         "points": [
-          "We may suspend or close any account, event, campaign or contest, with or without notice, if we reasonably believe you have broken these Terms or the law, or to protect users or the Platform.",
-          "You may close your organizer account at any time after withdrawing your balance. Open events, campaigns or contests must be completed or closed first.",
-          "Where required by law, we may keep records and share information with law enforcement or regulators.",
-          "Clauses that by their nature should survive (fees owed, liability, indemnity, governing law) survive termination."
+          "Earnings are shown as pending or available. Ticket and vote money becomes available 24 hours after the event ends or voting closes. Donations become available when received, except that an Organizer’s first campaign is held for 48 hours.",
+          "Payouts go only to the Organizer’s own verified M-Pesa number. The minimum is KES 500.",
+          "We may delay, hold, reverse or refuse a payout where we suspect fraud, a refund or dispute is pending, details do not match, these Terms are broken or the law requires it."
         ]
       },
       {
-        "title": "15. Content and intellectual property",
+        "title": "15. Acceptable use",
         "points": [
-          "The Platform, its design and software belong to ELPO TECH.",
-          "You keep ownership of content you upload (photos, text, logos). You give us a **non-exclusive, worldwide, royalty-free licence** to host, display, share and promote it on and through the Platform.",
-          "You confirm you have the right to upload your content and that it does not infringe anyone's rights.",
-          "We may remove content that breaches these Terms."
+          "Do not break the law, launder money, impersonate others, post false or harmful content, or use another person’s identity or payment account without permission.",
+          "Do not attack, probe or overload the service, or collect data from it by automated means without our written permission."
         ]
       },
       {
-        "title": "16. Privacy and data protection",
+        "title": "16. Content and ownership",
         "points": [
-          "We handle personal data under the **Data Protection Act, 2019** and our Privacy Policy.",
-          "We collect what we need: phone numbers, names, email addresses, payment references, KYC documents (for Organizers) and usage data.",
-          "We use it to run the Platform, process payments, send tickets and receipts, prevent fraud, meet legal duties, and provide support.",
-          "We share data with payment providers, SMS and email services, and, where required, authorities. We do not sell your personal data.",
-          "Organizers receive Supporter details needed to run their event, campaign or contest (for example attendee names and masked phone numbers). Organizers must use them only for that purpose and protect them.",
-          "You may ask to access, correct or delete your data, subject to legal record-keeping duties. Contact [PRIVACY EMAIL]."
+          "ELPO PAY, its design and software belong to ELPO TECH COMPANY or its licensors.",
+          "You keep your content. You give us a non-exclusive, royalty-free, worldwide licence to host, display, adapt for size and promote it in connection with the service.",
+          "You confirm that you have the rights to what you upload. To report content that infringes your rights, contact us."
         ]
       },
       {
-        "title": "17. Disclaimers and limits of liability",
+        "title": "17. Messages",
         "points": [
-          "The Platform is provided **\"as is\"** and \"as available\". We work to keep it running, but we do not promise it will be uninterrupted or error-free. Mobile network and M-Pesa delays are outside our control.",
-          "To the extent the law allows, we are **not liable** for: acts or failures of Organizers or Supporters; events, campaigns or contests; indirect or consequential loss; loss of profit, reputation or data; or delays or failures of third-party providers.",
-          "Our total liability to you for any claim is limited to the **fees we received from you in the 3 months before the claim** [CONFIRM WITH LAWYER].",
-          "Nothing in these Terms limits liability that cannot be limited by law, including your rights under the Consumer Protection Act, 2012."
+          "We send service messages such as codes, receipts, tickets, security alerts and notices about your listings.",
+          "We send marketing only where you have agreed, and you can opt out at any time."
         ]
       },
       {
-        "title": "18. Indemnity",
+        "title": "18. Availability and third parties",
         "points": [
-          "You agree to compensate us for losses, claims and costs (including reasonable legal fees) caused by your breach of these Terms, your content, your event, campaign or contest, or your violation of any law or third-party right."
+          "We work to keep ELPO PAY available but cannot promise it will never be interrupted or free of errors.",
+          "Mobile networks, M-Pesa, email, SMS, Google and other outside services have their own terms, and their failures may affect ours."
         ]
       },
       {
-        "title": "19. Changes",
+        "title": "19. Liability",
         "points": [
-          "We may update these Terms and our fees. We will post the new version with its effective date and notify Organizers by SMS or email at least **[14] days** before fee changes take effect.",
-          "Continued use after the effective date means you accept the changes. Changes do not affect payments already made."
+          "So far as the law allows, we are not liable for the acts or failures of Organizers or Supporters, for what happens at an event, or for indirect or consequential loss, or loss of profit or reputation.",
+          "So far as the law allows, our total liability for a claim is limited to the commission we received on the transactions giving rise to it. [LAWYER TO CONFIRM]",
+          "We do not exclude liability that cannot lawfully be excluded, including for fraud, for death or personal injury caused by negligence, or your rights under the Consumer Protection Act, 2012."
         ]
       },
       {
-        "title": "20. Governing law and disputes",
+        "title": "20. Indemnity",
         "points": [
-          "These Terms are governed by the **laws of Kenya**.",
-          "We will try to resolve disputes by good-faith discussion first. If unresolved within 30 days, disputes go to [MEDIATION/ARBITRATION OPTION, CONFIRM WITH LAWYER] and then to the **courts of Kenya**, which have jurisdiction."
+          "An Organizer agrees to compensate us for reasonable losses and costs arising from their listing, their content, or their breach of these Terms or the law."
+        ]
+      },
+      {
+        "title": "21. Suspension and closing an account",
+        "points": [
+          "We may suspend or close an account or listing where we reasonably believe these Terms or the law have been broken, or to protect people or money. Where we lawfully can, we will tell you why.",
+          "You may ask to close your account once your listings are finished and amounts owed are settled. Obligations already incurred continue."
+        ]
+      },
+      {
+        "title": "22. Complaints, law and changes",
+        "points": [
+          "Send complaints to [SUPPORT EMAIL] or [SUPPORT PHONE], with your M-Pesa code where relevant. We aim to reply within 5 working days.",
+          "Kenyan law governs these Terms. We will first try to settle a dispute by discussion, and if that fails it may be taken to the courts of Kenya or another forum the law provides. [LAWYER TO CONFIRM]",
+          "We may update these Terms. We will post the new date and give Organizers at least 14 days’ notice of a change in fees. Changes do not affect payments already made.",
+          "If part of these Terms is invalid, the rest still applies. Not enforcing a right does not give it up."
         ]
       }
     ]
@@ -216,52 +197,138 @@ export const docs = {
       {
         "title": "1. Who we are",
         "points": [
-          "ELPO Pay is operated by [COMPANY LEGAL NAME], trading as ELPO TECH, of [ADDRESS], Kenya. Contact us about your data at [PRIVACY EMAIL]."
+          "ELPO PAY is a product of ELPO TECH COMPANY, [PHYSICAL ADDRESS], Kenya. We handle personal data under the Data Protection Act, 2019.",
+          "Contact our data protection officer or contact person at [PRIVACY EMAIL]. ODPC registration number: [NUMBER].",
+          "We decide how data is used to run ELPO PAY. An Organizer who receives Supporter details is also responsible for how they use them."
         ]
       },
       {
         "title": "2. What we collect",
         "points": [
-          "Account details: your name, email address and phone number. Your password is stored only in scrambled (hashed) form.",
-          "If you use Google sign-in: your name, email address and Google account ID. We do not receive your Google password.",
-          "Technical data: IP address, browser type and sign-in sessions.",
-          "When ticketing, fundraising, voting and payouts are available: payment references, supporter details and identity documents needed to verify organizers."
+          "**Accounts:** name, email, phone number, password stored in hashed form, and your Google account ID if you sign in with Google.",
+          "**Verification:** name as on your ID and national ID number, which is stored encrypted. Later business documents or a KRA PIN if required.",
+          "**Purchases, donations and votes:** name, phone number, email if given, what you chose, amount, M-Pesa code, message and anonymity choice.",
+          "**Listings:** text, pictures, venue and map details, nominee names, photographs and biographies, and campaign supporting documents, which may include health or school information.",
+          "**Gate staff and scans:** name, phone number and records of tickets scanned.",
+          "**Technical data:** IP address, browser and device type, sign-in sessions and error logs.",
+          "We never ask for or receive your M-Pesa PIN or Google password."
         ]
       },
       {
-        "title": "3. Why we use it",
+        "title": "3. Where data comes from",
         "points": [
-          "To run your account, process payments, send messages such as receipts and password resets, prevent fraud, give support and meet legal duties."
+          "From you, from Organizers (for example nominee and gate staff details), from Google when you choose Google sign-in, and from payment providers."
         ]
       },
       {
-        "title": "4. Who we share it with",
+        "title": "4. Why we use it and our legal basis",
         "points": [
-          "Service providers that help us run the platform, such as email, SMS, payment and hosting providers, and authorities where the law requires. Some may process data outside Kenya. We do not sell your personal data."
+          "**To provide the service** you asked for, including accounts, payments, tickets, votes, donations and payouts (performance of a contract).",
+          "**To meet legal duties**, such as keeping financial records and answering lawful requests.",
+          "**To protect people and money**, prevent fraud, check listings and keep the service secure (legitimate interests).",
+          "**With your consent**, for optional updates or marketing. You may withdraw it at any time.",
+          "**Sensitive information** in supporting documents is used only to review a campaign, with consent from the person concerned or another lawful ground."
         ]
       },
       {
-        "title": "5. Cookies and storage",
+        "title": "5. What others can see",
         "points": [
-          "We use cookies to keep you signed in and protect forms, and browser storage to remember your display settings."
+          "Listing pages are public or available to anyone with the link.",
+          "Campaign pages show recent donors’ names, amounts and messages. Anonymous donors are shown as “Anonymous”.",
+          "Organizers see the Supporter details needed to run their listing, with phone numbers partly hidden. Authorised ELPO PAY staff can see full records.",
+          "Supporting documents and ID numbers are not shown to the public."
         ]
       },
       {
-        "title": "6. How long we keep it",
+        "title": "6. Who we share it with",
         "points": [
-          "As long as your account is open, and afterwards only as long as the law or a dispute requires. [CONFIRM RETENTION PERIODS]"
+          "Payment providers (such as Safaricom), email and SMS providers, hosting and security providers, and Google for sign-in and maps.",
+          "Professional advisers, and regulators, courts or law enforcement where the law requires or to protect rights and safety.",
+          "A buyer or successor if the business is reorganized or transferred, subject to this policy.",
+          "We do not sell personal data."
         ]
       },
       {
-        "title": "7. Your rights",
+        "title": "7. Transfers outside Kenya",
         "points": [
-          "Under the Data Protection Act, 2019 you may ask to see, correct or delete your data, or object to its use. You may also complain to the Office of the Data Protection Commissioner."
+          "Some providers process data outside Kenya. We transfer it only where the Data Protection Act permits, with appropriate safeguards."
         ]
       },
       {
-        "title": "8. Changes",
+        "title": "8. How long we keep it",
         "points": [
-          "We will post any new version here with its effective date."
+          "Account data: while the account is open and then [PERIOD].",
+          "Transaction and financial records: at least [PERIOD REQUIRED BY LAW].",
+          "Verification data and supporting documents: [PERIOD].",
+          "Then we delete or anonymise it, unless a dispute, investigation or law requires us to keep it."
+        ]
+      },
+      {
+        "title": "9. Security",
+        "points": [
+          "We use access controls, hashed passwords, encrypted ID numbers and encrypted connections on the live service. No system is completely secure.",
+          "If a breach creates a real risk of harm, we will notify the Data Commissioner within 72 hours of becoming aware of it, and affected people as the law requires."
+        ]
+      },
+      {
+        "title": "10. Your rights",
+        "points": [
+          "You may ask to be informed, to access your data, correct it, delete it, object to or restrict its use, receive a portable copy, and withdraw consent. Some rights are limited by law.",
+          "Write to [PRIVACY EMAIL]. We may check your identity first and will respond within the time the law allows.",
+          "You may also complain to the Office of the Data Protection Commissioner (www.odpc.go.ke)."
+        ]
+      },
+      {
+        "title": "11. Children",
+        "points": [
+          "Accounts are for adults. We do not knowingly collect a child’s data without the consent of a parent or guardian. Organizers must obtain that consent before publishing a child’s name or picture."
+        ]
+      },
+      {
+        "title": "12. Automated checks and changes",
+        "points": [
+          "Some checks, such as payment limits and ticket scanning, are automatic. You may ask a person to review a decision that affects you.",
+          "We may update this policy and will post the new effective date. We will tell account holders about important changes."
+        ]
+      }
+    ]
+  },
+  "cookies": {
+    "title": "Cookie Policy",
+    "sections": [
+      {
+        "title": "1. What cookies are",
+        "points": [
+          "Cookies are small files a website saves in your browser. Browser storage works in a similar way. ELPO PAY is a product of ELPO TECH COMPANY."
+        ]
+      },
+      {
+        "title": "2. What we use",
+        "points": [
+          "**Session cookie (necessary):** keeps you signed in and remembers the steps of a purchase. It expires after a period of inactivity.",
+          "**XSRF-TOKEN (necessary):** protects forms against forged requests.",
+          "**Remember-me cookie (necessary for staying signed in):** keeps an Organizer signed in until they sign out or it expires.",
+          "**Preferences:** your browser remembers choices such as light or dark mode, language and menu layout."
+        ]
+      },
+      {
+        "title": "3. Cookies from others",
+        "points": [
+          "Signing in with Google takes you to Google, which sets its own cookies.",
+          "Event pages with a map load Google Maps, which may set cookies or collect technical data under Google’s privacy policy.",
+          "We do not currently use advertising or analytics cookies. If we add them, we will update this policy and ask for consent where required."
+        ]
+      },
+      {
+        "title": "4. Your choices",
+        "points": [
+          "You can block or delete cookies in your browser settings. Without the necessary cookies, signing in, checkout and forms may not work."
+        ]
+      },
+      {
+        "title": "5. Questions",
+        "points": [
+          "Write to [PRIVACY EMAIL]. We will update this page when our use of cookies changes."
         ]
       }
     ]

@@ -282,7 +282,7 @@ export default function Profile({
 
     return (
         <>
-            <PageMeta title="Profile" description="Your ELPO Pay profile" />
+            <PageMeta title="Profile" description="Your ELPO PAY profile" />
             <PageBreadcrumb pageTitle="Profile" />
 
             <div className="space-y-6 rounded-2xl border border-gray-200 bg-white p-5 lg:p-6 dark:border-gray-800 dark:bg-white/3">

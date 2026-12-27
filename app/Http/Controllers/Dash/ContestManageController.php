@@ -192,7 +192,7 @@ class ContestManageController extends Controller
         abort_unless($contest->status === 'published', 409);
 
         $contest->forceFill(['status' => 'paused'])->save();
-        $this->tellOrganizer($contest, 'Contest paused', "{$contest->title} has been paused by ELPO Pay.");
+        $this->tellOrganizer($contest, 'Contest paused', "{$contest->title} has been paused by ELPO PAY.");
 
         return back()->with('success', 'Contest paused.');
     }
