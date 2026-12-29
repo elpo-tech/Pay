@@ -21,10 +21,14 @@ use App\Http\Controllers\Dash\ResultsController;
 use App\Http\Controllers\Dash\CampaignController;
 use App\Http\Controllers\DonationController;
 use App\Http\Controllers\Dash\AdminController;
+use App\Http\Controllers\ContactController;
 
 
 //The website routes
 Route::get('/', [WebSite::class, 'index']);
+Route::get('/about', [WebSite::class, 'about']);
+Route::get('/contact', [ContactController::class, 'show']);
+Route::post('/contact', [ContactController::class, 'send'])->middleware('throttle:3,10');
 
 //public events routes
 Route::get('/events', [WebSite::class, 'events']);
@@ -59,6 +63,7 @@ Route::post('/payments/callback/{secret}', [CheckoutController::class, 'callback
 Route::get('/terms', [WebSite::class, 'terms']);
 Route::get('/privacy', [WebSite::class, 'privacy']);
 Route::get('/cookies', [WebSite::class, 'cookies']);
+
 
 //Authentication routes
 Route::middleware('guest')->group(function () {

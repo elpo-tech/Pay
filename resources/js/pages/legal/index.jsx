@@ -43,8 +43,8 @@ export default function Legal({ type }) {
                     ELPO PAY {doc.title}
                 </h1>
                 <p className="mt-2 text-sm">
-                    A product of ELPO TECH COMPANY. Draft. Effective date:
-                    [DATE]
+                    A product of ELPO TECHNOLOGIES LTD. Effective date:
+                    21/12/2026
                 </p>
                 {doc.sections.map((section) => (
                     <section key={section.title} className="mt-8">

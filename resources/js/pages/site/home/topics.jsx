@@ -18,25 +18,25 @@ const TOPICS = [
     {
         title: "Pageants",
         text: "Paid voting you can trust",
-        image: "topic-pageants.svg",
+        image: "pageants.jpg",
         href: LINKS.contests,
     },
     {
         title: "Church & faith",
         text: "Harambees and building funds",
-        image: "topic-faith.svg",
+        image: "faith.jpg",
         href: LINKS.fundraisers,
     },
     {
         title: "Chamas & community",
         text: "Collect shares and contributions",
-        image: "topic-community.svg",
+        image: "community.jpg",
         href: LINKS.fundraisers,
     },
     {
         title: "Medical & emergencies",
         text: "Rally support when it matters",
-        image: "topic-medical.svg",
+        image: "medical.jpg",
         href: LINKS.fundraisers,
     },
 ];

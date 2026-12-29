@@ -135,6 +135,11 @@ class WebSite extends Controller
         return inertia('legal', ['type' => 'cookies']);
     }
 
+    public function about()
+    {
+        return inertia('site/about');
+    }
+
     // Public, published events that have not finished, soonest first.
     private function upcoming()
     {

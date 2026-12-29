@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
+use Illuminate\Support\Facades\Mail;
 use Inertia\Inertia;
 
 class ProfileController extends Controller
@@ -63,9 +64,25 @@ class ProfileController extends Controller
 
         Cache::put("otp:{$user->id}", ['phone' => $data['phone'], 'hash' => Hash::make($code)], 300);
         RateLimiter::clear("otp-check:{$user->id}");
-        Sms::send($data['phone'], "Your ELPO PAY code is {$code}. It expires in 5 minutes.");
+        /* Sms::send($data['phone'], "Your ELPO PAY code is {$code}. It expires in 5 minutes.");
+        return back();*/
 
-        return back();
+        $message = "Your ELPO PAY code is {$code}. It expires in 5 minutes.";
+
+        if (config('services.otp.channel') === 'email') {
+            Mail::send('emails.notice', [
+                'heading' => 'Your verification code',
+                'name' => $user->first_name,
+                'body' => $message,
+                'url' => config('app.url') . '/profile',
+            ], fn($mail) => $mail->to($user->email)->subject('Your ELPO PAY code'));
+
+            return back()->with('success', 'We emailed you a code. Check spam too.');
+        }
+
+        Sms::send($data['phone'], $message);
+
+        return back()->with('success', 'Code sent by SMS.');
     }
 
     public function verifyCode(Request $request)

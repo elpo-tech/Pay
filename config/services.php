@@ -59,5 +59,7 @@ return [
         'sender_id' => env('HOSTPINNACLE_SENDER_ID'),
     ],
 
+    'otp' => ['channel' => env('OTP_CHANNEL', 'sms')],
+
     'google_maps' => ['key' => env('GOOGLE_MAPS_KEY')],
 ];
