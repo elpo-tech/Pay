@@ -31,11 +31,11 @@ export default function Hero() {
                         {SITE.tagline}
                     </p>
                     <h1 className="mt-6 text-4xl leading-tight font-semibold text-white sm:text-5xl lg:text-heading-three">
-                        Where successful events, fundraisers and votes start
+                        Where Successful Events, Fundraisers And Votes Start
                     </h1>
                     <p className="mt-5 max-w-xl text-lg text-gray-300">
-                        Sell tickets, raise money and run voting contests from
-                        one account, and get paid straight to M-Pesa or Bank.
+                        Sell Tickets, Raise Money and Run Voting Contests from
+                        One Account, and Get Paid Straight to M-Pesa or Bank.
                     </p>
                     <div className="mt-8 flex flex-wrap items-center gap-3">
                         <CtaButton size="lg" loggedInLabel="Go to dashboard" />
@@ -44,12 +44,12 @@ export default function Hero() {
                             size="lg"
                             variant="outlineLight"
                         >
-                            See how it works
+                            See How it Works
                         </ButtonLink>
                     </div>
                     <p className="mt-5 text-sm text-gray-400">
-                        Free to start. Supporters need no account, only a phone
-                        number.
+                        Free to Start. Supporters Need No Account, Only a Phone
+                        Number.
                     </p>
                 </div>
 

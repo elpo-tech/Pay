@@ -1,19 +1,21 @@
-import { cn } from "@/utils";
 import { Link } from "@inertiajs/react";
-import { SITE } from "@/config/site";
+import { cn } from "@/utils";
 
-export default function Logo({ className, light = false }) {
-  return (
-    <Link href="/" className={cn("inline-flex items-center gap-2.5", className)}>
-      <img src="/images/logo/logo-icon.svg" alt="" className="size-22" />
-      <span
-        className={cn(
-          "text-xl font-semibold tracking-tight",
-          light ? "text-white" : "text-gray-900 dark:text-white",
-        )}
-      >
-        {SITE.name}
-      </span>
-    </Link>
-  );
+export default function Logo({ className }) {
+    return (
+        <Link href="/" className={cn("inline-block", className)}>
+            {/* Light mode: the dark-coloured logo */}
+            <img
+                src="/images/logo/logo-icon.svg"
+                alt="ELPO PAY"
+                className="block size-20 dark:hidden"
+            />
+            {/* Dark mode: the light-coloured logo */}
+            <img
+                src="/images/logo/logo-white.svg"
+                alt="ELPO PAY"
+                className="hidden size-20 dark:block"
+            />
+        </Link>
+    );
 }

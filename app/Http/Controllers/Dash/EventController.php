@@ -16,7 +16,25 @@ use Inertia\Inertia;
 
 class EventController extends Controller
 {
-    private const CATEGORIES = ['Concert', 'Conference', 'School', 'Church', 'Sports', 'Party', 'Other'];
+    private const CATEGORIES = [
+        'Concert',
+        'Music',
+        'Comedy',
+        'Festival',
+        'Arts & Theatre',
+        'Conference',
+        'School',
+        'Church',
+        'Sports',
+        'Party',
+        'Nightlife',
+        'Food & Drink',
+        'Wellness',
+        'Training & Workshops',
+        'Awards & Gala',
+        'Other',
+    ];
+
     public function index(Request $request)
     {
         $user = $request->user();
