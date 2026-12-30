@@ -1,26 +1,27 @@
 import SiteLayout from "@/components/site/layout";
 import { Head, Link } from "@inertiajs/react";
+import { FaHandHoldingHeart, FaTicket, FaTrophy } from "react-icons/fa6";
 
 // Fill these in when ready. Empty ones are not shown.
 const contact = { email: "", phone: "", address: "" };
 
 const products = [
     [
-        "🎟️",
+        FaTicket,
         "Tickets",
         "Sell event tickets, issue QR codes and check people in at the gate.",
         "/events",
         "Browse events",
     ],
     [
-        "🤝",
+        FaHandHoldingHeart,
         "Fund",
         "Raise money for medical bills, school fees, funerals and community projects.",
         "/campaigns",
         "See fundraisers",
     ],
     [
-        "🏆",
+        FaTrophy,
         "Vote",
         "Run free or paid voting for pageants, awards and school contests.",
         "/contests",
@@ -89,13 +90,13 @@ export default function About() {
             <section>
                 <h2 className={`mb-8 text-center ${title}`}>What you can do</h2>
                 <div className="grid gap-6 md:grid-cols-3">
-                    {products.map(([icon, name, text, href, label]) => (
+                    {products.map(([Icon, name, text, href, label]) => (
                         <div
                             key={name}
                             className={`${card} flex flex-col gap-3 transition hover:-translate-y-1 hover:shadow-theme-lg`}
                         >
-                            <span className="text-4xl" aria-hidden="true">
-                                {icon}
+                            <span className="flex size-14 items-center justify-center rounded-xl bg-brand-50 text-brand-500 dark:bg-brand-500/15">
+                                <Icon aria-hidden="true" className="size-7" />
                             </span>
                             <h3 className="text-xl font-semibold text-gray-900 dark:text-white">
                                 {name}
@@ -151,7 +152,11 @@ export default function About() {
                 <p>
                     ELPO PAY is a product of{" "}
                     <strong className="text-gray-900 dark:text-white">
-                        <a href="https:\\elpotechcompany.com" target="_BLANK">
+                        <a
+                            href="https://elpotechcompany.com"
+                            target="_blank"
+                            rel="noreferrer"
+                        >
                             ELPO TECHNOLOGIES LTD
                         </a>
                     </strong>

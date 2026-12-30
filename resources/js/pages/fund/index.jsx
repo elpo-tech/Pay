@@ -13,7 +13,7 @@ import StatCard from "@/components/shared/stat-card";
 import { CheckCircleIcon, DollarIcon, UserCircleIcon } from "@/icons";
 
 const primary =
-    "rounded-lg bg-brand-500 px-4 py-2.5 text-sm font-medium text-white hover:bg-brand-600";
+    "rounded-lg bg-brand-500 rounded-full! px-4 py-2.5 text-sm font-medium text-white hover:bg-brand-600";
 const cell = "px-5 py-4 whitespace-nowrap";
 const money = (value) => `KES ${value.toLocaleString()}`;
 
@@ -36,7 +36,7 @@ export default function Fund({ campaigns, filters, totals, isAdmin }) {
 
     return (
         <>
-            <PageMeta title="Fund" description="Your campaigns" />
+            <PageMeta title="Fund" description="Your Campaigns" />
             <PageBreadcrumb pageTitle="Fund" />
 
             <div className="space-y-6">
@@ -61,25 +61,25 @@ export default function Fund({ campaigns, filters, totals, isAdmin }) {
                 </div>
 
                 <TableCard
-                    title={isAdmin ? "All campaigns" : "My campaigns"}
-                    text="Raise money for a cause."
+                    title={isAdmin ? "All Campaigns" : "My Campaigns"}
+                    text="Raise Money For A Cause."
                     action={
                         <Link href="/fund/create" className={primary}>
-                            ✚ Start campaign
+                            ✚ Start Campaign
                         </Link>
                     }
                 >
                     <TableToolbar
                         filters={filters}
                         apply={apply}
-                        placeholder="Search campaign or beneficiary"
+                        placeholder="Search Campaign Or Beneficiary"
                         selects={[
                             {
                                 name: "status",
-                                label: "All statuses",
+                                label: "All Statuses",
                                 options: [
                                     ["draft", "Draft"],
-                                    ["pending_review", "Pending review"],
+                                    ["pending_review", "Pending Review"],
                                     ["published", "Published"],
                                     ["paused", "Paused"],
                                     ["closed", "Closed"],
@@ -94,8 +94,8 @@ export default function Fund({ campaigns, filters, totals, isAdmin }) {
                         rows={campaigns.data}
                         empty={
                             totals.count
-                                ? "No campaigns match your search."
-                                : "No campaigns yet. Start your first one."
+                                ? "No Campaigns Match Your Search."
+                                : "No Campaigns Yet. Start Your First One."
                         }
                     >
                         {campaigns.data.map((c) => (
@@ -113,11 +113,11 @@ export default function Fund({ campaigns, filters, totals, isAdmin }) {
                                 )}
                                 <td className={cell}>
                                     {money(c.raised)}
-                                    {c.goal && ` of ${money(c.goal)}`}
+                                    {c.goal && ` Of ${money(c.goal)}`}
                                 </td>
                                 <td className={cell}>{c.donors}</td>
                                 <td className={cell}>
-                                    {c.deadline ?? "No deadline"}
+                                    {c.deadline ?? "No Deadline"}
                                 </td>
                                 <td className={`${cell} capitalize`}>
                                     {c.status.replace("_", " ")}

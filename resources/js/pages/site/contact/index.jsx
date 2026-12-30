@@ -1,5 +1,12 @@
 import SiteLayout from "@/components/site/layout";
 import { Head, useForm } from "@inertiajs/react";
+import {
+    FaClock,
+    FaEnvelope,
+    FaLocationDot,
+    FaPhone,
+    FaWhatsapp,
+} from "react-icons/fa6";
 
 // SAMPLE details. Replace them with your real ones before going live.
 const contact = {
@@ -53,16 +60,16 @@ export default function Contact() {
     });
 
     const details = [
-        ["✉️", "Email", contact.email, `mailto:${contact.email}`],
-        ["📞", "Phone", contact.phone, `tel:${contact.phone}`],
+        [FaEnvelope, "Email", contact.email, `mailto:${contact.email}`],
+        [FaPhone, "Phone", contact.phone, `tel:${contact.phone}`],
         [
-            "💬",
+            FaWhatsapp,
             "WhatsApp",
             contact.whatsapp,
             `https://wa.me/${contact.whatsapp.replace(/\D/g, "")}`,
         ],
-        ["📍", "Address", contact.address],
-        ["🕘", "Working hours", contact.hours],
+        [FaLocationDot, "Address", contact.address],
+        [FaClock, "Working hours", contact.hours],
     ].filter(([, , value]) => value);
 
     return (
@@ -154,13 +161,13 @@ export default function Contact() {
                         Reach us in whichever way suits you.
                     </p>
                     <ul className="mt-8 space-y-6">
-                        {details.map(([icon, label, value, href]) => (
+                        {details.map(([Icon, label, value, href]) => (
                             <li key={label} className="flex items-start gap-4">
-                                <span
-                                    className="flex size-11 shrink-0 items-center justify-center rounded-full bg-white/15 text-xl"
-                                    aria-hidden="true"
-                                >
-                                    {icon}
+                                <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-white/15">
+                                    <Icon
+                                        aria-hidden="true"
+                                        className="size-5"
+                                    />
                                 </span>
                                 <div>
                                     <p className="text-sm opacity-80">
@@ -180,7 +187,7 @@ export default function Contact() {
                             </li>
                         ))}
                     </ul>
-                    <p className="mt-auto border-t border-white/20 pt-6 text-sm">
+                    <p className="mt-5 border-t-2 border-white pt-6 text-sm">
                         About a payment? Include your M-Pesa code. Never send
                         your M-Pesa PIN or password.
                     </p>

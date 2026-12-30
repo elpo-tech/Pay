@@ -3,6 +3,7 @@ import EventCard from "@/components/site/event-card";
 import SiteLayout from "@/components/site/layout";
 import { Head, useForm } from "@inertiajs/react";
 import { useEffect, useState } from "react";
+import { FaCalendarAlt, FaMapMarkerAlt } from "react-icons/fa";
 
 const box =
     "rounded-2xl border border-gray-200 bg-white p-5 sm:p-6 dark:border-gray-800 dark:bg-white/3";
@@ -254,259 +255,303 @@ function EventContent({ event, related = [] }) {
     };
 
     return (
-        <div className="mx-auto max-w-(--breakpoint-xl) space-y-10 px-4 py-8 sm:px-6 lg:py-12">
+        <>
             <Head title={event.title}>
                 {event.linkOnly && <meta name="robots" content="noindex" />}
             </Head>
 
-            <div className="grid items-start gap-6 lg:grid-cols-[400px_1fr] lg:grid-rows-[auto_1fr] lg:gap-x-10">
-                <div className="lg:col-start-1 lg:row-start-1">
+            {/* Hero: full width, poster right, details bottom left on desktop */}
+            <section className="relative isolate overflow-hidden bg-gray-900">
+                {event.poster && (
+                    <img
+                        src={event.poster}
+                        alt=""
+                        aria-hidden="true"
+                        className="absolute inset-0 -z-10 h-full w-full scale-110 object-cover opacity-50 blur-2xl"
+                    />
+                )}
+
+                <div className="mx-auto flex max-w-(--breakpoint-xl) flex-col gap-6 px-4 py-8 sm:px-6 md:flex-row-reverse md:items-end lg:gap-10 lg:py-12">
                     {event.poster && (
                         <img
                             src={event.poster}
                             alt={`${event.title} poster`}
-                            className="aspect-[4/5] w-full rounded-3xl object-cover shadow-theme-lg"
+                            className="mx-auto aspect-[4/5] w-full max-w-xs shrink-0 rounded-2xl object-cover shadow-2xl md:mx-0"
                         />
                     )}
-                </div>
 
-                <div className="space-y-6 lg:col-start-2 lg:row-span-2 lg:row-start-1">
-                    <header className="space-y-3">
-                        <span className="inline-block rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-500 dark:bg-brand-500/15">
+                    <header className="min-w-0 space-y-4 text-white md:flex-1 md:pb-4">
+                        <span className="inline-block rounded-full bg-brand-500 px-3 py-1 text-xs font-semibold text-white">
                             {event.category}
                         </span>
-                        <h1 className="text-3xl font-bold text-gray-900 sm:text-4xl dark:text-white">
+                        <h1 className="text-3xl font-bold text-white sm:text-4xl lg:text-5xl">
                             {event.title}
                         </h1>
-                        <div className="space-y-1">
-                            <p>
-                                🗓️ {event.starts}
-                                {event.ends && ` to ${event.ends}`}
+                        <div className="space-y-2 text-white/90">
+                            <p className="flex items-start gap-2">
+                                <FaCalendarAlt
+                                    aria-hidden="true"
+                                    className="mt-1 shrink-0"
+                                />
+                                <span>
+                                    {event.starts}
+                                    {event.ends && ` to ${event.ends}`}
+                                </span>
                             </p>
-                            <p>
-                                📍{" "}
-                                {[event.venue, event.address]
-                                    .filter(Boolean)
-                                    .join(", ")}
-                            </p>
-                            <p className="text-sm text-gray-500">
-                                By {event.organizer}
+                            <p className="flex items-start gap-2">
+                                <FaMapMarkerAlt
+                                    aria-hidden="true"
+                                    className="mt-1 shrink-0"
+                                />
+                                <span>
+                                    {[event.venue, event.address]
+                                        .filter(Boolean)
+                                        .join(", ")}
+                                </span>
                             </p>
                         </div>
-                        {!event.linkOnly && typeof window !== "undefined" && (
-                            <ShareLink
-                                link={`${window.location.origin}/events/${event.slug}`}
-                                title={event.title}
-                            />
-                        )}
                     </header>
+                </div>
+            </section>
 
-                    {days.length > 0 && (
-                        <section className={box}>
-                            <h2 className={`mb-3 ${heading}`}>
-                                Choose your day
-                            </h2>
-                            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-                                {days.map((d) => (
-                                    <button
-                                        key={d.id}
-                                        type="button"
-                                        disabled={d.left === 0 || d.past}
-                                        onClick={() => chooseDay(d.id)}
-                                        aria-pressed={dayId === d.id}
-                                        className={`rounded-xl border p-3 text-left text-sm disabled:opacity-50 ${dayId === d.id ? "border-brand-500 bg-brand-50 dark:bg-brand-500/10" : "border-gray-200 dark:border-gray-800"}`}
-                                    >
-                                        <span className="block font-semibold text-gray-900 dark:text-white">
-                                            {d.label}
-                                        </span>
-                                        <span
-                                            className={
-                                                d.left === 0
-                                                    ? "text-red-500"
-                                                    : "text-gray-500"
-                                            }
+            <div className="mx-auto max-w-(--breakpoint-xl) space-y-10 px-4 py-8 sm:px-6 lg:py-12">
+                <div className="grid items-start gap-6 lg:grid-cols-[1fr_420px]">
+                    <div className="space-y-6 lg:col-start-2 lg:row-start-1">
+                        {days.length > 0 && (
+                            <section className={box}>
+                                <h2 className={`mb-3 ${heading}`}>
+                                    Choose your day
+                                </h2>
+                                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                                    {days.map((d) => (
+                                        <button
+                                            key={d.id}
+                                            type="button"
+                                            disabled={d.left === 0 || d.past}
+                                            onClick={() => chooseDay(d.id)}
+                                            aria-pressed={dayId === d.id}
+                                            className={`rounded-xl border p-3 text-left text-sm disabled:opacity-50 ${dayId === d.id ? "border-brand-500 bg-brand-50 dark:bg-brand-500/10" : "border-gray-200 dark:border-gray-800"}`}
                                         >
-                                            {d.past
-                                                ? "Passed"
-                                                : d.left === 0
-                                                  ? "Sold out"
-                                                  : `${d.left} left`}
-                                        </span>
-                                    </button>
+                                            <span className="block font-semibold text-gray-900 dark:text-white">
+                                                {d.label}
+                                            </span>
+                                            <span
+                                                className={
+                                                    d.left === 0
+                                                        ? "text-red-500"
+                                                        : "text-gray-500"
+                                                }
+                                            >
+                                                {d.past
+                                                    ? "Passed"
+                                                    : d.left === 0
+                                                      ? "Sold out"
+                                                      : `${d.left} left`}
+                                            </span>
+                                        </button>
+                                    ))}
+                                </div>
+                            </section>
+                        )}
+
+                        <section className={box}>
+                            <h2 className={heading}>Tickets</h2>
+                            {!event.onSale && (
+                                <p className="mt-2 text-sm text-orange-500">
+                                    Sales are not open for this event.
+                                </p>
+                            )}
+                            {event.onSale && days.length > 0 && !day && (
+                                <p className="mt-2 text-sm text-orange-500">
+                                    Choose your day first.
+                                </p>
+                            )}
+
+                            <div className="mt-3 space-y-3">
+                                {event.types.map((type) => (
+                                    <div
+                                        key={type.id}
+                                        className={`flex items-center justify-between gap-4 rounded-xl border p-4 ${cart[type.id] ? "border-brand-500" : "border-gray-200 dark:border-gray-800"}`}
+                                    >
+                                        <div>
+                                            <p className="font-semibold text-gray-900 dark:text-white">
+                                                {type.name}
+                                            </p>
+                                            <p className="font-bold text-brand-500">
+                                                {type.price
+                                                    ? `KES ${type.price.toLocaleString()}`
+                                                    : "Free"}
+                                            </p>
+                                            <p className="text-sm text-gray-500">
+                                                {[
+                                                    type.admits > 1 &&
+                                                        `Admits ${type.admits}`,
+                                                    type.benefits,
+                                                ]
+                                                    .filter(Boolean)
+                                                    .join(" · ")}
+                                            </p>
+                                        </div>
+                                        {type.max === 0 ? (
+                                            <span className="text-sm font-semibold text-red-500">
+                                                Sold out
+                                            </span>
+                                        ) : (
+                                            canPick && (
+                                                <div className="flex items-center gap-3">
+                                                    <button
+                                                        type="button"
+                                                        className={stepper}
+                                                        disabled={
+                                                            !cart[type.id]
+                                                        }
+                                                        onClick={() =>
+                                                            add(type.id, -1)
+                                                        }
+                                                        aria-label={`Fewer ${type.name}`}
+                                                    >
+                                                        −
+                                                    </button>
+                                                    <span className="w-5 text-center font-semibold">
+                                                        {cart[type.id] ?? 0}
+                                                    </span>
+                                                    <button
+                                                        type="button"
+                                                        className={stepper}
+                                                        disabled={
+                                                            (cart[type.id] ??
+                                                                0) >=
+                                                                type.max ||
+                                                            dayFull
+                                                        }
+                                                        onClick={() =>
+                                                            add(type.id, 1)
+                                                        }
+                                                        aria-label={`More ${type.name}`}
+                                                    >
+                                                        +
+                                                    </button>
+                                                </div>
+                                            )
+                                        )}
+                                    </div>
                                 ))}
                             </div>
-                        </section>
-                    )}
 
-                    <section className={box}>
-                        <h2 className={heading}>Tickets</h2>
-                        {!event.onSale && (
-                            <p className="mt-2 text-sm text-orange-500">
-                                Sales are not open for this event.
-                            </p>
-                        )}
-                        {event.onSale && days.length > 0 && !day && (
-                            <p className="mt-2 text-sm text-orange-500">
-                                Choose your day first.
-                            </p>
-                        )}
-
-                        <div className="mt-3 space-y-3">
-                            {event.types.map((type) => (
-                                <div
-                                    key={type.id}
-                                    className={`flex items-center justify-between gap-4 rounded-xl border p-4 ${cart[type.id] ? "border-brand-500" : "border-gray-200 dark:border-gray-800"}`}
-                                >
-                                    <div>
-                                        <p className="font-semibold text-gray-900 dark:text-white">
-                                            {type.name}
-                                        </p>
-                                        <p className="font-bold text-brand-500">
-                                            {type.price
-                                                ? `KES ${type.price.toLocaleString()}`
-                                                : "Free"}
-                                        </p>
-                                        <p className="text-sm text-gray-500">
-                                            {[
-                                                type.admits > 1 &&
-                                                    `Admits ${type.admits}`,
-                                                type.benefits,
-                                            ]
-                                                .filter(Boolean)
-                                                .join(" · ")}
-                                        </p>
-                                    </div>
-                                    {type.max === 0 ? (
-                                        <span className="text-sm font-semibold text-red-500">
-                                            Sold out
+                            {event.onSale && (
+                                <div className="mt-4 space-y-3 border-t border-gray-200 pt-4 dark:border-gray-800">
+                                    <p className="flex justify-between text-lg font-bold text-gray-900 dark:text-white">
+                                        <span>
+                                            {count}{" "}
+                                            {count === 1 ? "ticket" : "tickets"}
                                         </span>
-                                    ) : (
-                                        canPick && (
-                                            <div className="flex items-center gap-3">
-                                                <button
-                                                    type="button"
-                                                    className={stepper}
-                                                    disabled={!cart[type.id]}
-                                                    onClick={() =>
-                                                        add(type.id, -1)
-                                                    }
-                                                    aria-label={`Fewer ${type.name}`}
-                                                >
-                                                    −
-                                                </button>
-                                                <span className="w-5 text-center font-semibold">
-                                                    {cart[type.id] ?? 0}
-                                                </span>
-                                                <button
-                                                    type="button"
-                                                    className={stepper}
-                                                    disabled={
-                                                        (cart[type.id] ?? 0) >=
-                                                            type.max || dayFull
-                                                    }
-                                                    onClick={() =>
-                                                        add(type.id, 1)
-                                                    }
-                                                    aria-label={`More ${type.name}`}
-                                                >
-                                                    +
-                                                </button>
-                                            </div>
-                                        )
-                                    )}
+                                        <span>
+                                            {count
+                                                ? total
+                                                    ? money(total)
+                                                    : "Free"
+                                                : "KES 0"}
+                                        </span>
+                                    </p>
+                                    <button
+                                        type="button"
+                                        className={primary}
+                                        disabled={!count}
+                                        onClick={() => setOpen(true)}
+                                    >
+                                        Checkout
+                                    </button>
                                 </div>
-                            ))}
-                        </div>
+                            )}
+                        </section>
+                    </div>
 
-                        {event.onSale && (
-                            <div className="mt-4 space-y-3 border-t border-gray-200 pt-4 dark:border-gray-800">
-                                <p className="flex justify-between text-lg font-bold text-gray-900 dark:text-white">
-                                    <span>
-                                        {count}{" "}
-                                        {count === 1 ? "ticket" : "tickets"}
-                                    </span>
-                                    <span>
-                                        {count
-                                            ? total
-                                                ? money(total)
-                                                : "Free"
-                                            : "KES 0"}
-                                    </span>
-                                </p>
-                                <button
-                                    type="button"
-                                    className={primary}
-                                    disabled={!count}
-                                    onClick={() => setOpen(true)}
-                                >
-                                    Checkout
-                                </button>
-                            </div>
+                    <div className="space-y-6 lg:col-start-1 lg:row-start-1">
+                        <section className={box}>
+                            <h2 className={`mb-2 ${heading}`}>
+                                About this event
+                            </h2>
+                            <p className="whitespace-pre-line">
+                                {event.description}
+                            </p>
+                        </section>
+
+                        {!event.linkOnly && typeof window !== "undefined" && (
+                            <section className={box}>
+                                <h2 className={`mb-3 ${heading}`}>
+                                    Share this event
+                                </h2>
+                                <ShareLink
+                                    link={`${window.location.origin}/events/${event.slug}`}
+                                    title={event.title}
+                                />
+                            </section>
                         )}
-                    </section>
+                    </div>
                 </div>
 
-                <section className={`${box} lg:col-start-1 lg:row-start-2`}>
-                    <h2 className={`mb-2 ${heading}`}>About this event</h2>
-                    <p className="whitespace-pre-line">{event.description}</p>
-                </section>
-            </div>
-
-            {event.map && (
-                <section className={`${box} space-y-4`}>
-                    <div className="flex flex-wrap items-center justify-between gap-3">
-                        <div>
-                            <h2 className={heading}>Getting there</h2>
-                            <p className="text-sm text-gray-500">
-                                {event.venue}
-                            </p>
+                {event.map && (
+                    <section className={`${box} space-y-4`}>
+                        <div className="flex flex-wrap items-center justify-between gap-3">
+                            <div>
+                                <h2 className={heading}>Getting there</h2>
+                                <p className="text-sm text-gray-500">
+                                    {event.venue}
+                                </p>
+                            </div>
+                            <a
+                                href={event.map.directions}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="rounded-[10px] bg-brand-500 px-5 py-3 text-sm font-semibold text-white"
+                            >
+                                View directions
+                            </a>
                         </div>
-                        <a
-                            href={event.map.directions}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="rounded-[10px] bg-brand-500 px-5 py-3 text-sm font-semibold text-white"
-                        >
-                            Get directions
-                        </a>
-                    </div>
-                    {event.map.embed && (
-                        <iframe
-                            title="Venue map"
-                            src={event.map.embed}
-                            loading="lazy"
-                            allowFullScreen
-                            referrerPolicy="no-referrer-when-downgrade"
-                            className="h-96 w-full rounded-2xl border-0"
-                        />
-                    )}
-                </section>
-            )}
+                        {event.map.embed && (
+                            <iframe
+                                title="Venue map"
+                                src={event.map.embed}
+                                loading="lazy"
+                                allowFullScreen
+                                referrerPolicy="no-referrer-when-downgrade"
+                                className="h-96 w-full rounded-2xl border-0"
+                            />
+                        )}
+                    </section>
+                )}
 
-            {related.length > 0 && (
-                <section>
-                    <h2 className="mb-5 text-2xl font-semibold text-gray-900 dark:text-white">
-                        You may also like
-                    </h2>
-                    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-                        {related.map((e) => (
-                            <EventCard key={e.slug} event={e} />
-                        ))}
-                    </div>
-                </section>
-            )}
+                {related.length > 0 && (
+                    <section>
+                        <div className="mb-5 flex items-center gap-4">
+                            <h2 className="shrink-0 text-2xl font-semibold text-gray-900 dark:text-white">
+                                You May Also Like
+                            </h2>
+                            <div
+                                aria-hidden="true"
+                                className="h-0.5 flex-1 rounded-full bg-black"
+                            />
+                        </div>
+                        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                            {related.map((e) => (
+                                <EventCard key={e.slug} event={e} />
+                            ))}
+                        </div>
+                    </section>
+                )}
 
-            {open && count > 0 && (
-                <Checkout
-                    event={event}
-                    lines={lines}
-                    total={total}
-                    dayId={dayId}
-                    dayLabel={day?.label}
-                    onClose={() => setOpen(false)}
-                />
-            )}
-        </div>
+                {open && count > 0 && (
+                    <Checkout
+                        event={event}
+                        lines={lines}
+                        total={total}
+                        dayId={dayId}
+                        dayLabel={day?.label}
+                        onClose={() => setOpen(false)}
+                    />
+                )}
+            </div>
+        </>
     );
 }
 

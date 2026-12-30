@@ -11,7 +11,7 @@ import { PageBreadcrumb } from "@/components/shared/page-breadcrumb";
 import { PageMeta } from "@/components/shared/page-meta";
 
 const primary =
-    "rounded-lg bg-brand-500 px-4 py-2.5 text-sm font-medium text-white hover:bg-brand-600";
+    "rounded-lg bg-brand-500 rounded-full! px-4 py-2.5 text-sm font-medium text-white hover:bg-brand-600";
 const cell = "px-5 py-4 whitespace-nowrap";
 
 export default function Contests({ contests, filters, total, isAdmin }) {
@@ -34,15 +34,15 @@ export default function Contests({ contests, filters, total, isAdmin }) {
 
     return (
         <>
-            <PageMeta title="Vote" description="Your voting contests" />
+            <PageMeta title="Vote" description="Your Voting Contests" />
             <PageBreadcrumb pageTitle="Vote" />
 
             <TableCard
-                title={isAdmin ? "All contests" : "My contests"}
-                text={`${total} ${total === 1 ? "contest" : "contests"}`}
+                title={isAdmin ? "All Contests" : "My Contests"}
+                text={`${total} ${total === 1 ? "Contest" : "Contests"}`}
                 action={
                     <Link href="/vote/create" className={primary}>
-                        ✚ Create contest
+                        ✚ Create Contest
                     </Link>
                 }
             >
@@ -51,16 +51,16 @@ export default function Contests({ contests, filters, total, isAdmin }) {
                     apply={apply}
                     placeholder={
                         isAdmin
-                            ? "Search contest or organizer"
-                            : "Search contest"
+                            ? "Search Contest Or Organizer"
+                            : "Search Contest"
                     }
                     selects={[
                         {
                             name: "status",
-                            label: "All statuses",
+                            label: "All Statuses",
                             options: [
                                 ["draft", "Draft"],
-                                ["pending_review", "Pending review"],
+                                ["pending_review", "Pending Review"],
                                 ["published", "Published"],
                                 ["paused", "Paused"],
                             ],
@@ -74,8 +74,8 @@ export default function Contests({ contests, filters, total, isAdmin }) {
                     rows={contests.data}
                     empty={
                         total
-                            ? "No contests match your search."
-                            : "No contests yet. Create your first one."
+                            ? "No Contests Match Your Search."
+                            : "No Contests Yet. Create Your First One."
                     }
                 >
                     {contests.data.map((c) => (
@@ -86,7 +86,7 @@ export default function Contests({ contests, filters, total, isAdmin }) {
                             {isAdmin && <td className={cell}>{c.organizer}</td>}
                             <td className={`${cell} capitalize`}>
                                 {c.mode}
-                                {c.price > 0 && ` · KES ${c.price}`}
+                                {c.price > 0 && ` - KES ${c.price}`}
                             </td>
                             <td className={cell}>{c.closes}</td>
                             <td className={`${cell} capitalize`}>

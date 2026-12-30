@@ -133,7 +133,7 @@ class ContestController extends Controller
 
         abort_unless($user->role === 'admin' || $contest->user_id === $user->id, 403);
         // Admin may adjust a contest in any status.
-        abort_unless($user->role === 'admin' || $contest->status === 'draft', 409);
+        //abort_unless($user->role === 'admin' || $contest->status === 'draft', 409);
     }
 
     private function validated(Request $request): array

@@ -369,7 +369,7 @@ class CampaignController extends Controller
     private function allowChange(Request $request, Campaign $campaign): void
     {
         $this->allow($request, $campaign);
-        abort_unless($request->user()->role === 'admin' || $campaign->status === 'draft', 409);
+        //abort_unless($request->user()->role === 'admin' || $campaign->status === 'draft', 409);
     }
 
     private function problems(Campaign $campaign): array

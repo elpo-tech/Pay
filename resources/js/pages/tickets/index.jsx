@@ -21,7 +21,7 @@ import {
 const muted = "text-sm text-gray-500 dark:text-gray-400";
 const strong = "font-medium text-gray-800 dark:text-white/90";
 const primary =
-    "inline-flex items-center justify-center rounded-lg bg-brand-500 px-4 py-2.5 text-sm font-medium text-white hover:bg-brand-600";
+    "inline-flex items-center justify-center rounded-full! rounded-lg bg-brand-500 px-4 py-2.5 text-sm font-medium text-white hover:bg-brand-600";
 
 const statusColors = {
     published:
@@ -35,24 +35,24 @@ const statusColors = {
 
 const actions = {
     delete: {
-        title: "Delete event",
+        title: "Delete Event",
         button: "Delete",
-        text: "It will be removed from your list.",
+        text: "It Will Be Removed From Your List.",
     },
     pause: {
-        title: "Pause event",
+        title: "Pause Event",
         button: "Pause",
-        text: "It stops being available until you resume it.",
+        text: "It Stops Being Available Until You Resume It.",
     },
     resume: {
-        title: "Resume event",
+        title: "Resume Event",
         button: "Resume",
-        text: "It will be published again.",
+        text: "It Will Be Published Again.",
     },
     reject: {
-        title: "Send back to organizer",
-        button: "Send back",
-        text: "It will be unpublished until changes are approved.",
+        title: "Send Back To Organizer",
+        button: "Send Back",
+        text: "It Will Be Unpublished Until Changes Are Approved.",
     },
 };
 
@@ -140,15 +140,15 @@ export default function Tickets({ events, totals, isAdmin, filters }) {
 
     return (
         <>
-            <PageMeta title="Tickets" description="Your events" />
+            <PageMeta title="Tickets" description="Your Events" />
             <PageBreadcrumb pageTitle="Tickets" />
 
             <TableCard
-                title={isAdmin ? "All events" : "My events"}
-                text={`${totals.events} ${totals.events === 1 ? "event" : "events"} | ${totals.published} published`}
+                title={isAdmin ? "All Events" : "My Events"}
+                text={`${totals.events} ${totals.events === 1 ? "Event" : "Events"} | ${totals.published} Published`}
                 action={
                     <Link href="/tickets/create" className={primary}>
-                        ✚ Create event
+                        ✚ Create Event
                     </Link>
                 }
             >
@@ -157,16 +157,16 @@ export default function Tickets({ events, totals, isAdmin, filters }) {
                     apply={apply}
                     placeholder={
                         isAdmin
-                            ? "Search event, venue or organizer"
-                            : "Search event or venue"
+                            ? "Search Event, Venue Or Organizer"
+                            : "Search Event Or Venue"
                     }
                     selects={[
                         {
                             name: "status",
-                            label: "All statuses",
+                            label: "All Statuses",
                             options: [
                                 ["draft", "Draft"],
-                                ["pending_review", "Pending review"],
+                                ["pending_review", "Pending Review"],
                                 ["published", "Published"],
                                 ["paused", "Paused"],
                             ],
@@ -180,8 +180,8 @@ export default function Tickets({ events, totals, isAdmin, filters }) {
                     rows={events.data}
                     empty={
                         totals.events
-                            ? "No events match your search."
-                            : "No events yet. Create your first one."
+                            ? "No Events Match Your Search."
+                            : "No Events Yet. Create Your First One."
                     }
                 >
                     {events.data.map((event) => (
@@ -189,9 +189,9 @@ export default function Tickets({ events, totals, isAdmin, filters }) {
                             <td className="px-5 py-4">
                                 <p className={strong}>{event.title}</p>
                                 <p className={muted}>
-                                    {event.venue ?? "No venue yet"}
+                                    {event.venue ?? "No Venue Yet"}
                                     {event.visibility === "link" &&
-                                        " · Link only"}
+                                        " · Link Only"}
                                 </p>
                             </td>
                             {isAdmin && (

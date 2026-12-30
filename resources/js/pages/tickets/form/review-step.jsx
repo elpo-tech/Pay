@@ -22,17 +22,17 @@ export default function ReviewStep({ event }) {
             <div className="space-y-6 px-5 py-6 sm:px-8">
                 {waiting && (
                     <p className="rounded-xl bg-orange-50 p-4 text-sm text-orange-700 dark:bg-orange-500/10 dark:text-orange-400">
-                        Waiting for approval from ELPO PAY.
+                        Waiting For Approval From ELPO PAY.
                     </p>
                 )}
                 {event.status === "published" && (
                     <p className="rounded-xl bg-green-50 p-4 text-sm text-green-700 dark:bg-green-500/10 dark:text-green-400">
-                        This event is published.
+                        This Event Is Published.
                     </p>
                 )}
                 {draft && event.review_note && (
                     <p className="rounded-xl bg-red-50 p-4 text-sm text-red-700 dark:bg-red-500/10 dark:text-red-400">
-                        Changes needed: {event.review_note}
+                        Changes Needed: {event.review_note}
                     </p>
                 )}
 
@@ -40,26 +40,26 @@ export default function ReviewStep({ event }) {
                     {event.poster ? (
                         <img
                             src={event.poster}
-                            alt="Event poster"
+                            alt="Event Poster"
                             className="aspect-[4/5] w-full max-w-[200px] rounded-xl object-cover"
                         />
                     ) : (
                         <div
                             className={`flex aspect-[4/5] max-w-[200px] items-center justify-center rounded-xl border border-dashed border-gray-300 ${muted}`}
                         >
-                            No poster
+                            No Poster
                         </div>
                     )}
                     <div className="space-y-3">
                         <h3 className={`text-xl ${strong}`}>{event.title}</h3>
                         <p className={muted}>
-                            {event.category} ·{" "}
+                            {event.category} -{" "}
                             {event.visibility === "link"
-                                ? "Link only"
+                                ? "Link Only"
                                 : "Public"}
                         </p>
                         <p className={muted}>
-                            {when(event.starts_at)} to {when(event.ends_at)}
+                            {when(event.starts_at)} To {when(event.ends_at)}
                         </p>
                         <p className={muted}>
                             {[event.venue, event.address]
@@ -81,7 +81,7 @@ export default function ReviewStep({ event }) {
                             <div>
                                 <p className={strong}>{type.name}</p>
                                 <p className={muted}>
-                                    {type.quantity} available
+                                    {type.quantity} Available
                                 </p>
                             </div>
                             <p className={strong}>
@@ -96,7 +96,7 @@ export default function ReviewStep({ event }) {
                 {draft && event.problems.length > 0 && (
                     <div className="rounded-xl border border-orange-200 p-4 dark:border-orange-500/30">
                         <p className={`mb-2 text-sm ${strong}`}>
-                            Finish these before publishing:
+                            Finish These Before Publishing:
                         </p>
                         <ul className="space-y-1">
                             {event.problems.map((problem) => (
@@ -115,7 +115,7 @@ export default function ReviewStep({ event }) {
 
                 {waiting && event.canReview && (
                     <div className="space-y-3 rounded-xl border border-gray-200 p-4 dark:border-gray-800">
-                        <p className={strong}>Admin review</p>
+                        <p className={strong}>Admin Review</p>
                         <Button
                             type="button"
                             onClick={() =>
@@ -126,7 +126,7 @@ export default function ReviewStep({ event }) {
                                 )
                             }
                         >
-                            Approve and publish
+                            Approve And Publish
                         </Button>
                         <textarea
                             rows={3}
@@ -134,7 +134,7 @@ export default function ReviewStep({ event }) {
                             onChange={(e) =>
                                 reject.setData("note", e.target.value)
                             }
-                            placeholder="What should the organizer change?"
+                            placeholder="What Should The Organizer Change?"
                             className="w-full rounded-[10px] border border-gray-300 bg-white p-3 text-sm text-gray-800 dark:border-gray-700 dark:bg-gray-900 dark:text-white/90"
                         />
                         {reject.errors.note && (
@@ -153,7 +153,7 @@ export default function ReviewStep({ event }) {
                                 )
                             }
                         >
-                            Send back
+                            Send Back
                         </Button>
                     </div>
                 )}
@@ -179,15 +179,15 @@ export default function ReviewStep({ event }) {
                         }
                     >
                         {event.needsReview
-                            ? "Submit for approval"
-                            : "Publish event"}
+                            ? "Submit For Approval"
+                            : "Publish Event"}
                     </Button>
                 ) : (
                     <Link
                         href="/tickets"
                         className="text-sm font-medium text-brand-500"
                     >
-                        Back to my events
+                        Back To My Events
                     </Link>
                 )}
             </div>

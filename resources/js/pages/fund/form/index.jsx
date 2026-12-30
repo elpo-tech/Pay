@@ -1,4 +1,5 @@
 import { Link, useForm } from "@inertiajs/react";
+import { FaCircleCheck, FaCloudArrowUp } from "react-icons/fa6";
 import AppLayout from "@/components/layout/app-layout";
 import { PageBreadcrumb } from "@/components/shared/page-breadcrumb";
 import { PageMeta } from "@/components/shared/page-meta";
@@ -111,7 +112,7 @@ export default function CampaignForm({ campaign, categories }) {
         <>
             <PageMeta title="Campaign" description="Campaign details" />
             <PageBreadcrumb
-                pageTitle={campaign ? "Edit campaign" : "Start a campaign"}
+                pageTitle={campaign ? "Edit Campaign" : "Start a Campaign"}
             />
 
             <form
@@ -120,8 +121,8 @@ export default function CampaignForm({ campaign, categories }) {
                 className="mx-auto max-w-3xl space-y-5"
             >
                 <Section
-                    title="Your cause"
-                    help="Tell supporters what the money is for."
+                    title="Your Cause"
+                    help="Tell Supporters What The Money is For."
                 >
                     {field(
                         "title",
@@ -134,16 +135,13 @@ export default function CampaignForm({ campaign, categories }) {
                         true,
                     )}
                     {select("category", "Category", [
-                        ["", "Choose a category"],
+                        ["", "Choose a Category"],
                         ...categories.map((c) => [c, c]),
                     ])}
                     {field(
                         "county",
                         "County",
-                        <input
-                            {...bind("county")}
-                            placeholder="Tharaka-Nithi"
-                        />,
+                        <input {...bind("county")} placeholder="Nairobi" />,
                     )}
                     {field(
                         "story",
@@ -153,26 +151,46 @@ export default function CampaignForm({ campaign, categories }) {
                     )}
                     {field(
                         "cover",
-                        "Cover picture",
-                        <input
-                            type="file"
-                            accept="image/jpeg,image/png"
-                            className="block w-full text-sm text-gray-500"
-                            onChange={async (e) =>
-                                e.target.files[0] &&
-                                form.setData(
-                                    "cover",
-                                    await cropCover(e.target.files[0]),
-                                )
-                            }
-                        />,
+                        "Cover Picture",
+                        <>
+                            {/* Hidden but still focusable from the keyboard */}
+                            <input
+                                type="file"
+                                accept="image/jpeg,image/png"
+                                className="peer sr-only"
+                                onChange={async (e) =>
+                                    e.target.files[0] &&
+                                    form.setData(
+                                        "cover",
+                                        await cropCover(e.target.files[0]),
+                                    )
+                                }
+                            />
+                            <span className="flex cursor-pointer flex-col items-center gap-2 rounded-[10px] border-2 border-dashed border-gray-300 px-4 py-6 text-center transition peer-focus-visible:ring-4 peer-focus-visible:ring-brand-500/30 hover:border-brand-500 dark:border-gray-700">
+                                <span className="inline-flex items-center gap-2 rounded-[10px] bg-brand-500 px-5 py-2.5 text-sm font-semibold text-white">
+                                    {form.data.cover ? (
+                                        <FaCircleCheck aria-hidden="true" />
+                                    ) : (
+                                        <FaCloudArrowUp aria-hidden="true" />
+                                    )}
+                                    {form.data.cover
+                                        ? "Change Picture"
+                                        : "Upload Picture"}
+                                </span>
+                                <span className="text-xs text-gray-500">
+                                    {form.data.cover
+                                        ? "Picture Selected"
+                                        : "JPG or PNG"}
+                                </span>
+                            </span>
+                        </>,
                         true,
                     )}
                 </Section>
 
                 <Section
-                    title="Who benefits"
-                    help="Supporting documents are seen only by ELPO PAY."
+                    title="Who Benefits"
+                    help="Supporting Documents Are Seen Only by ELPO PAY."
                 >
                     {select("beneficiary_type", "Beneficiary", [
                         ["myself", "Myself"],
@@ -181,12 +199,12 @@ export default function CampaignForm({ campaign, categories }) {
                     ])}
                     {field(
                         "beneficiary_name",
-                        "Beneficiary name",
+                        "Beneficiary Name",
                         <input {...bind("beneficiary_name")} />,
                     )}
                     {field(
                         "contact_phone",
-                        "Contact phone",
+                        "Contact Phone",
                         <input
                             type="tel"
                             {...bind("contact_phone")}
@@ -195,22 +213,46 @@ export default function CampaignForm({ campaign, categories }) {
                     )}
                     {field(
                         "documents",
-                        "Documents, up to 3 (PDF or picture)",
-                        <input
-                            type="file"
-                            multiple
-                            accept=".pdf,image/jpeg,image/png"
-                            className="block w-full text-sm text-gray-500"
-                            onChange={(e) =>
-                                form.setData("documents", [...e.target.files])
-                            }
-                        />,
+                        "Documents, up to 3 (PDF or Picture)",
+                        <>
+                            <input
+                                type="file"
+                                multiple
+                                accept=".pdf,image/jpeg,image/png"
+                                className="peer sr-only"
+                                onChange={(e) =>
+                                    form.setData("documents", [
+                                        ...e.target.files,
+                                    ])
+                                }
+                            />
+                            <span className="flex cursor-pointer flex-col items-center gap-2 rounded-[10px] border-2 border-dashed border-gray-300 px-4 py-6 text-center transition peer-focus-visible:ring-4 peer-focus-visible:ring-brand-500/30 hover:border-brand-500 dark:border-gray-700">
+                                <span className="inline-flex items-center gap-2 rounded-[10px] bg-brand-500 px-5 py-2.5 text-sm font-semibold text-white">
+                                    {form.data.documents.length ? (
+                                        <FaCircleCheck aria-hidden="true" />
+                                    ) : (
+                                        <FaCloudArrowUp aria-hidden="true" />
+                                    )}
+                                    {form.data.documents.length
+                                        ? "Change Documents"
+                                        : "Upload Documents"}
+                                </span>
+                                <span className="text-xs break-all text-gray-500">
+                                    {form.data.documents.length
+                                        ? form.data.documents
+                                              .map((file) => file.name)
+                                              .join(", ")
+                                        : "PDF, JPG or PNG"}
+                                </span>
+                            </span>
+                        </>,
+                        true,
                     )}
                 </Section>
 
                 <Section
                     title="Donations"
-                    help="Goal and deadline are optional. ELPO PAY takes 5% of each donation."
+                    help="Goal and Deadline Are Optional. ELPO PAY Takes 5% of Each Donation."
                 >
                     {field(
                         "goal",
@@ -223,19 +265,19 @@ export default function CampaignForm({ campaign, categories }) {
                         <input type="date" {...bind("deadline")} />,
                     )}
                     {select("mode", "How people give", [
-                        ["suggested", "Suggested amounts, or any amount"],
-                        ["open", "Any amount"],
-                        ["fixed", "A fixed amount"],
+                        ["suggested", "Suggested Amounts, or Any Amount"],
+                        ["open", "Any Amount"],
+                        ["fixed", "A Fixed Amount"],
                     ])}
                     {form.data.mode !== "open" &&
                         field(
                             "amounts",
                             form.data.mode === "fixed"
                                 ? "Fixed amount (KES)"
-                                : "Suggested amounts, separated by commas",
+                                : "Suggested Amounts, Separated By Commas",
                             <input {...bind("amounts")} />,
                         )}
-                    {select("visibility", "Who can see it?", [
+                    {select("visibility", "Who Can See It?", [
                         ["public", "Public"],
                         ["link", "Link only"],
                     ])}

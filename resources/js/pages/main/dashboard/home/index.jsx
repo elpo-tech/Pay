@@ -91,8 +91,8 @@ function MonthlySales({ chart }) {
 
     return (
         <div className={`${card} h-full`}>
-            <h3 className={heading}>Monthly sales</h3>
-            <p className={muted}>Last 12 months</p>
+            <h3 className={heading}>Monthly Sales</h3>
+            <p className={muted}>Last 12 Months</p>
             <ReactApexChart
                 options={options}
                 series={[{ name: "Sales", data: chart.sales }]}
@@ -147,15 +147,15 @@ function MonthlyTarget({ target }) {
         <div className={`${card} flex h-full flex-col`}>
             <div className="flex items-start justify-between gap-3">
                 <div>
-                    <h3 className={heading}>Monthly target</h3>
-                    <p className={muted}>Your earnings goal for this month</p>
+                    <h3 className={heading}>Monthly Target</h3>
+                    <p className={muted}>Your Earnings Goal For This Month</p>
                 </div>
                 <button
                     type="button"
                     className="text-sm font-medium text-brand-500"
                     onClick={() => setEditing(!editing)}
                 >
-                    {target.goal ? "Change" : "Set target"}
+                    {target.goal ? "Change" : "Set Target"}
                 </button>
             </div>
 
@@ -165,8 +165,8 @@ function MonthlyTarget({ target }) {
                         <Input
                             type="number"
                             min={100}
-                            placeholder="Target in KES"
-                            aria-label="Target in KES"
+                            placeholder="Target In KES"
+                            aria-label="Target In KES"
                             value={form.data.target}
                             onChange={(e) =>
                                 form.setData("target", e.target.value)
@@ -193,17 +193,17 @@ function MonthlyTarget({ target }) {
                 />
                 <p className={`-mt-8 text-center ${muted}`}>
                     {!target.goal
-                        ? "Set a target to track your progress."
+                        ? "Set A Target To Track Your Progress."
                         : percent >= 100
-                          ? "Target reached. Great work!"
-                          : `${money(target.goal - target.earned)} to go.`}
+                          ? "Target Reached. Great Work!"
+                          : `${money(target.goal - target.earned)} To Go.`}
                 </p>
             </div>
 
             <div className="mt-4 grid grid-cols-3 divide-x divide-gray-200 border-t border-gray-200 pt-4 text-center dark:divide-gray-800 dark:border-gray-800">
                 {[
                     ["Target", target.goal],
-                    ["This month", target.earned],
+                    ["This Month", target.earned],
                     ["Today", target.today],
                 ].map(([label, value]) => (
                     <div key={label}>
@@ -242,7 +242,7 @@ function Statistics({ chart }) {
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                 <div>
                     <h3 className={heading}>Statistics</h3>
-                    <p className={muted}>Sales by product</p>
+                    <p className={muted}>Sales By Product</p>
                 </div>
                 <div className="flex gap-1 rounded-lg bg-gray-100 p-1 dark:bg-gray-900">
                     {[{ key: "all", name: "All" }, ...products].map(
@@ -276,10 +276,10 @@ function Statistics({ chart }) {
 function RecentOrders({ orders }) {
     return (
         <div className={`${card} h-full`}>
-            <h3 className={`mb-4 ${heading}`}>Recent orders</h3>
+            <h3 className={`mb-4 ${heading}`}>Recent Orders</h3>
             {orders.length === 0 ? (
                 <p className={`py-12 text-center ${muted}`}>
-                    No payments yet. Share your event, contest or campaign link.
+                    No Payments Yet. Share Your Event, Contest Or Campaign Link.
                 </p>
             ) : (
                 <div className="overflow-x-auto">
@@ -358,7 +358,7 @@ function ProductMix({ chart }) {
                         show: true,
                         total: {
                             show: true,
-                            label: "12 months",
+                            label: "12 Months",
                             formatter: () => short(sum),
                         },
                     },
@@ -369,7 +369,7 @@ function ProductMix({ chart }) {
 
     return (
         <div className={`${card} h-full`}>
-            <h3 className={heading}>Where sales come from</h3>
+            <h3 className={heading}>Where Sales Come From</h3>
             {sum > 0 ? (
                 <div className="my-4">
                     <ReactApexChart
@@ -381,7 +381,7 @@ function ProductMix({ chart }) {
                 </div>
             ) : (
                 <p className={`py-12 text-center ${muted}`}>
-                    Your sales split will show here.
+                    Your Sales Split Will Show Here.
                 </p>
             )}
             <div className="space-y-3">
@@ -419,25 +419,25 @@ export default function HomePage({ isAdmin, cards, chart, target, recent }) {
     const metrics = [
         [
             <DollarIcon />,
-            isAdmin ? "Commission this month" : "Earnings this month",
+            isAdmin ? "Commission This Month" : "Earnings This Month",
             money(cards.earnings.value),
             cards.earnings.change,
         ],
         [
             <TicketIcon />,
-            "Tickets this month",
+            "Tickets This Month",
             cards.tickets.value.toLocaleString(),
             cards.tickets.change,
         ],
         [
             <CheckCircleIcon />,
-            "Votes this month",
+            "Votes This Month",
             cards.votes.value.toLocaleString(),
             cards.votes.change,
         ],
         [
             <UsersIcon />,
-            "Donations this month",
+            "Donations This Month",
             money(cards.donations.value),
             cards.donations.change,
         ],
@@ -445,7 +445,7 @@ export default function HomePage({ isAdmin, cards, chart, target, recent }) {
 
     return (
         <>
-            <PageMeta title="Dashboard" description="Your ELPO PAY dashboard" />
+            <PageMeta title="Dashboard" description="Your ELPO PAY Dashboard" />
 
             <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                 <div>
@@ -454,8 +454,8 @@ export default function HomePage({ isAdmin, cards, chart, target, recent }) {
                     </h1>
                     <p className={muted}>
                         {isAdmin
-                            ? "Everything across ELPO PAY."
-                            : "Here is how you are doing."}
+                            ? "Everything Across ELPO PAY."
+                            : "Here Is How You Are Doing."}
                     </p>
                 </div>
                 <div className="flex flex-wrap gap-2">
@@ -467,7 +467,7 @@ export default function HomePage({ isAdmin, cards, chart, target, recent }) {
                         <Link
                             key={href}
                             href={href}
-                            className="rounded-lg border border-gray-200 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:border-brand-500 hover:text-brand-500 dark:border-gray-800 dark:bg-white/3 dark:text-gray-300"
+                            className="rounded-lg !rounded-full border border-gray-200 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:border-brand-500 hover:text-brand-500 dark:border-gray-800 dark:bg-white/3 dark:text-gray-300"
                         >
                             {label}
                         </Link>

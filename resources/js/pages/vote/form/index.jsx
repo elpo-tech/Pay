@@ -78,9 +78,9 @@ export default function ContestForm({ contest }) {
 
     return (
         <>
-            <PageMeta title="Contest" description="Voting contest details" />
+            <PageMeta title="Contest" description="Voting Contest Details" />
             <PageBreadcrumb
-                pageTitle={contest ? "Edit contest" : "Create contest"}
+                pageTitle={contest ? "Edit Contest" : "Create Contest"}
             />
 
             <form
@@ -89,8 +89,8 @@ export default function ContestForm({ contest }) {
                 className="mx-auto max-w-3xl space-y-5"
             >
                 <Section
-                    title="About the contest"
-                    help="What voters read first."
+                    title="About The Contest"
+                    help="What Voters Read First."
                 >
                     {field(
                         "title",
@@ -110,15 +110,15 @@ export default function ContestForm({ contest }) {
                     )}
                     {field(
                         "rules",
-                        "Rules (optional)",
+                        "Rules (Optional)",
                         <textarea rows={3} {...bind("rules")} />,
                         true,
                     )}
                 </Section>
 
                 <Section
-                    title="Voting window"
-                    help="Voting closes exactly at the end time."
+                    title="Voting Window"
+                    help="Voting Closes Exactly At The End Time."
                 >
                     {field(
                         "starts_at",
@@ -133,33 +133,33 @@ export default function ContestForm({ contest }) {
                 </Section>
 
                 <Section
-                    title="How people vote"
-                    help="ELPO PAY takes 5% of paid votes. Free votes cost nothing."
+                    title="How People Vote"
+                    help="ELPO PAY Takes 5% Of Paid Votes. Free Votes Cost Nothing."
                 >
-                    {select("mode", "Voting type", [
-                        ["paid", "Paid votes"],
-                        ["free", "Free: one a day per phone"],
-                        ["hybrid", "One free a day, plus paid"],
+                    {select("mode", "Voting Type", [
+                        ["paid", "Paid Votes"],
+                        ["free", "Free: One A Day Per Phone"],
+                        ["hybrid", "One Free A Day, Plus Paid"],
                     ])}
                     {form.data.mode !== "free" &&
                         field(
                             "price",
-                            "Price per vote (KES, minimum 5)",
+                            "Price Per Vote (KES, Minimum 5)",
                             <input type="number" min={5} {...bind("price")} />,
                         )}
                     {form.data.mode !== "free" &&
-                        select("fee_mode", "Who pays the 5%?", [
-                            ["absorb", "I pay it from my earnings"],
-                            ["pass", "The voter pays it on top"],
+                        select("fee_mode", "Who Pays The 5%?", [
+                            ["absorb", "I Pay It From My Earnings"],
+                            ["pass", "The Voter Pays It On Top"],
                         ])}
-                    {select("results", "Results during voting", [
-                        ["live", "Show the live leaderboard"],
-                        ["ranks", "Show ranks only"],
-                        ["hidden", "Hide until closed"],
+                    {select("results", "Results During Voting", [
+                        ["live", "Show The Live Leaderboard"],
+                        ["ranks", "Show Ranks Only"],
+                        ["hidden", "Hide Until Closed"],
                     ])}
-                    {select("visibility", "Who can see it?", [
+                    {select("visibility", "Who Can See It?", [
                         ["public", "Public"],
-                        ["link", "Link only"],
+                        ["link", "Link Only"],
                     ])}
                 </Section>
 
@@ -171,7 +171,7 @@ export default function ContestForm({ contest }) {
                         Cancel
                     </Link>
                     <Button type="submit" disabled={form.processing}>
-                        {form.processing ? "Saving…" : "Save contest"}
+                        {form.processing ? "Saving…" : "Save Contest"}
                     </Button>
                 </div>
             </form>

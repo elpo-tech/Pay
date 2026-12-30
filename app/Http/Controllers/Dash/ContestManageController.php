@@ -224,7 +224,7 @@ class ContestManageController extends Controller
     {
         $this->allow($request, $contest);
         abort_if($contest->finalized_at, 409, 'Final results are published.');
-        abort_unless($request->user()->role === 'admin' || $contest->status === 'draft', 409);
+        //abort_unless($request->user()->role === 'admin' || $contest->status === 'draft', 409);
     }
 
     private function problems(Contest $contest): array

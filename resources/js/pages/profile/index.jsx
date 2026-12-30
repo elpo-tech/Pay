@@ -79,7 +79,7 @@ function Field({ form, name, label, type = "text", ...props }) {
                     <button
                         type="button"
                         onClick={() => setShow(!show)}
-                        aria-label={show ? "Hide password" : "Show password"}
+                        aria-label={show ? "Hide Password" : "Show Password"}
                         className="absolute inset-y-0 end-0 flex items-center px-3 text-gray-500 dark:text-gray-400"
                     >
                         {show ? (
@@ -125,10 +125,10 @@ function DetailsForm({ profile, onDone }) {
 
     return (
         <form onSubmit={save} className="space-y-4">
-            <Field form={form} name="first_name" label="First name" />
-            <Field form={form} name="last_name" label="Last name" />
+            <Field form={form} name="first_name" label="First Name" />
+            <Field form={form} name="last_name" label="Last Name" />
             <Button type="submit" className="w-full" disabled={form.processing}>
-                Save changes
+                Save Changes
             </Button>
         </form>
     );
@@ -156,7 +156,7 @@ function PhoneForm({ phone, pendingPhone, onDone }) {
                 <Field
                     form={send}
                     name="phone"
-                    label="Phone number"
+                    label="Phone Number"
                     type="tel"
                     placeholder="0712 345 678"
                 />
@@ -166,7 +166,7 @@ function PhoneForm({ phone, pendingPhone, onDone }) {
                     className="w-full"
                     disabled={send.processing}
                 >
-                    {pendingPhone ? "Send a new code" : "Send code"}
+                    {pendingPhone ? "Send A New Code" : "Send Code"}
                 </Button>
             </form>
             {pendingPhone && (
@@ -174,7 +174,7 @@ function PhoneForm({ phone, pendingPhone, onDone }) {
                     <Field
                         form={check}
                         name="code"
-                        label="6-digit code"
+                        label="6-Digit Code"
                         inputMode="numeric"
                         maxLength={6}
                     />
@@ -183,7 +183,7 @@ function PhoneForm({ phone, pendingPhone, onDone }) {
                         className="w-full"
                         disabled={check.processing}
                     >
-                        Verify number
+                        Verify Number
                     </Button>
                 </form>
             )}
@@ -212,24 +212,24 @@ function PasswordForm({ hasPassword, onDone }) {
                 <Field
                     form={form}
                     name="current_password"
-                    label="Current password"
+                    label="Current Password"
                     type="password"
                 />
             )}
             <Field
                 form={form}
                 name="password"
-                label="New password"
+                label="New Password"
                 type="password"
             />
             <Field
                 form={form}
                 name="password_confirmation"
-                label="Confirm new password"
+                label="Confirm New Password"
                 type="password"
             />
             <Button type="submit" className="w-full" disabled={form.processing}>
-                Save password
+                Save Password
             </Button>
         </form>
     );
@@ -252,16 +252,16 @@ function KycForm({ profile, onDone }) {
             <Field
                 form={form}
                 name="full_name"
-                label="Full name, as on your ID"
+                label="Full Name, As On Your ID"
             />
             <Field
                 form={form}
                 name="id_number"
-                label="National ID number"
+                label="National ID Number"
                 inputMode="numeric"
             />
             <p className={muted}>
-                We use these to confirm who receives payouts.
+                We Use These To Confirm Who Receives Payouts.
             </p>
             <Button type="submit" className="w-full" disabled={form.processing}>
                 Submit
@@ -282,7 +282,7 @@ export default function Profile({
 
     return (
         <>
-            <PageMeta title="Profile" description="Your ELPO PAY profile" />
+            <PageMeta title="Profile" description="Your ELPO PAY Profile" />
             <PageBreadcrumb pageTitle="Profile" />
 
             <div className="space-y-6 rounded-2xl border border-gray-200 bg-white p-5 lg:p-6 dark:border-gray-800 dark:bg-white/3">
@@ -302,7 +302,7 @@ export default function Profile({
 
                 <div className={box}>
                     <div className="mb-5 flex items-center justify-between gap-4">
-                        <h3 className={title}>Personal information</h3>
+                        <h3 className={title}>Personal Information</h3>
                         <Button
                             type="button"
                             variant="outline"
@@ -314,10 +314,10 @@ export default function Profile({
                         </Button>
                     </div>
                     <div className="grid gap-5 sm:grid-cols-2">
-                        <Info label="First name" value={profile.first_name} />
-                        <Info label="Last name" value={profile.last_name} />
-                        <Info label="Email address" value={profile.email} />
-                        <Info label="Phone number" value={profile.phone} />
+                        <Info label="First Name" value={profile.first_name} />
+                        <Info label="Last Name" value={profile.last_name} />
+                        <Info label="Email Address" value={profile.email} />
+                        <Info label="Phone Number" value={profile.phone} />
                     </div>
                 </div>
 
@@ -325,16 +325,16 @@ export default function Profile({
                     <h3 className={`mb-5 ${title}`}>Verification</h3>
                     <div className="divide-y divide-gray-200 dark:divide-gray-800">
                         <Row
-                            heading="Phone number"
+                            heading="Phone Number"
                             text={
                                 <>
                                     <span>
-                                        {profile.phone || "No number yet"}
+                                        {profile.phone || "No Number Yet"}
                                     </span>
                                     <Badge ok={phoneVerified}>
                                         {phoneVerified
                                             ? "Verified"
-                                            : "Not verified"}
+                                            : "Not Verified"}
                                     </Badge>
                                 </>
                             }
@@ -345,7 +345,7 @@ export default function Profile({
                                     size="sm"
                                     onClick={() => setModal("phone")}
                                 >
-                                    {phoneVerified ? "Change number" : "Verify"}
+                                    {phoneVerified ? "Change Number" : "Verify"}
                                 </Button>
                             }
                         />
@@ -355,13 +355,13 @@ export default function Profile({
                                 <>
                                     <span>
                                         {phoneVerified
-                                            ? "Your ID name and number."
-                                            : "Verify your phone first."}
+                                            ? "Your ID Name And Number."
+                                            : "Verify Your Phone First."}
                                     </span>
                                     <Badge ok={kycLevel >= 1}>
                                         {kycLevel >= 1
                                             ? "Level 1"
-                                            : "Not submitted"}
+                                            : "Not Submitted"}
                                     </Badge>
                                 </>
                             }
@@ -374,7 +374,7 @@ export default function Profile({
                                         disabled={!phoneVerified}
                                         onClick={() => setModal("kyc")}
                                     >
-                                        Add details
+                                        Add Details
                                     </Button>
                                 )
                             }
@@ -388,8 +388,8 @@ export default function Profile({
                         heading="Password"
                         text={
                             hasPassword
-                                ? "Change the password you sign in with."
-                                : "You sign in with Google. Set a password if you want one."
+                                ? "Change The Password You Sign In With."
+                                : "You Sign In With Google. Set A Password If You Want One."
                         }
                         action={
                             <Button
@@ -398,7 +398,7 @@ export default function Profile({
                                 size="sm"
                                 onClick={() => setModal("password")}
                             >
-                                {hasPassword ? "Change" : "Set password"}
+                                {hasPassword ? "Change" : "Set Password"}
                             </Button>
                         }
                     />
@@ -408,14 +408,14 @@ export default function Profile({
             <Modal
                 open={modal === "details"}
                 onClose={close}
-                heading="Edit personal information"
+                heading="Edit Personal Information"
             >
                 <DetailsForm profile={profile} onDone={close} />
             </Modal>
             <Modal
                 open={modal === "phone"}
                 onClose={close}
-                heading="Verify your phone"
+                heading="Verify Your Phone"
             >
                 <PhoneForm
                     phone={profile.phone}
@@ -426,14 +426,14 @@ export default function Profile({
             <Modal
                 open={modal === "kyc"}
                 onClose={close}
-                heading="Verify your identity"
+                heading="Verify Your Identity"
             >
                 <KycForm profile={profile} onDone={close} />
             </Modal>
             <Modal
                 open={modal === "password"}
                 onClose={close}
-                heading={hasPassword ? "Change password" : "Set a password"}
+                heading={hasPassword ? "Change Password" : "Set A Password"}
             >
                 <PasswordForm hasPassword={hasPassword} onDone={close} />
             </Modal>

@@ -18,24 +18,24 @@ const muted = "text-sm text-gray-500 dark:text-gray-400";
 const steps = [
     {
         name: "Basics",
-        title: "Tell us about your event",
-        help: "This is the first thing supporters read.",
+        title: "Tell Us About Your Event",
+        help: "This Is The First Thing Supporters Read.",
     },
     {
-        name: "Date & venue",
-        title: "When and where",
-        help: "Times are in Kenyan time.",
+        name: "Date & Venue",
+        title: "When And Where",
+        help: "Times Are In Kenyan Time.",
     },
-    { name: "Poster", title: "Event poster", help: "Portrait, 1080 × 1350." },
+    { name: "Poster", title: "Event Poster", help: "Portrait, 1080 × 1350." },
     {
         name: "Tickets",
-        title: "Ticket types",
-        help: "Regular, VIP and any other you like.",
+        title: "Ticket Types",
+        help: "Regular, VIP And Any Other You Like.",
     },
     {
         name: "Review",
-        title: "Review and publish",
-        help: "Check everything before going live.",
+        title: "Review And Publish",
+        help: "Check Everything Before Going Live.",
     },
 ];
 
@@ -131,8 +131,8 @@ export default function EventForm({ event, step, categories }) {
 
     return (
         <>
-            <PageMeta title="Create event" description="Create an event" />
-            <PageBreadcrumb pageTitle={event ? "Edit event" : "Create event"} />
+            <PageMeta title="Create Event" description="Create An Event" />
+            <PageBreadcrumb pageTitle={event ? "Edit Event" : "Create Event"} />
 
             <div className="mx-auto max-w-3xl">
                 <Stepper step={step} event={event} />
@@ -157,7 +157,7 @@ export default function EventForm({ event, step, categories }) {
                                 {step === 1 && (
                                     <>
                                         <Field
-                                            title="Event title"
+                                            title="Event Title"
                                             hint={`${form.data.title.length}/120`}
                                             error={form.errors.title}
                                         >
@@ -176,7 +176,7 @@ export default function EventForm({ event, step, categories }) {
                                                 {...bind("category")}
                                             >
                                                 <option value="">
-                                                    Choose a category
+                                                    Choose A Category
                                                 </option>
                                                 {categories.map((c) => (
                                                     <option key={c}>{c}</option>
@@ -190,25 +190,25 @@ export default function EventForm({ event, step, categories }) {
                                             <textarea
                                                 rows={6}
                                                 className={control}
-                                                placeholder="What is happening, who is performing, what to expect…"
+                                                placeholder="What Is Happening, Who Is Performing, What To Expect…"
                                                 {...bind("description")}
                                             />
                                         </Field>
                                         <fieldset>
                                             <legend className="mb-1.5 text-sm font-medium text-gray-700 dark:text-gray-300">
-                                                Who can see it?
+                                                Who Can See It?
                                             </legend>
                                             <div className="grid gap-3 sm:grid-cols-2">
                                                 {[
                                                     [
                                                         "public",
                                                         "Public",
-                                                        "Listed on the ELPO PAY website.",
+                                                        "Listed On The ELPO PAY Website.",
                                                     ],
                                                     [
                                                         "link",
-                                                        "Link only",
-                                                        "Only people with your link.",
+                                                        "Link Only",
+                                                        "Only People With Your Link.",
                                                     ],
                                                 ].map(([value, name, text]) => (
                                                     <label
@@ -281,13 +281,13 @@ export default function EventForm({ event, step, categories }) {
                                             />
                                         </Field>
                                         <Field
-                                            title="Directions or address"
+                                            title="Directions Or Address"
                                             hint="Optional"
                                             error={form.errors.address}
                                         >
                                             <Input
                                                 {...bind("address")}
-                                                placeholder="Next to the main gate"
+                                                placeholder="Next To The Main Gate"
                                             />
                                         </Field>
                                         <VenueExtras form={form} />
@@ -312,7 +312,7 @@ export default function EventForm({ event, step, categories }) {
                                 >
                                     {form.processing
                                         ? "Saving…"
-                                        : "Save and continue"}
+                                        : "Save And Continue"}
                                 </Button>
                             </div>
                         </form>
