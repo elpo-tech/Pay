@@ -8,7 +8,7 @@ export default function OpenContests({ contests = [] }) {
             <div className="mx-auto max-w-(--breakpoint-xl) px-4 sm:px-6">
                 <div className="mb-8 flex items-end justify-between gap-4">
                     <h2 className="text-heading-six w-fit font-semibold text-white bg-brand-500 rounded-[20px] px-4 py-2">
-                        Vote now
+                        Vote Now
                     </h2>
                     <div
                         aria-hidden="true"
