@@ -31,7 +31,8 @@ export default function Hero() {
                         {SITE.tagline}
                     </p>
                     <h1 className="mt-6 text-4xl leading-tight font-semibold text-white sm:text-5xl lg:text-heading-three">
-                        Where Successful Events, Fundraisers And Votes Start
+                        Where Successful Events Tabby, Fundraisers And Votes
+                        Start
                     </h1>
                     <p className="mt-5 max-w-xl text-lg text-gray-300">
                         Sell Tickets, Raise Money and Run Voting Contests from
