@@ -36,7 +36,7 @@ jobs:
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           port: ${{ secrets.SSH_PORT }}
           source: "./"
-          target: "/home3/certifie/elpopay.elpotechcompany.com"
+       target: "/home3/certifie/elpopay.co.ke"
           exclude: ".git/**,.github/**,.env,.env.*/node_modules/**,vendor/**,storage/**,public/storage/**,public/hot,database/*.sqlite,Back_up.zip"
 
       - name: Run Laravel deployment commands
