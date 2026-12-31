@@ -47,6 +47,6 @@ jobs:
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           port: ${{ secrets.SSH_PORT }}
           script: |
-            cd /home3/certifie/elpopay.elpotechcompany.com
+            cd /home3/certifie/elpopay.co.ke
             composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader
             php artisan optimize:clear
