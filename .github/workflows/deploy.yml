@@ -35,9 +35,8 @@ jobs:
           username: ${{ secrets.SSH_USERNAME }}
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           port: ${{ secrets.SSH_PORT }}
-          source: "./"
+          source: "./**,!./.git/**,!./.github/**,!./.env,!./.env.*,!./node_modules/**,!./vendor/**,!./storage/**,!./public/storage/**,!./public/hot,!./database/*.sqlite,!./Back_up.zip"
           target: "/home3/certifie/elpopay.co.ke"
-        exclude: ".git/**,.github/**,.env,.env.*,.env.*/**,node_modules/**,vendor/**,storage/**,public/storage/**,public/hot,database/*.sqlite,Back_up.zip"
 
       - name: Run Laravel deployment commands
         uses: appleboy/ssh-action@v1.2.0
