@@ -22,6 +22,7 @@ use App\Http\Controllers\Dash\CampaignController;
 use App\Http\Controllers\DonationController;
 use App\Http\Controllers\Dash\AdminController;
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\Dash\SiteStatusController;
 
 
 //The website routes
@@ -93,6 +94,9 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/admin', [DashController::class, 'admin'])->middleware(EnsureAdmin::class);
     Route::middleware(EnsureAdmin::class)->prefix('admin')->controller(AdminController::class)->group(function () {
+        Route::get('/site', [SiteStatusController::class, 'edit']);
+        Route::post('/site', [SiteStatusController::class, 'update']);
+        Route::get('/site/preview', [SiteStatusController::class, 'preview']);
         Route::get('/organizers', 'organizers');
         Route::get('/organizers.csv', 'exportOrganizers');
         Route::post('/organizers/{user}/status', 'setStatus');

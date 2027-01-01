@@ -453,9 +453,19 @@ export default function HomePage({ isAdmin, cards, chart, target, recent }) {
                         {greeting()}, {auth.user.first_name}
                     </h1>
                     <p className={muted}>
-                        {isAdmin
-                            ? "Everything Across ELPO PAY."
-                            : "Here Is How You Are Doing."}
+                        {isAdmin ? (
+                            <>
+                                Everything Across ELPO PAY.{" "}
+                                <a
+                                    href="/admin/site"
+                                    className="font-medium text-brand-500 hover:underline"
+                                >
+                                    See Maintenance Page
+                                </a>
+                            </>
+                        ) : (
+                            "Here Is How You Are Doing."
+                        )}
                     </p>
                 </div>
                 <div className="flex flex-wrap gap-2">
